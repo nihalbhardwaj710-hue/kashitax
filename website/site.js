@@ -43,23 +43,60 @@
   tabs.forEach(function(tb,i){tb.onclick=function(){tabs.forEach(function(x){x.setAttribute('aria-selected','false');D.getElementById(x.getAttribute('aria-controls')).hidden=true});tb.setAttribute('aria-selected','true');D.getElementById(tb.getAttribute('aria-controls')).hidden=false};
     tb.onkeydown=function(e){var n=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(n){var j=(i+n+tabs.length)%tabs.length;tabs[j].focus();tabs[j].click()}}});
 
-  /* lead forms -> WhatsApp */
+  /* lead forms -> request in the Kashi Universe app (admin gets a notification); WhatsApp if that fails */
+  var SB='https://cseihjydtgbkqjfghmew.supabase.co',SK='sb_publishable_D9F3AH6E2nEXbjCgzIOwuA_gSWTiGXv';
+  function guestToken(name,phone){
+    try{var c=JSON.parse(sessionStorage.getItem('ku_guest')||'null');if(c&&c.exp>Date.now()+60000)return Promise.resolve(c.tok)}catch(e){}
+    return fetch(SB+'/auth/v1/signup',{method:'POST',headers:{apikey:SK,'Content-Type':'application/json'},body:JSON.stringify({data:{full_name:name,phone:'+91'+phone}})})
+      .then(function(r){return r.json()}).then(function(d){if(!d.access_token)throw 0;try{sessionStorage.setItem('ku_guest',JSON.stringify({tok:d.access_token,exp:Date.now()+(d.expires_in||3600)*1000}))}catch(e){}return d.access_token});
+  }
+  function sendLead(name,phone,svc){
+    return guestToken(name,phone).then(function(tok){
+      return fetch(SB+'/rest/v1/requests?select=request_no',{method:'POST',headers:{apikey:SK,Authorization:'Bearer '+tok,'Content-Type':'application/json',Prefer:'return=representation'},
+        body:JSON.stringify({kind:'callback',service_name:('Call back: '+svc+' (website)').slice(0,100),contact_name:name.slice(0,80),contact_phone:'+91'+phone,customer_note:('Sent from website: '+location.pathname).slice(0,300)})});
+    }).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rows){return rows&&rows[0]&&rows[0].request_no});
+  }
   D.querySelectorAll('form[data-lead]').forEach(function(f){
     f.addEventListener('submit',function(e){
       e.preventDefault();
-      var n=f.elements.name,m=f.elements.mobile,s=f.elements.service,ok=true;
+      var n=f.elements.name,m=f.elements.mobile,s=f.elements.service,ok=true,btn=f.querySelector('button[type=submit]'),done=f.querySelector('.done');
       var mob=(m.value||'').replace(/\D/g,'').replace(/^(91|0)(?=\d{10}$)/,'');
       n.parentNode.classList.toggle('err',!n.value.trim());if(!n.value.trim())ok=false;
       m.parentNode.classList.toggle('err',!/^[6-9]\d{9}$/.test(mob));if(!/^[6-9]\d{9}$/.test(mob))ok=false;
       if(!ok){(f.querySelector('.err input')||n).focus();return}
-      var sv=s&&s.value&&KU.services[s.value]?KU.services[s.value]:null;
-      var svT=sv?(L()==='hi'?sv[1]:sv[0]):T('a service','एक सेवा');
-      var msg=T('Hello Kashi Universe, I need help with: '+svT+'.\nName: '+n.value.trim()+'\nMobile: '+mob+'\nPlease call me back.',
-                'नमस्ते Kashi Universe, मुझे यह काम करवाना है: '+svT+'।\nनाम: '+n.value.trim()+'\nमोबाइल: '+mob+'\nकृपया मुझे कॉल करें।');
-      window.open(wa(msg),'_blank','noopener');
+      var sv=s&&s.value&&KU.services[s.value]?KU.services[s.value]:(s&&s.value&&s.value.charAt(0)==='@'?s.value.slice(1).split('|'):null);
+      var svEn=sv?sv[0]:'General help',svT=sv?(L()==='hi'?sv[1]:sv[0]):T('a service','एक सेवा');
+      btn.disabled=true;var old=btn.innerHTML;btn.innerHTML=T('Sending…','भेजा जा रहा है…');
+      sendLead(n.value.trim(),mob,svEn).then(function(no){
+        f.querySelectorAll('.field,button[type=submit]').forEach(function(x){x.hidden=true});
+        done.hidden=false;
+        done.innerHTML='<b>'+T('Request sent'+(no?' · KT-'+no:''),'अनुरोध भेज दिया'+(no?' · KT-'+no:''))+'</b>'+T('Our team will call you on '+mob+' within 2 hours (9 AM to 9 PM).','हमारी टीम 2 घंटे में '+mob+' पर कॉल करेगी (सुबह 9 से रात 9)।');
+        done.focus&&done.setAttribute('tabindex','-1');done.focus();
+      }).catch(function(){
+        btn.disabled=false;btn.innerHTML=old;
+        var msg=T('Hello Kashi Universe, I need help with: '+svT+'.\nName: '+n.value.trim()+'\nMobile: '+mob+'\nPlease call me back.','नमस्ते Kashi Universe, मुझे यह काम करवाना है: '+svT+'।\nनाम: '+n.value.trim()+'\nमोबाइल: '+mob+'\nकृपया मुझे कॉल करें।');
+        window.open(wa(msg),'_blank','noopener');
+      });
     });
     f.querySelectorAll('input').forEach(function(i){i.addEventListener('input',function(){i.parentNode.classList.remove('err')})});
   });
+
+  /* catalogue: request dialog, search, expand */
+  var rq=D.getElementById('rq');
+  D.querySelectorAll('[data-req]').forEach(function(b){b.onclick=function(){
+    var en=b.getAttribute('data-req'),hi=b.getAttribute('data-req-hi'),f=rq.querySelector('form');
+    rq.querySelector('[data-rq-title]').textContent=T(en,hi);f.elements.service.value='@'+en+'|'+hi;
+    f.querySelectorAll('.field,button[type=submit]').forEach(function(x){x.hidden=false});var d=f.querySelector('.done');d.hidden=true;
+    var sb=f.querySelector('button[type=submit]');sb.disabled=false;rq.showModal();f.elements.name.focus()}});
+  D.querySelectorAll('[data-close-rq]').forEach(function(b){b.onclick=function(){rq.close()}});
+  if(rq)rq.addEventListener('click',function(e){if(e.target===rq)rq.close()});
+  D.querySelectorAll('.ci>button').forEach(function(b){b.onclick=function(){var o=b.parentNode.classList.toggle('open');b.setAttribute('aria-expanded',o)}});
+  var cs=D.getElementById('catSearch');
+  function catFilter(){var q=(cs.value||'').toLowerCase().trim(),n=0;
+    D.querySelectorAll('.ci').forEach(function(r){var m=!q||r.getAttribute('data-name').indexOf(q)>=0;r.hidden=!m;if(m)n++});
+    D.querySelectorAll('section.cat').forEach(function(sec){sec.hidden=!sec.querySelector('.ci:not([hidden])')});
+    D.getElementById('catCount').textContent=T(n+' services',n+' सेवाएँ')}
+  if(cs){cs.oninput=catFilter;rerender.push(catFilter)}
 
   /* team profile */
   var pm=D.getElementById('pm'),team=window.KU_TEAM||{};

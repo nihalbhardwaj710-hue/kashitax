@@ -2,6 +2,7 @@
 """Builds the Kashi Universe website into ../../kashitax/website (static files, no server)."""
 import os, json, html, shutil
 from data import *
+from catalog import CATALOG, STEPS, NOTE
 
 OUT = '/home/claude/kashitax/website'
 SITE = 'https://kashitax.pages.dev'
@@ -78,7 +79,7 @@ def head(title, desc, path, extra=''):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=3">
+<link rel="stylesheet" href="/style.css?v=4">
 {extra}
 </head>
 <body>
@@ -100,7 +101,7 @@ def header():
     return f'''<div class="topbar"><div class="wrap"><b>{t(("LIVE","लाइव"))}</b><span>{t(("Government forms open now:","अभी खुले सरकारी फ़ॉर्म:"))} <span class="num" data-open-count>40+</span></span><a href="/jobs">{t(("See the list","सूची देखें"))}</a></div></div>
 <header class="hd"><div class="wrap row">
   <a class="logo" href="/" aria-label="Kashi Universe home"><img src="/img/icon.png" alt="" width="40" height="40"><span><b>Kashi Universe</b><small>{t(("Tax, business and form services","टैक्स, बिज़नेस और फ़ॉर्म सेवाएँ"))}</small></span></a>
-  <nav class="nav" aria-label="Services">{menus}<a href="/#team">{t(("Team","टीम"))}</a></nav>
+  <nav class="nav" aria-label="Services">{menus}<a href="/all-services">{t(("All services","सभी सेवाएँ"))}</a><a href="/#team">{t(("Team","टीम"))}</a></nav>
   <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="hi" aria-pressed="false">हिंदी</button></div>
   <a class="btn b-yellow sm talk" href="#" data-wa-generic>{t(("Talk to an expert","विशेषज्ञ से बात करें"))}</a>
   <button class="burger" type="button" aria-label="Menu" aria-expanded="false" data-open-drawer><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">{ICON["menu"]}</svg></button>
@@ -109,6 +110,7 @@ def header():
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="top"><b>Kashi Universe</b><button class="close" type="button" aria-label="Close" data-close-drawer>{ic("x")}</button></div>
   {drawer}
+  <a class="plain" href="/all-services">{t(("All services (A to Z)","सभी सेवाएँ (पूरी सूची)"))}</a>
   <a class="plain" href="/jobs">{t(("Government jobs and scholarships","सरकारी नौकरी और छात्रवृत्ति"))}</a>
   <a class="plain" href="/#team">{t(("Our team","हमारी टीम"))}</a>
   <a class="plain" href="/#contact">{t(("Contact","संपर्क"))}</a>
@@ -125,7 +127,7 @@ def footer():
       <p style="margin-top:12px"><a href="tel:+{PHONE}">{PHONE_SHOW}</a><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
     <div><h4>{t(("GST and Income Tax","GST और आयकर"))}</h4>{col("gst")}{col("itax")}</div>
     <div><h4>{t(("Business and Documents","बिज़नेस और दस्तावेज़"))}</h4>{col("loan")}{col("docs")}</div>
-    <div><h4>{t(("Students and More","छात्र और अन्य"))}</h4>{col("forms")}<a href="/jobs">{t(("Open government forms","खुले सरकारी फ़ॉर्म"))}</a>{col("other")}</div>
+    <div><h4>{t(("Students and More","छात्र और अन्य"))}</h4><a href="/all-services">{t(("All services (A to Z)","सभी सेवाएँ (पूरी सूची)"))}</a>{col("forms")}<a href="/jobs">{t(("Open government forms","खुले सरकारी फ़ॉर्म"))}</a>{col("other")}</div>
   </div>
   <div class="bot"><span>© <span data-year>2026</span> Kashi Universe (Kashi Tax &amp; Business Services), {t(("Near Harishchandra PG College, Kashi Library, Ghazipur, Uttar Pradesh","हरिश्चंद्र पीजी कॉलेज के पास, काशी लाइब्रेरी, ग़ाज़ीपुर, उत्तर प्रदेश"))}</span>
   <span>{t(("We are not a government office. We fill forms on the official government websites.","हम सरकारी दफ़्तर नहीं हैं। हम आधिकारिक सरकारी वेबसाइटों पर फ़ॉर्म भरते हैं।"))}</span></div>
@@ -133,7 +135,7 @@ def footer():
 <a class="wa-float" href="#" data-wa-generic aria-label="WhatsApp">{WA_ICON.replace('class="i"','')}</a>
 <dialog id="pm"><div class="pm" style="position:relative"><button class="x" type="button" aria-label="Close" data-close-pm>{ic("x")}</button><div data-pm-body></div></div></dialog>
 <script>window.KU={json.dumps({"phone":PHONE,"services":{s["slug"]:[s["name"][0],s["name"][1]] for s in S}}, ensure_ascii=False)};</script>
-<script src="/site.js?v=3" defer></script>
+<script src="/site.js?v=4" defer></script>
 </body></html>'''
 
 def svc_card(s):
@@ -150,12 +152,68 @@ def options():
 def lead_form(slug=None, compact=False):
     sel = '' if slug else f'''<div class="field wide"><label for="f-s">{t(("Service","सेवा"))}</label><select id="f-s" name="service"><option value="">Choose a service / सेवा चुनें</option>{options()}</select></div>'''
     hidden = f'<input type="hidden" name="service" value="{slug}">' if slug else ''
+    k = (slug or '').replace('@','rq')
     return f'''<form data-lead novalidate>{hidden}
-  <div class="field"><label for="f-n{slug or ''}">{t(("Your name","आपका नाम"))}</label><input id="f-n{slug or ''}" name="name" autocomplete="name" required><span class="msg">{t(("Please write your name","कृपया नाम लिखें"))}</span></div>
-  <div class="field"><label for="f-m{slug or ''}">{t(("Mobile number","मोबाइल नंबर"))}</label><input id="f-m{slug or ''}" name="mobile" inputmode="numeric" autocomplete="tel" maxlength="13" required><span class="msg">{t(("Enter a 10-digit mobile number","10 अंकों का मोबाइल नंबर लिखें"))}</span></div>
+  <div class="field"><label for="f-n{k}">{t(("Your name","आपका नाम"))}</label><input id="f-n{k}" name="name" autocomplete="name" required><span class="msg">{t(("Please write your name","कृपया नाम लिखें"))}</span></div>
+  <div class="field"><label for="f-m{k}">{t(("Mobile number","मोबाइल नंबर"))}</label><input id="f-m{k}" name="mobile" inputmode="numeric" autocomplete="tel" maxlength="13" required><span class="msg">{t(("Enter a 10-digit mobile number","10 अंकों का मोबाइल नंबर लिखें"))}</span></div>
   {sel}
-  <button class="btn b-yellow full {'wide' if not slug else ''}" type="submit">{WA_ICON}{t(("Send request on WhatsApp","WhatsApp पर अनुरोध भेजें"))}</button>
+  <button class="btn b-yellow full {'wide' if not slug else ''}" type="submit"><span class="lbl">{t(("Send request","अनुरोध भेजें"))}</span></button>
+  <div class="done {'wide' if not slug else ''}" hidden role="status"></div>
+  <p class="tiny {'wide' if not slug else ''}">{t(("We call you back within 2 hours (9 AM to 9 PM). Or","हम 2 घंटे में कॉल करते हैं (सुबह 9 से रात 9)। या"))} <a href="#" data-wa-generic>{t(("chat on WhatsApp","WhatsApp पर बात करें"))}</a>.</p>
 </form>'''
+
+def crew():
+    out=''
+    lines={'nihal':(("Founder. I talk to every customer myself.","संस्थापक। हर ग्राहक से मैं ख़ुद बात करता हूँ।")),
+           'rudra':(("Tax Expert, CA Final. GST, ITR, TDS.","टैक्स विशेषज्ञ, CA फ़ाइनल। GST, ITR, TDS।")),
+           'kritman':(("Online forms: jobs, exams, admissions.","ऑनलाइन फ़ॉर्म: नौकरी, परीक्षा, एडमिशन।"))}
+    for p in TEAM:
+        if p['id'] not in lines: continue
+        first=' first' if p['id']=='nihal' else ''
+        out+=f'<button type="button" class="cm{first}" data-person="{p["id"]}"><img src="/img/{p["img"]}" alt="" width="64" height="64"><span><b>{E(p["name"][0])}</b><span>{t(lines[p["id"]])}</span></span>{ic("right")}</button>'
+    return out
+
+def full_catalog():
+    cats=list(CATALOG)
+    extra=[('docs',('Government Documents','सरकारी दस्तावेज़'),('PAN, passport, licence, voter ID, ration card and more.','पैन, पासपोर्ट, लाइसेंस, वोटर आईडी, राशन कार्ड और बहुत कुछ।')),
+           ('forms',('Students and Online Forms','छात्र और ऑनलाइन फ़ॉर्म'),('Job, admission, exam and scholarship forms.','नौकरी, एडमिशन, परीक्षा और छात्रवृत्ति फ़ॉर्म।'))]
+    for key,name,intro in extra:
+        items=[(s['name'][0],s['name'][1],s['slug']) for s in S if s['cat']==key]
+        cats.insert(len(cats)-1, dict(key=key,name=name,intro=intro,docs=[d for s in S if s['cat']==key for d in s['docs']][:4],items=items))
+    return cats
+
+def total_count():
+    return sum(len(c['items']) for c in full_catalog())
+
+def catalog_page():
+    cats=full_catalog()
+    chips=''.join(f'<a href="#c-{c["key"]}">{t(c["name"])} <span>{len(c["items"])}</span></a>' for c in cats)
+    steps=''.join(f'<li><b>{t(a)}</b> {t(b)}</li>' for a,b in STEPS)
+    secs=''
+    for c in cats:
+        docs=''.join(f'<li>{ic("check")}{t(d)}</li>' for d in c['docs'])
+        rows=''
+        for en,hi,link in c['items']:
+            det=f'<a class="btn b-line sm" href="/services/{link}">{t(("Full details","पूरी जानकारी"))}{ic("right")}</a>' if link else ''
+            rows+=f"""<div class="job ci" data-name="{E(en.lower())} {E(hi)}"><button aria-expanded="false"><div><div class="t">{t((E(en),E(hi)))}</div></div><span class="r">{'<span class="tag green">'+t(("Details page","विवरण पेज"))+'</span>' if link else ''}<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
+<div class="body"><div class="cbody"><div><h3>{t(("Documents usually needed","आम तौर पर ज़रूरी दस्तावेज़"))}</h3><ul class="cdocs">{docs}</ul></div><div><h3>{t(("How it works","काम कैसे होता है"))}</h3><ol class="csteps">{steps}</ol></div></div>
+<div class="cacts"><button class="btn b-yellow sm" type="button" data-req="{E(en)}" data-req-hi="{E(hi)}">{t(("Request this service","यह सेवा चाहिए"))}</button>{det}</div></div></div>"""
+        secs+=f'<section class="cat" id="c-{c["key"]}"><div class="chead"><h2>{t(c["name"])}</h2><p>{t(c["intro"])}</p></div><div class="jobs">{rows}</div></section>'
+    body=f"""{header()}
+<main id="main">
+<section class="sp-hero" style="padding-bottom:24px"><div class="wrap"><div class="crumb"><a href="/">{t(("Home","होम"))}</a> / {t(("All services","सभी सेवाएँ"))}</div>
+<h1 style="font-size:38px">{t((f"All services ({total_count()})",f"सभी सेवाएँ ({total_count()})"))}</h1>
+<p class="lead" style="color:var(--muted);margin-top:10px;max-width:720px">{t(("GST, income tax, company and ROC work, accounts, audits, loans, licences and every online government service. Tap a service, then tap Request. Our team will call you with the exact price.","GST, आयकर, कंपनी और ROC, हिसाब-किताब, ऑडिट, लोन, लाइसेंस और हर ऑनलाइन सरकारी सेवा। सेवा पर टैप करें, फिर \"यह सेवा चाहिए\" दबाएँ। हमारी टीम सही रेट के साथ कॉल करेगी।"))}</p>
+<div class="toolbar" style="margin-top:22px"><input class="search" id="catSearch" type="search" data-ph-en="Search a service, e.g. PF claim, LLP, AOC-4, khatauni" data-ph-hi="सेवा खोजें, जैसे PF क्लेम, LLP, AOC-4, खतौनी" aria-label="Search"><span class="count" id="catCount"></span></div>
+<nav class="chips" aria-label="Categories">{chips}</nav></div></section>
+<div class="wrap catwrap">{secs}<p class="callout" style="margin:10px 0 60px">{t(NOTE)}</p></div>
+</main>
+<dialog id="rq"><div class="pm" style="position:relative"><button class="x" type="button" aria-label="Close" data-close-rq>{ic("x")}</button>
+<h3 style="padding-right:40px" data-rq-title></h3><p style="font-size:13.5px;color:var(--muted);margin:4px 0 14px">{t(("Leave your name and number. Our team will call you with the price and documents.","नाम और नंबर दें। हमारी टीम रेट और दस्तावेज़ के साथ कॉल करेगी।"))}</p>
+{lead_form("@")}</div></dialog>
+{footer()}"""
+    write('all-services.html', head('All Services: GST, Income Tax, ROC, Audit, Loans, PF and Online Forms | Kashi Universe, Ghazipur',
+        'Every tax, accounting, company, licence and online government service we offer in Ghazipur, Uttar Pradesh. Request any service and our team calls you.', '/all-services') + body)
 
 def write(path, s):
     full = os.path.join(OUT, path)
@@ -174,17 +232,16 @@ def home():
 <section class="hero"><div class="wrap grid">
   <div>
     <span class="chip" data-enter="1"><i>{t(("NEW","नया"))}</i>{t(("Kashi Tax is now Kashi Universe","Kashi Tax अब Kashi Universe है"))}</span>
-    <h1 data-enter="1">{t(("Ghazipur’s trusted partner for <em>tax, business</em> and government forms","ग़ाज़ीपुर का भरोसेमंद साथी: <em>टैक्स, बिज़नेस</em> और सरकारी फ़ॉर्म"))}</h1>
+    <h1 data-enter="1">{t(("Ghazipur, Uttar Pradesh’s trusted partner for <em>tax, business</em> and government forms","ग़ाज़ीपुर, उत्तर प्रदेश का भरोसेमंद साथी: <em>टैक्स, बिज़नेस</em> और सरकारी फ़ॉर्म"))}</h1>
     <p class="lead" data-enter="2">{t(("Register your GST, file your income tax return, get papers ready for a bank loan, or apply for a job or scholarship. Our team does it for you, and for most work you pay after it is done.","GST रजिस्ट्रेशन, आयकर रिटर्न, बैंक लोन के कागज़, या नौकरी और छात्रवृत्ति का फ़ॉर्म। हमारी टीम आपके लिए करती है, और ज़्यादातर काम में भुगतान काम होने के बाद।"))}</p>
-    <div class="quick" data-enter="3"><h2>{t(("Tell us what you need. We will call you back.","बताइए क्या काम है। हम आपको कॉल करेंगे।"))}</h2>{lead_form()}
-      <p class="note">{t(("Your request opens in WhatsApp, ready to send. Office: 9 AM to 9 PM, every day.","आपका अनुरोध WhatsApp में तैयार खुलेगा, बस भेज दें। ऑफ़िस: रोज़ सुबह 9 से रात 9 बजे तक।"))}</p></div>
+    <div class="quick" data-enter="3"><h2>{t(("Tell us what you need. We will call you back.","बताइए क्या काम है। हम आपको कॉल करेंगे।"))}</h2>{lead_form()}</div>
   </div>
-  <div class="art" data-enter="4" aria-hidden="true">
-    <div class="ph"><img src="/img/nihal.jpg" alt="" width="400" height="400"></div>
-    <div class="float-card fc1">{ic("check")}{t(("GST registration ₹999","GST रजिस्ट्रेशन ₹999"))}</div>
-    <div class="float-card fc2">{ic("check")}{t(("ITR filed and verified","ITR फ़ाइल और वेरिफ़ाई"))}</div>
-    <div class="float-card fc3"><small>{t(("Your request","आपका अनुरोध"))}</small><span>{t(("UP Police SI form","UP पुलिस SI फ़ॉर्म"))}</span><span class="st">{ic("check")}{t(("Filled, PDF sent","भरा गया, PDF भेजी"))}</span></div>
-  </div>
+  <aside class="crew" data-enter="4" aria-labelledby="crewH">
+    <h2 id="crewH">{t(("The people who do your work","आपका काम करने वाले लोग"))}</h2>
+    {crew()}
+    <div class="safe"><span class="shield" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="sh" d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><g class="lock"><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10 11V9.5a2 2 0 0 1 4 0V11"/></g><path class="tick" d="m8.5 12 2.5 2.5 4.5-5"/></svg></span>
+      <div><b>{t(("Your documents are safe","आपके दस्तावेज़ सुरक्षित हैं"))}</b><span class="rot"><span>{t(("Used only for your work","सिर्फ़ आपके काम के लिए"))}</span><span>{t(("We never ask for passwords","हम कभी पासवर्ड नहीं माँगते"))}</span><span>{t(("Got a notice? We reply for you","नोटिस आया? जवाब हम देंगे"))}</span></span></div></div>
+  </aside>
 </div></section>
 
 <div class="facts"><div class="wrap">
@@ -198,6 +255,7 @@ def home():
   <div class="head"><h2>{t(("Our services","हमारी सेवाएँ"))}</h2><p>{t(("Pick a service to see the price, the steps and the documents you need.","सेवा चुनें और देखें: रेट, काम के स्टेप और ज़रूरी दस्तावेज़।"))}</p></div>
   <div class="tabs" role="tablist">{tabs}</div>
   {panels}
+  <div class="allsvc"><div><b>{t((f"{total_count()}+ services in one place","{total_count()}+ सेवाएँ एक जगह"))}</b><span>{t(("Company registration, ROC, audit, PF claim, e-District certificates, tickets and much more.","कंपनी रजिस्ट्रेशन, ROC, ऑडिट, PF क्लेम, ई-डिस्ट्रिक्ट प्रमाण पत्र, टिकट और बहुत कुछ।"))}</span></div><a class="btn b-blue" href="/all-services">{t(("See all services","सभी सेवाएँ देखें"))}{ic("right")}</a></div>
 </div></section>
 
 <section class="s alt" id="forms"><div class="wrap">
@@ -282,7 +340,7 @@ def service(s):
   </div>
   <aside class="apply" id="apply" aria-label="Apply">
     <h2>{t(("Apply for","आवेदन करें:"))} {t(s["name"])}</h2>
-    <p class="sub">{t(("Leave your name and number. We reply on WhatsApp.","नाम और नंबर दें। हम WhatsApp पर जवाब देते हैं।"))}</p>
+    <p class="sub">{t(("Leave your name and number. Our team will call you.","नाम और नंबर दें। हमारी टीम आपको कॉल करेगी।"))}</p>
     <div class="price-row"><b>{price_label(s)}</b>{unit}<span>{t(PAY_AFTER)}</span></div>
     {lead_form(s["slug"])}
     <div class="or">{t(("or","या"))}</div>
@@ -327,6 +385,6 @@ def not_found():
 if __name__ == '__main__':
     shutil.copy('style.css', os.path.join(OUT, 'style.css'))
     shutil.copy('site.js', os.path.join(OUT, 'site.js'))
-    home(); jobs(); not_found()
+    home(); jobs(); not_found(); catalog_page()
     for s in S: service(s)
     print('built', len(S) + 3, 'pages')
