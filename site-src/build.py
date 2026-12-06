@@ -274,10 +274,6 @@ def home():
   </div>
 </div></section>
 
-<section class="s alt" id="team"><div class="wrap">
-  <div class="head"><h2>{t(("Meet our team","हमारी टीम से मिलिए"))}</h2><p>{t(("Local people from Ghazipur who handle your work with care. Tap a name to see the full profile.","ग़ाज़ीपुर के अपने लोग, जो आपका काम ध्यान से करते हैं। पूरी प्रोफ़ाइल देखने के लिए नाम पर टैप करें।"))}</p></div>
-  <div class="team">{team}</div>
-</div></section>
 
 <section class="s" style="padding-top:56px;padding-bottom:56px"><div class="wrap"><div class="appband">
   <div><h2>{t(("Get the Kashi Universe app","Kashi Universe ऐप डाउनलोड करें"))}</h2><p>{t(("Send requests, upload documents, chat with our team and track your work. Free Android app.","अनुरोध भेजें, दस्तावेज़ अपलोड करें, टीम से चैट करें और काम का स्टेटस देखें। मुफ़्त Android ऐप।"))}</p></div>
@@ -300,6 +296,10 @@ def home():
     </div>
     <div class="map"><iframe title="Map: Kashi Universe office, Ghazipur" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Harishchandra+PG+College+Jakhania+Ghazipur&output=embed"></iframe></div>
   </div>
+</div></section>
+<section class="s alt" id="team"><div class="wrap">
+  <div class="head"><h2>{t(("Meet our team","हमारी टीम से मिलिए"))}</h2><p>{t(("Local people from Ghazipur who handle your work with care. Tap a name to see the full profile.","ग़ाज़ीपुर के अपने लोग, जो आपका काम ध्यान से करते हैं। पूरी प्रोफ़ाइल देखने के लिए नाम पर टैप करें।"))}</p></div>
+  <div class="team">{team}</div>
 </div></section>
 </main>
 <script>window.KU_TEAM={json.dumps(people, ensure_ascii=False)};</script>
