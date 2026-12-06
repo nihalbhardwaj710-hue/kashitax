@@ -232,7 +232,7 @@ def home():
 <section class="hero"><div class="wrap grid">
   <div>
     <span class="chip" data-enter="1"><i>{t(("NEW","नया"))}</i>{t(("Kashi Tax is now Kashi Universe","Kashi Tax अब Kashi Universe है"))}</span>
-    <h1 data-enter="1">{t(("Ghazipur, Uttar Pradesh’s trusted partner for <em>tax, business</em> and government forms","ग़ाज़ीपुर, उत्तर प्रदेश का भरोसेमंद साथी: <em>टैक्स, बिज़नेस</em> और सरकारी फ़ॉर्म"))}</h1>
+    <h1 data-enter="1">{t(("Uttar Pradesh’s trusted partner for <em>tax, business</em> and government forms","उत्तर प्रदेश का भरोसेमंद साथी: <em>टैक्स, बिज़नेस</em> और सरकारी फ़ॉर्म"))}</h1>
     <p class="lead" data-enter="2">{t(("Register your GST, file your income tax return, get papers ready for a bank loan, or apply for a job or scholarship. Our team does it for you, and for most work you pay after it is done.","GST रजिस्ट्रेशन, आयकर रिटर्न, बैंक लोन के कागज़, या नौकरी और छात्रवृत्ति का फ़ॉर्म। हमारी टीम आपके लिए करती है, और ज़्यादातर काम में भुगतान काम होने के बाद।"))}</p>
     <div class="quick" data-enter="3"><h2>{t(("Tell us what you need. We will call you back.","बताइए क्या काम है। हम आपको कॉल करेंगे।"))}</h2>{lead_form()}</div>
   </div>
