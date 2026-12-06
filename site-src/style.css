@@ -357,7 +357,7 @@ footer .bot{border-top:1px solid rgba(255,255,255,.1);margin-top:32px;padding-to
 .cm.first{background:#FFFBEB}
 .cm.first:hover{background:#FFF4CC}
 .safe{display:flex;gap:12px;align-items:center;margin-top:12px;padding:14px 12px 4px;border-top:1px solid var(--line)}
-.safe b{display:block;font-size:14px;color:var(--navy)}
+
 .shield{width:40px;height:40px;flex:none;color:var(--blue-d)}
 .shield svg{width:40px;height:40px}
 .shield .lock{animation:lockOut 6s cubic-bezier(.65,0,.35,1) infinite;transform-origin:12px 13px}
@@ -400,3 +400,19 @@ section.cat{padding:0 0 44px;scroll-margin-top:140px}
 @media (max-width:640px){.cbody{grid-template-columns:1fr}.cacts .btn{flex:1}}
 dialog form[data-lead]{display:grid;gap:12px}
 @media (max-width:640px){.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-18px;padding-right:18px}.chips::-webkit-scrollbar{display:none}.chips a{flex:none}}
+
+/* ClearTax-style badge: shield flips (lock <-> tick) and the label shines */
+.flip{position:relative;width:44px;height:44px;flex:none;perspective:300px}
+.flip .fc{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;animation:flipA 5s cubic-bezier(.65,0,.35,1) infinite}
+.flip .front{color:var(--blue-d)}
+.flip .back{color:var(--green);transform:rotateY(180deg);animation-name:flipB}
+.flip svg{width:42px;height:42px}
+@keyframes flipA{0%,35%{transform:rotateY(0)}50%,85%{transform:rotateY(180deg)}100%{transform:rotateY(360deg)}}
+@keyframes flipB{0%,35%{transform:rotateY(180deg)}50%,85%{transform:rotateY(360deg)}100%{transform:rotateY(540deg)}}
+.safe .brandline{display:block;font-size:14px;font-weight:700;color:var(--navy);line-height:1.2}
+.safe b.shine{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.06em;line-height:1.3;
+  background:linear-gradient(100deg,var(--blue-d) 0%,var(--blue-d) 40%,#9CC2FF 50%,var(--blue-d) 60%,var(--blue-d) 100%);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 2.6s linear infinite}
+html[lang=hi] .safe b.shine{letter-spacing:0}
+@keyframes shine{0%{background-position:100% 0}100%{background-position:-150% 0}}
+@media (prefers-reduced-motion:reduce){.flip .back{display:none}.flip .fc{animation:none}.safe b.shine{animation:none;color:var(--blue-d)}}

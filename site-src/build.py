@@ -79,7 +79,7 @@ def head(title, desc, path, extra=''):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=4">
+<link rel="stylesheet" href="/style.css?v=5">
 {extra}
 </head>
 <body>
@@ -239,8 +239,8 @@ def home():
   <aside class="crew" data-enter="4" aria-labelledby="crewH">
     <h2 id="crewH">{t(("The people who do your work","आपका काम करने वाले लोग"))}</h2>
     {crew()}
-    <div class="safe"><span class="shield" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="sh" d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><g class="lock"><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10 11V9.5a2 2 0 0 1 4 0V11"/></g><path class="tick" d="m8.5 12 2.5 2.5 4.5-5"/></svg></span>
-      <div><b>{t(("Your documents are safe","आपके दस्तावेज़ सुरक्षित हैं"))}</b><span class="rot"><span>{t(("Used only for your work","सिर्फ़ आपके काम के लिए"))}</span><span>{t(("We never ask for passwords","हम कभी पासवर्ड नहीं माँगते"))}</span><span>{t(("Got a notice? We reply for you","नोटिस आया? जवाब हम देंगे"))}</span></span></div></div>
+    <div class="safe"><span class="flip" aria-hidden="true"><span class="fc front"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10 11V9.5a2 2 0 0 1 4 0V11"/></svg></span><span class="fc back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span></span>
+      <div><span class="brandline">Kashi Universe</span><b class="shine">{t(("DOCUMENT PROTECT","डॉक्यूमेंट सुरक्षा"))}</b><span class="rot"><span>{t(("Used only for your work","सिर्फ़ आपके काम के लिए"))}</span><span>{t(("We never ask for passwords","हम कभी पासवर्ड नहीं माँगते"))}</span><span>{t(("Got a notice? We reply for you","नोटिस आया? जवाब हम देंगे"))}</span></span></div></div>
   </aside>
 </div></section>
 
