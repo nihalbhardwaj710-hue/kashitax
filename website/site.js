@@ -53,7 +53,7 @@
   function sendLead(name,phone,svc){
     return guestToken(name,phone).then(function(tok){
       return fetch(SB+'/rest/v1/requests?select=request_no',{method:'POST',headers:{apikey:SK,Authorization:'Bearer '+tok,'Content-Type':'application/json',Prefer:'return=representation'},
-        body:JSON.stringify({kind:'callback',service_name:('Call back: '+svc+' (website)').slice(0,100),contact_name:name.slice(0,80),contact_phone:'+91'+phone,customer_note:('Sent from website: '+location.pathname).slice(0,300)})});
+        body:JSON.stringify({kind:'callback',service_name:('Call back: '+svc+' (website)').slice(0,100),contact_name:name.slice(0,80),contact_phone:'+91'+phone,customer_note:('Sent from website: '+location.pathname).slice(0,300),details:{source:'website',page:location.pathname.slice(0,100)}})});
     }).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rows){return rows&&rows[0]&&rows[0].request_no});
   }
   D.querySelectorAll('form[data-lead]').forEach(function(f){
