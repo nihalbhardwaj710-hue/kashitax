@@ -103,11 +103,13 @@
   function profile(id){
     var p=team[id];if(!p||!pm)return;
     var row=function(lbl,v){return v?'<div><dt>'+both(lbl[0],lbl[1])+'</dt><dd>'+both(esc(v[0]),esc(v[1]))+'</dd></div>':''};
-    var c=p.contact?'<div><dt>'+both('Contact','संपर्क')+'</dt><dd><a href="tel:+'+PHONE+'">+91 83170 04490</a><br><a href="mailto:kashitaxservices@gmail.com">kashitaxservices@gmail.com</a></dd></div>':
-      '<div><dt>'+both('Contact','संपर्क')+'</dt><dd>'+both('Through our office: ','ऑफ़िस के ज़रिए: ')+'<a href="tel:+'+PHONE+'">+91 83170 04490</a></dd></div>';
+    var mail='<a href="mailto:kashitaxservices@gmail.com">kashitaxservices@gmail.com</a>';
+    var c=p.contact?'<div><dt>'+both('Contact','संपर्क')+'</dt><dd><a href="tel:+'+PHONE+'">+91 83170 04490</a><br>'+mail+'</dd></div>':
+      '<div><dt>'+both('Email','ईमेल')+'</dt><dd>'+mail+'</dd></div>';
+    var acts=p.contact?'<a class="btn b-green" target="_blank" rel="noopener" href="'+wa(T('Hello Nihal, I need help with a service at Kashi Universe.','नमस्ते निहाल जी, मुझे Kashi Universe में एक काम करवाना है।'))+'">WhatsApp</a><a class="btn b-line" href="tel:+'+PHONE+'">'+both('Call','कॉल करें')+'</a>':
+      '<a class="btn b-line" style="grid-column:1/-1" href="mailto:kashitaxservices@gmail.com?subject='+encodeURIComponent('For '+p.name)+'">'+both('Send an email','ईमेल भेजें')+'</a>';
     pm.querySelector('[data-pm-body]').innerHTML='<div class="who"><img src="/img/'+p.img+'" alt="" width="84" height="84"><div><h3>'+esc(p.name)+'</h3><div class="role">'+both(esc(p.role[0]),esc(p.role[1]))+'</div></div></div>'+
-      '<dl>'+row(['Work','काम'],p.work)+row(['Education','शिक्षा'],p.edu)+row(['Experience','अनुभव'],p.exp)+c+'</dl>'+
-      '<div class="acts"><a class="btn b-green" target="_blank" rel="noopener" href="'+wa(T('Hello, I want to talk to '+p.name+' at Kashi Universe.','नमस्ते, मुझे Kashi Universe में '+p.name+' से बात करनी है।'))+'">WhatsApp</a><a class="btn b-line" href="tel:+'+PHONE+'">'+both('Call','कॉल करें')+'</a></div>';
+      '<dl>'+row(['Work','काम'],p.work)+row(['Education','शिक्षा'],p.edu)+row(['Experience','अनुभव'],p.exp)+c+'</dl><div class="acts">'+acts+'</div>';
     pm.showModal();
   }
   D.querySelectorAll('[data-person]').forEach(function(b){b.onclick=function(){profile(b.getAttribute('data-person'))}});
