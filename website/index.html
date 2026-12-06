@@ -29,17 +29,28 @@
 "description":"GST, Income Tax, loan papers, Udyam, PAN, passport, govt job and scholarship forms in Ghazipur, Uttar Pradesh."}
 </script>
 <style>
-:root{--navy:#0B1F4D;--blue:#0866FF;--soft:#EAF1FF;--bg:#F6F8FC;--line:#E4E9F2;--text:#1C1E21;--muted:#5B6475;--green:#16A34A;--wa:#25D366;--red:#C62828}
+:root{--navy:#0B1F4D;--blue:#0866FF;--soft:#EAF1FF;--bg:#F6F8FC;--line:#E4E9F2;--text:#1C1E21;--muted:#5B6475;--green:#0E7C3E;--wa:#0E7C3E;--red:#C62828}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 body{font-family:Poppins,"Noto Sans Devanagari",system-ui,sans-serif;color:var(--text);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
+::selection{background:#CFE0FF;color:var(--navy)}
+input{caret-color:var(--blue);accent-color:var(--blue)}
+h1,h2,h3{text-wrap:balance}
+.price b,.facts b,.count,.tag{font-variant-numeric:tabular-nums}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600}
+.skip:focus{top:12px}
 img{display:block;max-width:100%}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:700;font-size:15.5px;border-radius:12px;padding:14px 22px;border:0;cursor:pointer;font-family:inherit;transition:transform .15s}
-.btn:active{transform:scale(.98)}
+.btn{transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s,background-color .18s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(16,24,40,.14)}
+.btn:active{transform:translateY(0) scale(.98);box-shadow:none}
+.wa:hover,.green:hover{background:#0B6A34}
+.navy:hover{background:#13306E}
+.outline:hover{background:var(--soft)}
 .btn svg{width:20px;height:20px;flex:none}
 .wa{background:var(--wa);color:#fff}
 .navy{background:var(--navy);color:#fff}
@@ -69,21 +80,25 @@ h1{font-size:52px;line-height:1.1;font-weight:800;color:var(--navy);letter-spaci
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .team-mini{display:flex;align-items:center;gap:14px;margin-top:32px}
 .faces{display:flex;flex:none}
-.faces img{width:46px;height:46px;border-radius:50%;border:3px solid #fff;margin-left:-10px;object-fit:cover;box-shadow:0 2px 8px rgba(11,31,77,.15)}
+.faces img{width:46px;height:46px;border-radius:50%;border:3px solid #fff;margin-left:-10px;object-fit:cover;box-shadow:0 2px 8px rgba(16,24,40,.15)}
 .faces img:first-child{margin-left:0}
 .team-mini p{font-size:14px;color:var(--muted);line-height:1.4}
 .team-mini b{color:var(--navy);display:block;font-size:14.5px}
 .facts{display:flex;gap:30px;margin-top:26px;font-size:13.5px;color:var(--muted)}
 .facts b{display:block;font-size:21px;color:var(--navy)}
-.live{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 44px rgba(11,31,77,.08);overflow:hidden}
+.live{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 44px rgba(16,24,40,.08);overflow:hidden}
 .live h2{font-size:17px;color:var(--navy);padding:18px 22px 6px;display:flex;align-items:center;gap:8px}
-.dot{width:9px;height:9px;border-radius:50%;background:#E53935;box-shadow:0 0 0 4px rgba(229,57,53,.15)}
+.dot{width:9px;height:9px;border-radius:50%;background:#E53935}
 .live .sub{font-size:13px;color:var(--muted);padding:0 22px 8px}
 .live a.row{display:flex;justify-content:space-between;gap:12px;padding:12px 22px;border-top:1px solid var(--line);font-size:14.5px;font-weight:600}
-.live a.row:hover{background:var(--bg)}
+.live a.row{transition:background-color .15s}.live a.row:hover{background:var(--bg)}
 .tag{font-size:12px;font-weight:600;border-radius:8px;padding:3px 9px;white-space:nowrap;align-self:center}
 .tag.red{color:var(--red);background:#FDECEC}.tag.amber{color:#9A5B00;background:#FFF2D6}.tag.green{color:#166534;background:#DCFCE7}
 .live .all{display:block;text-align:center;padding:14px;font-weight:700;color:var(--blue);border-top:1px solid var(--line);font-size:14.5px}
+
+.hero [data-enter]{animation:enter .7s cubic-bezier(.16,1,.3,1) both}
+.hero [data-enter="2"]{animation-delay:.08s}.hero [data-enter="3"]{animation-delay:.16s}.hero [data-enter="4"]{animation-delay:.24s}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}}
 
 /* sections */
 section{padding:72px 0}
@@ -112,9 +127,16 @@ section{padding:72px 0}
 .job>button:focus-visible{outline:3px solid var(--blue);border-radius:16px}
 .job .t{font-weight:600;font-size:15.5px;color:var(--text)}
 .job .m{font-size:13px;color:var(--muted);margin-top:2px}
+.job{transition:border-color .18s,box-shadow .18s}
+.job:hover{border-color:#C9D8F5}
+.chev{width:20px;height:20px;flex:none;color:var(--muted);transition:transform .25s cubic-bezier(.2,.8,.2,1);margin-top:2px}
+.job.open .chev{transform:rotate(180deg);color:var(--navy)}
+.job .r{display:flex;align-items:flex-start;gap:8px;flex:none}
 .job .body{display:none;padding:0 18px 18px}
+.job.open .body{animation:open .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes open{from{opacity:0;transform:translateY(-4px)}}
 .job.open .body{display:block}
-.job.open{border-color:#C9D8F5;box-shadow:0 8px 24px rgba(11,31,77,.06)}
+.job.open{border-color:#C9D8F5;box-shadow:0 8px 24px rgba(16,24,40,.06)}
 .box{border:1px solid var(--line);border-radius:12px;margin-top:12px;overflow:hidden}
 .box h4{background:#7A1037;color:#fff;font-size:14px;padding:8px 12px}
 .box div{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;font-size:13.5px;border-top:1px solid var(--line)}
@@ -136,7 +158,8 @@ section{padding:72px 0}
 
 /* team */
 .team{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.person{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.person{transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s;display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.person:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(16,24,40,.08)}
 .person img{width:64px;height:64px;border-radius:50%;object-fit:cover}
 .person b{display:block;font-size:15px;color:var(--navy);line-height:1.3}
 .person span{font-size:13px;color:var(--muted);line-height:1.35;display:block}
@@ -148,6 +171,7 @@ section{padding:72px 0}
 .appband .btn{background:#fff;color:var(--navy)}
 .contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px}
 .info{display:flex;flex-direction:column;gap:16px}
+.info a.it{transition:transform .2s,border-color .2s}.info a.it:hover{transform:translateY(-2px);border-color:#C9D8F5}
 .info .it{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
 .info svg{width:22px;height:22px;color:var(--blue);flex:none;margin-top:2px}
 .info b{display:block;color:var(--navy);font-size:15px}
@@ -162,7 +186,7 @@ footer b{color:#fff}
 
 /* language */
 .lang{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
-.lang button{all:unset;cursor:pointer;padding:7px 12px;font-size:13.5px;font-weight:600;color:var(--muted);font-family:Poppins,"Noto Sans Devanagari",sans-serif}
+.lang button{all:unset;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;padding:0 12px;font-size:13.5px;font-weight:600;color:var(--muted);font-family:Poppins,"Noto Sans Devanagari",sans-serif}
 .lang button[aria-pressed="true"]{background:var(--navy);color:#fff}
 .lang .ls{display:none}
 .lang button:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
@@ -194,11 +218,13 @@ html[lang=hi] .head h2{letter-spacing:0;line-height:1.35}
   .head h2{font-size:27px}
   .svc,.steps,.team{grid-template-columns:1fr}
   .appband{padding:28px 22px}.appband h2{font-size:23px}
+  .search{min-width:100%}
   .brand b{font-size:13.5px}.brand img{width:36px;height:36px}.brand small{font-size:11.5px}
-  .lang .lf{display:none}.lang .ls{display:inline}.lang button{padding:6px 10px;font-size:13px}
+  .lang .lf{display:none}.lang .ls{display:inline}.lang button{padding:0 10px;font-size:13px;min-height:40px}
 }
 </style>
 <body>
+<a class="skip" href="#services" data-t="skip">Skip to services</a>
 
 <header>
   <div class="wrap nav">
@@ -216,10 +242,9 @@ html[lang=hi] .head h2{letter-spacing:0;line-height:1.35}
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <div class="kick" data-t="kick">Tax, business and government form services</div>
-      <h1 data-t="h1">Trusted tax and form services in Ghazipur, Uttar Pradesh</h1>
-      <p class="lead" data-t="lead">From GST registration to income tax returns, loan documents to job and scholarship forms. Visit our office, or get it done on WhatsApp from home.</p>
-      <div class="cta">
+      <h1 data-enter="1" data-t="h1">Trusted tax and form services in Ghazipur, Uttar Pradesh</h1>
+      <p class="lead" data-enter="2" data-t="lead">From GST registration to income tax returns, loan documents to job and scholarship forms. Visit our office, or get it done on WhatsApp from home.</p>
+      <div class="cta" data-enter="3">
         <a class="btn wa" data-wa="hello" href="https://wa.me/918317004490"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg><span data-t="ctaWa">Chat on WhatsApp</span></a>
         <a class="btn outline" href="#services" data-t="ctaRate">See our prices</a>
       </div>
@@ -229,7 +254,7 @@ html[lang=hi] .head h2{letter-spacing:0;line-height:1.35}
       </div>
       <div class="facts"><div><b id="openCount">40+</b><span data-t="f1">Government forms open</span></div><div><b data-t="f2b">9 AM – 9 PM</b><span data-t="f2">Open every day</span></div><div><b>CA Final</b><span data-t="f3">Tax expert</span></div></div>
     </div>
-    <aside class="live" aria-labelledby="liveH">
+    <aside class="live" data-enter="4" aria-labelledby="liveH">
       <h2 id="liveH"><span class="dot"></span><span data-t="liveH">Forms open now</span></h2>
       <div class="sub" data-t="liveSub">Updated daily at 8 AM and 5 PM</div>
       <div id="liveList"><div class="sub" style="padding:14px 22px" data-t="loading">Loading…</div></div>
@@ -336,7 +361,7 @@ html[lang=hi] .head h2{letter-spacing:0;line-height:1.35}
 (function(){
   var D={
   en:{place:'Ghazipur, Uttar Pradesh',nServices:'Services',nJobs:'Govt Jobs',nSch:'Scholarships',nTeam:'Team',nContact:'Contact',call:'Call 83170 04490',
-    kick:'Tax, business and government form services',h1:'Trusted tax and form services in Ghazipur, Uttar Pradesh',
+    skip:'Skip to services',h1:'Trusted tax and form services in Ghazipur, Uttar Pradesh',
     lead:'From GST registration to income tax returns, loan documents to job and scholarship forms. Visit our office, or get it done on WhatsApp from home.',
     ctaWa:'Chat on WhatsApp',ctaRate:'See our prices',teamMini:'Nihal Bhardwaj and team',near:'Near Harishchandra PG College, Kashi Library',
     f1:'Government forms open',f2b:'9 AM – 9 PM',f2:'Open every day',f3:'Tax expert',
@@ -366,7 +391,7 @@ html[lang=hi] .head h2{letter-spacing:0;line-height:1.35}
     waHello:'Hello, I need help with a service.',waJob:'Hello, I want to apply for "{x}". Please help me fill the form.',waSch:'Hello, I want to apply for the "{x}" scholarship. Please help me fill the form.',
     title:'Kashi Tax & Business Services, Ghazipur, Uttar Pradesh | GST, ITR, Loans, Government Forms'},
   hi:{place:'ग़ाज़ीपुर, उत्तर प्रदेश',nServices:'सेवाएँ',nJobs:'सरकारी नौकरी',nSch:'छात्रवृत्ति',nTeam:'टीम',nContact:'संपर्क',call:'कॉल करें 83170 04490',
-    kick:'टैक्स, बिज़नेस और सरकारी फ़ॉर्म सेवाएँ',h1:'ग़ाज़ीपुर, उत्तर प्रदेश का भरोसेमंद टैक्स और फ़ॉर्म केंद्र',
+    skip:'सेवाओं पर जाएँ',h1:'ग़ाज़ीपुर, उत्तर प्रदेश का भरोसेमंद टैक्स और फ़ॉर्म केंद्र',
     lead:'GST रजिस्ट्रेशन से आयकर रिटर्न तक, लोन के कागज़ों से नौकरी और छात्रवृत्ति फ़ॉर्म तक। दुकान पर आइए, या घर बैठे WhatsApp पर काम करवाइए।',
     ctaWa:'WhatsApp पर बात करें',ctaRate:'रेट लिस्ट देखें',teamMini:'निहाल भारद्वाज और टीम',near:'हरिश्चंद्र पीजी कॉलेज के पास, काशी लाइब्रेरी',
     f1:'खुले सरकारी फ़ॉर्म',f2b:'सुबह 9 – रात 9',f2:'रोज़ खुला',f3:'टैक्स विशेषज्ञ',
@@ -440,7 +465,7 @@ html[lang=hi] .head h2{letter-spacing:0;line-height:1.35}
   function jobCard(j){
     var info=[];if(j.age)info.push({k:T('age'),v:j.age});if(j.posts)info.push({k:T('posts'),v:j.posts});
     (j.info||[]).forEach(function(r){info.push(r)});
-    return '<div class="job"><button aria-expanded="false"><div><div class="t">'+esc(j.name)+'</div><div class="m">'+esc(j.tag||T('lastOn',{d:fmt(j.last_date)}))+'</div></div>'+tag(j.last_date)+'</button>'+
+    return '<div class="job"><button aria-expanded="false"><div><div class="t">'+esc(j.name)+'</div><div class="m">'+esc(j.tag||T('lastOn',{d:fmt(j.last_date)}))+'</div></div><span class="r">'+tag(j.last_date)+'<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>'+
       '<div class="body">'+
         '<div class="ours"><p>'+T('ourJob')+'</p><a class="btn wa" target="_blank" rel="noopener" href="'+waLink(T('waJob',{x:j.name}))+'">'+T('waBtn')+'</a></div>'+
         rows(j.dates,T('dates'))+rows(j.fees,T('fees'))+rows(info,T('details'))+
@@ -478,7 +503,7 @@ html[lang=hi] .head h2{letter-spacing:0;line-height:1.35}
     el.innerHTML=schData.length?schData.map(function(s){
       var list=function(v){return Array.isArray(v)?v:(v?String(v).split('\n'):[])};
       var top=[];if(s.opens)top.push({k:T('opens'),v:fmt(s.opens)});top.push({k:T('last'),v:s.last_date?fmt(s.last_date):T('notFixed')});if(s.amount)top.push({k:T('amount'),v:s.amount});if(s.provider)top.push({k:T('provider'),v:s.provider});
-      return '<div class="job"><button aria-expanded="false"><div><div class="t">'+esc(s.name)+'</div><div class="m">'+esc(s.who||s.provider||'')+'</div></div>'+(s.last_date?tag(s.last_date):'<span class="tag amber">'+T('checkDate')+'</span>')+'</button>'+
+      return '<div class="job"><button aria-expanded="false"><div><div class="t">'+esc(s.name)+'</div><div class="m">'+esc(s.who||s.provider||'')+'</div></div>'+'<span class="r">'+(s.last_date?tag(s.last_date):'<span class="tag amber">'+T('checkDate')+'</span>')+'<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>'+
       '<div class="body"><div class="ours"><p>'+T('ourSch')+'</p><a class="btn wa" target="_blank" rel="noopener" href="'+waLink(T('waSch',{x:s.name}))+'">'+T('waBtn')+'</a></div>'+
       rows(top,T('schDates'))+(list(s.eligibility).length?rows(list(s.eligibility).map(function(x){return{k:x,v:''}}),T('who')):'')+
       (list(s.docs).length?rows(list(s.docs).map(function(x){return{k:x,v:''}}),T('docs')):'')+(s.note?'<p class="self">'+esc(s.note)+'</p>':'')+
