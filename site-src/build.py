@@ -79,7 +79,7 @@ def head(title, desc, path, extra=''):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=6">
+<link rel="stylesheet" href="/style.css?v=7">
 {extra}
 </head>
 <body>
@@ -135,7 +135,7 @@ def footer():
 <a class="wa-float" href="#" data-wa-generic aria-label="WhatsApp">{WA_ICON.replace('class="i"','')}</a>
 <dialog id="pm"><div class="pm" style="position:relative"><button class="x" type="button" aria-label="Close" data-close-pm>{ic("x")}</button><div data-pm-body></div></div></dialog>
 <script>window.KU={json.dumps({"phone":PHONE,"services":{s["slug"]:[s["name"][0],s["name"][1]] for s in S}}, ensure_ascii=False)};</script>
-<script src="/site.js?v=6" defer></script>
+<script src="/site.js?v=7" defer></script>
 </body></html>'''
 
 def svc_card(s):
@@ -179,7 +179,7 @@ def full_catalog():
            ('forms',('Students and Online Forms','छात्र और ऑनलाइन फ़ॉर्म'),('Job, admission, exam and scholarship forms.','नौकरी, एडमिशन, परीक्षा और छात्रवृत्ति फ़ॉर्म।'))]
     for key,name,intro in extra:
         items=[(s['name'][0],s['name'][1],s['slug']) for s in S if s['cat']==key]
-        cats.insert(len(cats)-1, dict(key=key,name=name,intro=intro,docs=[d for s in S if s['cat']==key for d in s['docs']][:4],items=items,price=(('Service charge ₹99 + government fee','सर्विस चार्ज ₹99 + सरकारी फ़ीस') if key=='docs' else ('Service charge from ₹199','सर्विस चार्ज ₹199 से'))))
+        cats.insert(len(cats)-1, dict(key=key,name=name,intro=intro,docs=[d for s in S if s['cat']==key for d in s['docs']][:4],items=items,price=(('Service charge ₹199 + government fee','सर्विस चार्ज ₹199 + सरकारी फ़ीस') if key=='docs' else ('Service charge from ₹199','सर्विस चार्ज ₹199 से'))))
     return cats
 
 def total_count():
@@ -386,6 +386,7 @@ def not_found():
 if __name__ == '__main__':
     shutil.copy('style.css', os.path.join(OUT, 'style.css'))
     shutil.copy('site.js', os.path.join(OUT, 'site.js'))
+    open(os.path.join(OUT, '_headers'), 'w').write("/*\n  Cache-Control: public, max-age=0, must-revalidate\n/img/*\n  Cache-Control: public, max-age=86400\n")
     home(); jobs(); not_found(); catalog_page()
     for s in S: service(s)
     print('built', len(S) + 3, 'pages')

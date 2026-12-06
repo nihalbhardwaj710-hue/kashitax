@@ -171,9 +171,9 @@ add(slug='loan-assistance', cat='loan', icon='bank',
 
 # ---------------- Documents ----------------
 def doc(slug, icon, name, short, lead, docs, extra=None, fee=None, time=('1–2 working days','1–2 कार्य दिवस')):
-  rates=[(('Our service charge', 'हमारा सर्विस चार्ज'), '₹99')]
+  rates=[(('Our service charge', 'हमारा सर्विस चार्ज'), '₹199')]
   if fee: rates.append((('Government fee', 'सरकारी फ़ीस'), fee))
-  add(slug=slug, cat='docs', icon=icon, name=name, short=short, lead=lead, price='₹99', govt=True, time=time, rates=rates,
+  add(slug=slug, cat='docs', icon=icon, name=name, short=short, lead=lead, price='₹199', govt=True, time=time, rates=rates,
       steps=[(('Send documents', 'दस्तावेज़ भेजें'), ('Send clear photos of the documents on WhatsApp.', 'दस्तावेज़ों की साफ़ फ़ोटो WhatsApp पर भेजें।')),
              (('We fill and pay', 'हम भरकर फ़ीस जमा करते हैं'), ('We fill the official form and pay the government fee with you.', 'हम आधिकारिक फ़ॉर्म भरते हैं और आपके साथ सरकारी फ़ीस जमा करते हैं।')),
              (('Receipt and tracking', 'रसीद और ट्रैकिंग'), ('You get the receipt PDF, and we tell you the next step.', 'रसीद की PDF मिलती है, और हम अगला कदम बताते हैं।'))] + ([extra] if extra else []),
@@ -232,8 +232,8 @@ add(slug='scholarship', cat='forms', icon='star',
   name=('Scholarship Forms', 'छात्रवृत्ति फ़ॉर्म'),
   short=('UP Scholarship, NSP and private scholarships.', 'UP छात्रवृत्ति, NSP और प्राइवेट छात्रवृत्तियाँ।'),
   lead=('We fill new and renewal scholarship forms, fix mistakes in UP Scholarship, and check your form before final lock so it is not rejected.', 'हम नए और नवीनीकरण छात्रवृत्ति फ़ॉर्म भरते हैं, UP छात्रवृत्ति की गलतियाँ सुधारते हैं, और फ़ाइनल लॉक से पहले जाँचते हैं ताकि फ़ॉर्म रिजेक्ट न हो।'),
-  price='₹51', price_from=True, time=('Same day', 'उसी दिन'), sch=True,
-  rates=[(('UP Scholarship document check', 'UP छात्रवृत्ति दस्तावेज़ जाँच'), '₹51'), (('UP Scholarship correction', 'UP छात्रवृत्ति सुधार'), '₹150'), (('New scholarship form', 'नया छात्रवृत्ति फ़ॉर्म'), ('From ₹199', '₹199 से'))],
+  price='₹199', time=('Same day', 'उसी दिन'), sch=True,
+  rates=[(('Scholarship form (new or renewal)', 'छात्रवृत्ति फ़ॉर्म (नया या नवीनीकरण)'), '₹199'), (('UP Scholarship correction', 'UP छात्रवृत्ति सुधार'), '₹150'), (('UP Scholarship document check', 'UP छात्रवृत्ति दस्तावेज़ जाँच'), '₹51')],
   steps=[(('Send your details', 'विवरण भेजें'), ('Aadhaar, marksheets, income and caste certificate, bank passbook.', 'आधार, मार्कशीट, आय और जाति प्रमाण पत्र, बैंक पासबुक।')),
          (('We fill or correct', 'हम भरते या सुधारते हैं'), ('We match every detail with your certificates.', 'हम हर जानकारी को आपके प्रमाण पत्रों से मिलाते हैं।')),
          (('Final print', 'फ़ाइनल प्रिंट'), ('You get the final print to submit at your college.', 'कॉलेज में जमा करने के लिए फ़ाइनल प्रिंट मिलता है।'))],
