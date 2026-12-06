@@ -184,5 +184,16 @@
     get('scholarships?select=*&order=popular.desc').then(function(l){sch=l.filter(function(s){var n=days(s.last_date);return n===null||n>=0});drawS()}).catch(function(){sfail=true;drawS()});
   }
 
+  /* footer groups: open on wide screens, tap-to-open on phones */
+  var wide=matchMedia('(min-width:641px)');
+  function fcols(){D.querySelectorAll('details.fcol').forEach(function(d){d.open=wide.matches})}
+  fcols();if(wide.addEventListener)wide.addEventListener('change',fcols);
+
+  /* floating WhatsApp button steps aside while a request form is on screen */
+  var fl=D.querySelector('.wa-float');
+  if(fl&&'IntersectionObserver' in window){var seen=new Set();
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)seen.add(e.target);else seen.delete(e.target)});fl.classList.toggle('away',seen.size>0)},{threshold:0.15});
+    D.querySelectorAll('form[data-lead],.apply,.quick').forEach(function(f){io.observe(f)});}
+
   apply();
 })();

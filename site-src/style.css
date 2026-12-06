@@ -418,3 +418,53 @@ html[lang=hi] .safe b.shine{letter-spacing:0}
 @media (prefers-reduced-motion:reduce){.flip .back{display:none}.flip .fc{animation:none}.safe b.shine{animation:none;color:var(--blue-d)}}
 
 .cprice{display:inline-block;margin-top:8px;background:#DCFCE7;color:#14532D;font-size:13px;font-weight:600;border-radius:8px;padding:4px 10px}
+
+/* ---------- mobile audit fixes (6 Dec) ---------- */
+.tl-short{display:none}
+.topbar b{font-size:12px}
+.chip i{font-size:12px}
+.logo small{font-size:12px}
+.wa-float{transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.wa-float.away{transform:translateY(120px);opacity:0;pointer-events:none}
+details.fcol summary{list-style:none;cursor:default;color:#fff;font-size:15px;font-weight:700;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+details.fcol summary::-webkit-details-marker{display:none}
+details.fcol summary svg{display:none}
+@media (max-width:640px){
+  .tl-long{display:none}.tl-short{display:inline}
+  .topbar .wrap{gap:8px;flex-wrap:nowrap;white-space:nowrap}
+  .logo small{display:none}
+  .hd .row{gap:8px}
+  .strip a{min-height:40px;padding:0 12px}
+  .crumb a{display:inline-block;padding:10px 0}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-18px;padding-right:18px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:none}
+  .rot{height:2.9em}.rot>span{white-space:normal;right:0}
+  .wa-float{width:52px;height:52px;right:14px;bottom:14px}
+  .wa-float svg{width:27px;height:27px}
+  footer{padding-top:36px}
+  footer .cols{gap:0}
+  footer .cols>div:first-child{margin-bottom:18px}
+  details.fcol{border-top:1px solid rgba(255,255,255,.12)}
+  details.fcol summary{cursor:pointer;margin:0;min-height:52px}
+  details.fcol summary svg{display:block;width:18px;height:18px;transition:transform .2s}
+  details.fcol[open] summary svg{transform:rotate(180deg)}
+  details.fcol .fl{padding-bottom:12px}
+  footer a{padding:9px 0}
+  footer .bot{margin-top:18px}
+  .catwrap .job>button{padding:13px 14px}
+  .catwrap .jobs{gap:8px}
+  .catwrap .r .tag{display:none}
+  section.cat{padding-bottom:32px}
+}
+@media (max-width:360px){.logo b{font-size:15px}.lang button{padding:0 8px}}
+.burger{flex:none}
+.topbar a{display:inline-block;padding:10px 0;margin:-6px 0}
+.lang button{min-width:40px;justify-content:center}
+.job>button>div{min-width:0;overflow-wrap:anywhere}
+.logo{min-width:0}.logo>span{min-width:0}
+@media (max-width:360px){.logo b{font-size:14.5px}.lang button{min-width:34px;padding:0 6px;font-size:12.5px}.hd .row{gap:6px}}
+@media (max-width:340px){.logo img{display:none}}
+
+.rot{height:2.9em}.rot>span{white-space:normal;right:0}
+@media (min-width:1181px) and (max-width:1420px){.hd .row{gap:14px}.nav{gap:0}.nav>.dd>button,.nav>a{padding:10px 8px;font-size:14px}.logo small{display:none}}

@@ -79,7 +79,7 @@ def head(title, desc, path, extra=''):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=7">
+<link rel="stylesheet" href="/style.css?v=8">
 {extra}
 </head>
 <body>
@@ -98,10 +98,10 @@ def header():
         drawer += f'<details><summary>{t(cname)}{ic("down")}</summary>{links}</details>'
     strip_items = ['gst-registration','gst-return','itr-filing','udyam-registration','project-report','pan-card','passport','govt-job-form','scholarship','tds-return']
     strip = ''.join(f'<a href="/services/{k}">{ic("check")}{t(BY[k]["name"])}</a>' for k in strip_items)
-    return f'''<div class="topbar"><div class="wrap"><b>{t(("LIVE","लाइव"))}</b><span>{t(("Government forms open now:","अभी खुले सरकारी फ़ॉर्म:"))} <span class="num" data-open-count>40+</span></span><a href="/jobs">{t(("See the list","सूची देखें"))}</a></div></div>
+    return f'''<div class="topbar"><div class="wrap"><b>{t(("LIVE","लाइव"))}</b><span class="tl-long">{t(("Government forms open now:","अभी खुले सरकारी फ़ॉर्म:"))} <span class="num" data-open-count>40+</span></span><span class="tl-short"><span class="num" data-open-count>40+</span> {t(("forms open","फ़ॉर्म खुले"))}</span><a href="/jobs">{t(("See the list","सूची देखें"))}</a></div></div>
 <header class="hd"><div class="wrap row">
   <a class="logo" href="/" aria-label="Kashi Universe home"><img src="/img/icon.png" alt="" width="40" height="40"><span><b>Kashi Universe</b><small>{t(("Tax, business and form services","टैक्स, बिज़नेस और फ़ॉर्म सेवाएँ"))}</small></span></a>
-  <nav class="nav" aria-label="Services">{menus}<a href="/all-services">{t(("All services","सभी सेवाएँ"))}</a><a href="/#team">{t(("Team","टीम"))}</a></nav>
+  <nav class="nav" aria-label="Services">{menus}<a href="/all-services">{t(("All services","सभी सेवाएँ"))}</a></nav>
   <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="hi" aria-pressed="false">हिंदी</button></div>
   <a class="btn b-yellow sm talk" href="#" data-wa-generic>{t(("Talk to an expert","विशेषज्ञ से बात करें"))}</a>
   <button class="burger" type="button" aria-label="Menu" aria-expanded="false" data-open-drawer><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">{ICON["menu"]}</svg></button>
@@ -125,9 +125,9 @@ def footer():
     <div><div class="brand"><img src="/img/icon.png" alt="" width="38" height="38"><b>Kashi Universe</b></div>
       <p>{t(("Tax, business and government form services for Ghazipur, Uttar Pradesh. Visit our office, or get your work done on WhatsApp.","ग़ाज़ीपुर, उत्तर प्रदेश के लिए टैक्स, बिज़नेस और सरकारी फ़ॉर्म सेवाएँ। ऑफ़िस आइए, या WhatsApp पर काम करवाइए।"))}</p>
       <p style="margin-top:12px"><a href="tel:+{PHONE}">{PHONE_SHOW}</a><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
-    <div><h4>{t(("GST and Income Tax","GST और आयकर"))}</h4>{col("gst")}{col("itax")}</div>
-    <div><h4>{t(("Business and Documents","बिज़नेस और दस्तावेज़"))}</h4>{col("loan")}{col("docs")}</div>
-    <div><h4>{t(("Students and More","छात्र और अन्य"))}</h4><a href="/all-services">{t(("All services (A to Z)","सभी सेवाएँ (पूरी सूची)"))}</a>{col("forms")}<a href="/jobs">{t(("Open government forms","खुले सरकारी फ़ॉर्म"))}</a>{col("other")}</div>
+    <details class="fcol"><summary>{t(("GST and Income Tax","GST और आयकर"))}{ic("down")}</summary><div class="fl">{col("gst")}{col("itax")}</div></details>
+    <details class="fcol"><summary>{t(("Business and Documents","बिज़नेस और दस्तावेज़"))}{ic("down")}</summary><div class="fl">{col("loan")}{col("docs")}</div></details>
+    <details class="fcol"><summary>{t(("Students and More","छात्र और अन्य"))}{ic("down")}</summary><div class="fl"><a href="/all-services">{t(("All services (A to Z)","सभी सेवाएँ (पूरी सूची)"))}</a>{col("forms")}<a href="/jobs">{t(("Open government forms","खुले सरकारी फ़ॉर्म"))}</a>{col("other")}</div></details>
   </div>
   <div class="bot"><span>© <span data-year>2026</span> Kashi Universe (Kashi Tax &amp; Business Services), {t(("Near Harishchandra PG College, Kashi Library, Ghazipur, Uttar Pradesh","हरिश्चंद्र पीजी कॉलेज के पास, काशी लाइब्रेरी, ग़ाज़ीपुर, उत्तर प्रदेश"))}</span>
   <span>{t(("We are not a government office. We fill forms on the official government websites.","हम सरकारी दफ़्तर नहीं हैं। हम आधिकारिक सरकारी वेबसाइटों पर फ़ॉर्म भरते हैं।"))}</span></div>
@@ -135,7 +135,7 @@ def footer():
 <a class="wa-float" href="#" data-wa-generic aria-label="WhatsApp">{WA_ICON.replace('class="i"','')}</a>
 <dialog id="pm"><div class="pm" style="position:relative"><button class="x" type="button" aria-label="Close" data-close-pm>{ic("x")}</button><div data-pm-body></div></div></dialog>
 <script>window.KU={json.dumps({"phone":PHONE,"services":{s["slug"]:[s["name"][0],s["name"][1]] for s in S}}, ensure_ascii=False)};</script>
-<script src="/site.js?v=9" defer></script>
+<script src="/site.js?v=10" defer></script>
 </body></html>'''
 
 def svc_card(s):
