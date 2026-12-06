@@ -8,8 +8,8 @@ STEPS = [
   (('You get the proof', 'प्रमाण पाएँ'), ('You get the filed copy or certificate on WhatsApp.', 'फ़ाइल की कॉपी या सर्टिफ़िकेट WhatsApp पर मिलता है।')),
 ]
 
-def g(key, name, intro, docs, items):
-    return dict(key=key, name=name, intro=intro, docs=docs, items=items)
+def g(key, name, intro, docs, items, price=None):
+    return dict(key=key, name=name, intro=intro, docs=docs, items=items, price=price)
 
 I = lambda en, hi, link=None: (en, hi, link)
 
@@ -92,7 +92,7 @@ CATALOG = [
     I('Police Verification and Character Certificate','पुलिस वेरिफ़िकेशन और चरित्र प्रमाण पत्र','complaints-and-certificates'), I('Electricity Bill, New Connection and Complaint','बिजली बिल, नया कनेक्शन और शिकायत'),
     I('Train, Bus and Flight Tickets','ट्रेन, बस और फ़्लाइट टिकट'), I('Mobile, DTH Recharge and Bill Payment','मोबाइल, DTH रिचार्ज और बिल भुगतान'), I('FASTag, Vehicle RC and Insurance','फ़ास्टैग, गाड़ी RC और बीमा'),
     I('Jeevan Pramaan (Life Certificate)','जीवन प्रमाण (लाइफ़ सर्टिफ़िकेट)'), I('Admit Card and Result Download','एडमिट कार्ड और रिज़ल्ट डाउनलोड'), I('CM Helpline and IGRS Complaint','CM हेल्पलाइन और IGRS शिकायत','complaints-and-certificates'),
-    I('Print, Scan, Photocopy and Lamination','प्रिंट, स्कैन, फ़ोटोकॉपी और लैमिनेशन'), I('Resume, CV and Biodata','रिज़्यूमे, CV और बायोडाटा','resume-and-biodata')]),
+    I('Print, Scan, Photocopy and Lamination','प्रिंट, स्कैन, फ़ोटोकॉपी और लैमिनेशन'), I('Resume, CV and Biodata','रिज़्यूमे, CV और बायोडाटा','resume-and-biodata')], price=('Service charge from ₹99','सर्विस चार्ज ₹99 से')),
 ]
 
 NOTE = ('Services that need CA certification, an audit or another legal qualification are done only by eligible professionals: a practising Chartered Accountant, Company Secretary, Cost Accountant or advocate. Loans are approved only by the bank or NBFC, as per their rules.',

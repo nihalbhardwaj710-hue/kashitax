@@ -416,3 +416,5 @@ dialog form[data-lead]{display:grid;gap:12px}
 html[lang=hi] .safe b.shine{letter-spacing:0}
 @keyframes shine{0%{background-position:100% 0}100%{background-position:-150% 0}}
 @media (prefers-reduced-motion:reduce){.flip .back{display:none}.flip .fc{animation:none}.safe b.shine{animation:none;color:var(--blue-d)}}
+
+.cprice{display:inline-block;margin-top:8px;background:#DCFCE7;color:#14532D;font-size:13px;font-weight:600;border-radius:8px;padding:4px 10px}

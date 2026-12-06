@@ -79,7 +79,7 @@ def head(title, desc, path, extra=''):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=5">
+<link rel="stylesheet" href="/style.css?v=6">
 {extra}
 </head>
 <body>
@@ -135,7 +135,7 @@ def footer():
 <a class="wa-float" href="#" data-wa-generic aria-label="WhatsApp">{WA_ICON.replace('class="i"','')}</a>
 <dialog id="pm"><div class="pm" style="position:relative"><button class="x" type="button" aria-label="Close" data-close-pm>{ic("x")}</button><div data-pm-body></div></div></dialog>
 <script>window.KU={json.dumps({"phone":PHONE,"services":{s["slug"]:[s["name"][0],s["name"][1]] for s in S}}, ensure_ascii=False)};</script>
-<script src="/site.js?v=5" defer></script>
+<script src="/site.js?v=6" defer></script>
 </body></html>'''
 
 def svc_card(s):
@@ -179,7 +179,7 @@ def full_catalog():
            ('forms',('Students and Online Forms','छात्र और ऑनलाइन फ़ॉर्म'),('Job, admission, exam and scholarship forms.','नौकरी, एडमिशन, परीक्षा और छात्रवृत्ति फ़ॉर्म।'))]
     for key,name,intro in extra:
         items=[(s['name'][0],s['name'][1],s['slug']) for s in S if s['cat']==key]
-        cats.insert(len(cats)-1, dict(key=key,name=name,intro=intro,docs=[d for s in S if s['cat']==key for d in s['docs']][:4],items=items))
+        cats.insert(len(cats)-1, dict(key=key,name=name,intro=intro,docs=[d for s in S if s['cat']==key for d in s['docs']][:4],items=items,price=(('Service charge ₹99 + government fee','सर्विस चार्ज ₹99 + सरकारी फ़ीस') if key=='docs' else ('Service charge from ₹199','सर्विस चार्ज ₹199 से'))))
     return cats
 
 def total_count():
@@ -198,7 +198,8 @@ def catalog_page():
             rows+=f"""<div class="job ci" data-name="{E(en.lower())} {E(hi)}"><button aria-expanded="false"><div><div class="t">{t((E(en),E(hi)))}</div></div><span class="r">{'<span class="tag green">'+t(("Details page","विवरण पेज"))+'</span>' if link else ''}<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
 <div class="body"><div class="cbody"><div><h3>{t(("Documents usually needed","आम तौर पर ज़रूरी दस्तावेज़"))}</h3><ul class="cdocs">{docs}</ul></div><div><h3>{t(("How it works","काम कैसे होता है"))}</h3><ol class="csteps">{steps}</ol></div></div>
 <div class="cacts"><button class="btn b-yellow sm" type="button" data-req="{E(en)}" data-req-hi="{E(hi)}">{t(("Request this service","यह सेवा चाहिए"))}</button>{det}</div></div></div>"""
-        secs+=f'<section class="cat" id="c-{c["key"]}"><div class="chead"><h2>{t(c["name"])}</h2><p>{t(c["intro"])}</p></div><div class="jobs">{rows}</div></section>'
+        pr=f'<span class="cprice">{t(c["price"])}</span>' if c.get('price') else ''
+        secs+=f'<section class="cat" id="c-{c["key"]}"><div class="chead"><h2>{t(c["name"])}</h2><p>{t(c["intro"])}</p>{pr}</div><div class="jobs">{rows}</div></section>'
     body=f"""{header()}
 <main id="main">
 <section class="sp-hero" style="padding-bottom:24px"><div class="wrap"><div class="crumb"><a href="/">{t(("Home","होम"))}</a> / {t(("All services","सभी सेवाएँ"))}</div>
@@ -259,7 +260,7 @@ def home():
 </div></section>
 
 <section class="s alt" id="forms"><div class="wrap">
-  <div class="head row"><div><h2>{t(("Government forms closing soon","जल्द बंद होने वाले सरकारी फ़ॉर्म"))}</h2><p>{t(("Updated every day at 8 AM and 5 PM. We fill any of these for ₹210.","रोज़ सुबह 8 और शाम 5 बजे अपडेट। इनमें से कोई भी फ़ॉर्म हम ₹210 में भरते हैं।"))}</p></div>
+  <div class="head row"><div><h2>{t(("Government forms closing soon","जल्द बंद होने वाले सरकारी फ़ॉर्म"))}</h2><p>{t(("Updated every day at 8 AM and 5 PM. We fill any of these from ₹199.","रोज़ सुबह 8 और शाम 5 बजे अपडेट। इनमें से कोई भी फ़ॉर्म हम ₹199 से भरते हैं।"))}</p></div>
   <a class="btn b-line" href="/jobs">{t(("See all forms","सभी फ़ॉर्म देखें"))}{ic("right")}</a></div>
   <div class="jobs" id="jobList" data-limit="6"><div class="empty">{t(("Loading…","लोड हो रहा है…"))}</div></div>
 </div></section>
@@ -361,19 +362,19 @@ def jobs():
 <main id="main">
 <section class="sp-hero" style="padding-bottom:20px"><div class="wrap"><div class="crumb"><a href="/">{t(("Home","होम"))}</a> / {t(("Government forms","सरकारी फ़ॉर्म"))}</div>
 <h1 style="font-size:38px">{t(("Open government forms","खुले सरकारी फ़ॉर्म"))}</h1>
-<p class="lead" style="color:var(--muted);margin-top:10px;max-width:680px">{t(("UP forms first, then all-India forms, with last dates. Tap a form to see dates, fees, age limit and posts. We fill any form for ₹210, paid after the form is filled.","पहले UP के फ़ॉर्म, फिर पूरे भारत के, आख़िरी तारीख़ के साथ। फ़ॉर्म पर टैप करें: तारीख़, फ़ीस, आयु सीमा और पद दिखेंगे। कोई भी फ़ॉर्म हम ₹210 में भरते हैं, भुगतान फ़ॉर्म भरने के बाद।"))}</p></div></section>
+<p class="lead" style="color:var(--muted);margin-top:10px;max-width:680px">{t(("UP forms first, then all-India forms, with last dates. Tap a form to see dates, fees, age limit and posts. We fill any form from ₹199, paid after the form is filled.","पहले UP के फ़ॉर्म, फिर पूरे भारत के, आख़िरी तारीख़ के साथ। फ़ॉर्म पर टैप करें: तारीख़, फ़ीस, आयु सीमा और पद दिखेंगे। कोई भी फ़ॉर्म हम ₹199 से भरते हैं, भुगतान फ़ॉर्म भरने के बाद।"))}</p></div></section>
 <section class="s" style="padding-top:20px"><div class="wrap">
   <div class="toolbar"><input class="search" id="jobSearch" type="search" data-ph-en="Search forms, e.g. UP Police, UPTET, BPSC" data-ph-hi="फ़ॉर्म खोजें, जैसे UP Police, UPTET, BPSC" aria-label="Search"><span class="count" id="jobCount"></span></div>
   <div class="jobs" id="jobList"><div class="empty">{t(("Loading…","लोड हो रहा है…"))}</div></div>
   <div style="display:flex;justify-content:center;margin-top:20px"><button class="btn b-line" id="moreJobs" hidden>{t(("Show more forms","और फ़ॉर्म दिखाएँ"))}</button></div>
 </div></section>
 <section class="s alt" id="scholarship"><div class="wrap">
-  <div class="head"><h2>{t(("Scholarships","छात्रवृत्ति"))}</h2><p>{t(("Open scholarships and current UP Scholarship work. We fill the form for ₹250, after the work.","खुली छात्रवृत्तियाँ और UP छात्रवृत्ति का चल रहा काम। फ़ॉर्म हम ₹250 में भरते हैं, काम के बाद।"))}</p></div>
+  <div class="head"><h2>{t(("Scholarships","छात्रवृत्ति"))}</h2><p>{t(("Open scholarships and current UP Scholarship work. We fill the form from ₹199, after the work.","खुली छात्रवृत्तियाँ और UP छात्रवृत्ति का चल रहा काम। फ़ॉर्म हम ₹199 से भरते हैं, काम के बाद।"))}</p></div>
   <div class="jobs" id="schList"><div class="empty">{t(("Loading…","लोड हो रहा है…"))}</div></div>
 </div></section>
 </main>
 {footer()}'''
-    write('jobs.html', head('Open Government Job Forms and Scholarships | Kashi Universe, Ghazipur', 'Latest open government job forms (UP and all-India) and scholarships with last dates, fees and age limits. We fill any form for ₹210.', '/jobs') + body)
+    write('jobs.html', head('Open Government Job Forms and Scholarships | Kashi Universe, Ghazipur', 'Latest open government job forms (UP and all-India) and scholarships with last dates, fees and age limits. We fill any form from ₹199.', '/jobs') + body)
 
 def not_found():
     body = f'''{header()}<main id="main"><section class="s"><div class="wrap" style="text-align:center;max-width:640px">
