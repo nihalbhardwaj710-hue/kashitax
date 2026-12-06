@@ -47,7 +47,7 @@
   var SB='https://cseihjydtgbkqjfghmew.supabase.co',SK='sb_publishable_D9F3AH6E2nEXbjCgzIOwuA_gSWTiGXv';
   function guestToken(name,phone){
     try{var c=JSON.parse(sessionStorage.getItem('ku_guest')||'null');if(c&&c.exp>Date.now()+60000)return Promise.resolve(c.tok)}catch(e){}
-    return fetch(SB+'/auth/v1/signup',{method:'POST',headers:{apikey:SK,'Content-Type':'application/json'},body:JSON.stringify({data:{full_name:name,phone:'+91'+phone}})})
+    return fetch(SB+'/auth/v1/signup',{method:'POST',headers:{apikey:SK,'Content-Type':'application/json'},body:JSON.stringify({data:{full_name:name}})})
       .then(function(r){return r.json()}).then(function(d){if(!d.access_token)throw 0;try{sessionStorage.setItem('ku_guest',JSON.stringify({tok:d.access_token,exp:Date.now()+(d.expires_in||3600)*1000}))}catch(e){}return d.access_token});
   }
   function sendLead(name,phone,svc){

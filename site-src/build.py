@@ -135,7 +135,7 @@ def footer():
 <a class="wa-float" href="#" data-wa-generic aria-label="WhatsApp">{WA_ICON.replace('class="i"','')}</a>
 <dialog id="pm"><div class="pm" style="position:relative"><button class="x" type="button" aria-label="Close" data-close-pm>{ic("x")}</button><div data-pm-body></div></div></dialog>
 <script>window.KU={json.dumps({"phone":PHONE,"services":{s["slug"]:[s["name"][0],s["name"][1]] for s in S}}, ensure_ascii=False)};</script>
-<script src="/site.js?v=7" defer></script>
+<script src="/site.js?v=8" defer></script>
 </body></html>'''
 
 def svc_card(s):
