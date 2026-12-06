@@ -3,6 +3,7 @@
 import os, json, html, shutil
 from data import *
 from catalog import CATALOG, STEPS, NOTE
+from icons import svc_icon
 
 OUT = '/home/claude/kashitax/website'
 SITE = 'https://kashitax.pages.dev'
@@ -79,7 +80,7 @@ def head(title, desc, path, extra=''):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=8">
+<link rel="stylesheet" href="/style.css?v=9">
 {extra}
 </head>
 <body>
@@ -135,11 +136,11 @@ def footer():
 <a class="wa-float" href="#" data-wa-generic aria-label="WhatsApp">{WA_ICON.replace('class="i"','')}</a>
 <dialog id="pm"><div class="pm" style="position:relative"><button class="x" type="button" aria-label="Close" data-close-pm>{ic("x")}</button><div data-pm-body></div></div></dialog>
 <script>window.KU={json.dumps({"phone":PHONE,"services":{s["slug"]:[s["name"][0],s["name"][1]] for s in S}}, ensure_ascii=False)};</script>
-<script src="/site.js?v=10" defer></script>
+<script src="/site.js?v=11" defer></script>
 </body></html>'''
 
 def svc_card(s):
-    return f'''<a class="sv" href="/services/{s["slug"]}"><span class="tt"><span class="ic">{ic(s["icon"])}</span><h3>{t(s["name"])}</h3></span><p>{t(s["short"])}</p>
+    return f'''<a class="sv" href="/services/{s["slug"]}"><span class="tt">{svc_icon(s["slug"], s["cat"])}<h3>{t(s["name"])}</h3></span><p>{t(s["short"])}</p>
 <span class="ft"><b>{price_label(s)}</b><span>{t(("Details","विवरण"))}{ic("right")}</span></span></a>'''
 
 def options():
@@ -329,7 +330,7 @@ def service(s):
 <section class="sp-hero"><div class="wrap sp">
   <div>
     <div class="crumb"><a href="/">{t(("Home","होम"))}</a> / <a href="/#services">{t(cat)}</a> / {t(s["name"])}</div>
-    <h1>{t(s["name"])}</h1>
+    <div class="sph">{svc_icon(s["slug"], s["cat"])}<h1>{t(s["name"])}</h1></div>
     <p class="lead">{t(s["lead"])}</p>
     <div class="kpis"><div><span>{t(("Our charge","हमारा चार्ज"))}</span><b>{price_label(s)}</b></div><div><span>{t(("Time","समय"))}</span><b>{t(s["time"])}</b></div><div><span>{t(("Payment","भुगतान"))}</span><b>{t(("After the work","काम के बाद"))}</b></div></div>
     <nav class="ptabs" aria-label="On this page"><a href="#how">{t(("How it works","काम कैसे होता है"))}</a><a href="#docs">{t(("Documents","दस्तावेज़"))}</a><a href="#price">{t(("Price","रेट"))}</a>{f'<a href="#faq">{t(("Questions","सवाल"))}</a>' if s["faq"] else ''}</nav>

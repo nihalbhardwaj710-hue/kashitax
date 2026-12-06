@@ -468,3 +468,13 @@ details.fcol summary svg{display:none}
 
 .rot{height:2.9em}.rot>span{white-space:normal;right:0}
 @media (min-width:1181px) and (max-width:1420px){.hd .row{gap:14px}.nav{gap:0}.nav>.dd>button,.nav>a{padding:10px 8px;font-size:14px}.logo small{display:none}}
+
+/* service icons: tinted tile beside the title */
+.sv .tt{gap:12px}
+.sv .ic{width:44px;height:44px;border-radius:12px;align-items:center;justify-content:center;flex:none}
+.sv .ic svg{width:27px;height:27px;stroke-width:1.9}
+.sv:hover .ic{transform:scale(1.05)}
+.sv .ic{transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+
+.sph{display:flex;align-items:center;gap:14px}.sph .ic{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex:none}.sph .ic svg{width:30px;height:30px}
+@media (max-width:640px){.sph .ic{width:46px;height:46px;border-radius:13px}.sph .ic svg{width:25px;height:25px}}

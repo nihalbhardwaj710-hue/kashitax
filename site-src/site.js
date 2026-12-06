@@ -44,15 +44,17 @@
     tb.onkeydown=function(e){var n=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(n){var j=(i+n+tabs.length)%tabs.length;tabs[j].focus();tabs[j].click()}}});
 
   /* lead forms -> request in the Kashi Universe app (admin gets a notification); WhatsApp if that fails */
-  var SB='https://cseihjydtgbkqjfghmew.supabase.co',SK='sb_publishable_D9F3AH6E2nEXbjCgzIOwuA_gSWTiGXv';
+  // On the live site go through our own /sb path (works where mobile networks block supabase.co); direct as backup.
+  var SB_DIRECT='https://cseihjydtgbkqjfghmew.supabase.co',SB=/(^|\.)pages\.dev$|kashi/i.test(location.hostname)&&!/^(localhost|127\.)/.test(location.hostname)?location.origin+'/sb':SB_DIRECT,SK='sb_publishable_D9F3AH6E2nEXbjCgzIOwuA_gSWTiGXv';
+  function sbFetch(path,opt){return fetch(SB+path,opt).then(function(r){if(r.status>=500&&SB!==SB_DIRECT)throw 0;return r}).catch(function(){return SB===SB_DIRECT?Promise.reject(0):fetch(SB_DIRECT+path,opt)})}
   function guestToken(name,phone){
     try{var c=JSON.parse(sessionStorage.getItem('ku_guest')||'null');if(c&&c.exp>Date.now()+60000)return Promise.resolve(c.tok)}catch(e){}
-    return fetch(SB+'/auth/v1/signup',{method:'POST',headers:{apikey:SK,'Content-Type':'application/json'},body:JSON.stringify({data:{full_name:name}})})
+    return sbFetch('/auth/v1/signup',{method:'POST',headers:{apikey:SK,'Content-Type':'application/json'},body:JSON.stringify({data:{full_name:name}})})
       .then(function(r){return r.json()}).then(function(d){if(!d.access_token)throw 0;try{sessionStorage.setItem('ku_guest',JSON.stringify({tok:d.access_token,exp:Date.now()+(d.expires_in||3600)*1000}))}catch(e){}return d.access_token});
   }
   function sendLead(name,phone,svc){
     return guestToken(name,phone).then(function(tok){
-      return fetch(SB+'/rest/v1/requests?select=request_no',{method:'POST',headers:{apikey:SK,Authorization:'Bearer '+tok,'Content-Type':'application/json',Prefer:'return=representation'},
+      return sbFetch('/rest/v1/requests?select=request_no',{method:'POST',headers:{apikey:SK,Authorization:'Bearer '+tok,'Content-Type':'application/json',Prefer:'return=representation'},
         body:JSON.stringify({kind:'callback',service_name:('Call back: '+svc+' (website)').slice(0,100),contact_name:name.slice(0,80),contact_phone:'+91'+phone,customer_note:('Sent from website: '+location.pathname).slice(0,300),details:{source:'website',page:location.pathname.slice(0,100)}})});
     }).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rows){return rows&&rows[0]&&rows[0].request_no});
   }
@@ -117,13 +119,13 @@
   if(pm)pm.addEventListener('click',function(e){if(e.target===pm)pm.close()});
 
   /* live forms data */
-  var API='https://cseihjydtgbkqjfghmew.supabase.co/rest/v1/',KEY='sb_publishable_D9F3AH6E2nEXbjCgzIOwuA_gSWTiGXv';
+  var KEY=SK;
   var today=Math.floor((Date.now()+5.5*3600e3)/86400000);
   function days(d){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||'');return m?Math.floor(Date.UTC(+m[1],+m[2]-1,+m[3])/86400000)-today:null}
   var MON={en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],hi:['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर']};
   function fmt(d){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||'');return m?(+m[3])+' '+MON[L()][+m[2]-1]+' '+m[1]:''}
   function tag(d){var n=days(d);if(n===null)return '';var c=n<=3?'red':n<=10?'amber':'green';return '<span class="tag '+c+'">'+(n===0?T('Last date today','आज आख़िरी तारीख़'):n===1?T('Last date tomorrow','कल आख़िरी तारीख़'):T(n+' days left',n+' दिन बाकी'))+'</span>'}
-  function get(p){var c=new AbortController();var t=setTimeout(function(){c.abort()},12000);return fetch(API+p,{headers:{apikey:KEY,Authorization:'Bearer '+KEY},signal:c.signal}).then(function(r){clearTimeout(t);if(!r.ok)throw 0;return r.json()})}
+  function get(p,tries){tries=tries==null?2:tries;var c=new AbortController();var t=setTimeout(function(){c.abort()},15000);return sbFetch('/rest/v1/'+p,{headers:{apikey:KEY,Authorization:'Bearer '+KEY},signal:c.signal}).then(function(r){clearTimeout(t);if(!r.ok)throw 0;return r.json()}).catch(function(e){clearTimeout(t);if(tries>1)return new Promise(function(res){setTimeout(res,1200)}).then(function(){return get(p,tries-1)});throw e})}
   var CH='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
   function rows(list,title){if(!list||!list.length)return '';return '<div class="box"><h4>'+esc(title)+'</h4>'+list.map(function(r){return '<div><span>'+esc(r.k)+'</span><b>'+esc(r.v)+'</b></div>'}).join('')+'</div>'}
   function sortDays(a,b){return (days(a.last_date)==null?999:days(a.last_date))-(days(b.last_date)==null?999:days(b.last_date))}
