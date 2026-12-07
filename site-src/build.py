@@ -80,7 +80,7 @@ def head(title, desc, path, extra=''):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=13">
+<link rel="stylesheet" href="/style.css?v=14">
 {extra}
 </head>
 <body>
@@ -444,6 +444,17 @@ def students():
 <div class="crumb"><a href="/">{t(("Home","होम"))}</a> / {t(("Students","छात्र"))}</div>
 <h1>{t(("Students","छात्र"))}</h1>
 <p class="lead">{t(("Scholarships, forms and results, explained simply.","स्कॉलरशिप, फ़ॉर्म और रिज़ल्ट, आसान भाषा में।"))}</p>
+<div class="tabcard"><span class="tbadge">{t(("NEW","नया"))} 🔥</span>
+<h2>📱 {t(("Free Tablet: check your name and e-KYC","फ़्री टैबलेट: नाम और e-KYC चेक करें"))}</h2>
+<p class="tsub">{t(("UP Free Tablet Yojana (Swami Vivekananda Yuva Sashaktikaran Yojana)","UP फ़्री टैबलेट योजना (स्वामी विवेकानंद युवा सशक्तिकरण योजना)"))}</p>
+<a class="btn b-navy full" href="https://digishakti.up.gov.in" target="_blank" rel="noopener">{t(("Check your name","नाम चेक करें"))}{ic("right")}</a>
+<p class="thow">{t(("Choose university → choose college → enter enrollment number → Search","यूनिवर्सिटी चुनें → कॉलेज चुनें → एनरोलमेंट नंबर डालें → Search"))}</p>
+<a class="btn b-yellow full" href="https://digishakti.up.gov.in" target="_blank" rel="noopener">{t(("e-KYC status / do e-KYC","e-KYC स्टेटस / e-KYC करें"))}{ic("right")}</a>
+<p class="thow">{t(("On the home page, tap “e-KYC through MeriPehchaan”","होमपेज पर “e-KYC through MeriPehchaan” वाला विकल्प दबाएँ"))}</p>
+<p class="tnote">{t(("There is no form or fee for the tablet. Anyone asking for money is a fraud. Do not tell your OTP to anyone.","टैबलेट के लिए कोई फ़ॉर्म या फ़ीस नहीं है। कोई पैसे माँगे तो धोखा है। अपना OTP किसी को मत बताइए।"))}<br>
+{t(("Name not found? Meet your college’s nodal officer; the college sends the data.","नाम नहीं मिला? अपने कॉलेज के नोडल अधिकारी से मिलें, डेटा कॉलेज ही भेजता है।"))}<br>
+{t(("This is a link to the government portal. We are a private service centre, not a government department.","यह सरकारी पोर्टल का लिंक है। हम प्राइवेट सर्विस सेंटर हैं, सरकारी विभाग नहीं।"))}</p>
+</div>
 <div style="margin-top:18px">{sch_check_card()}</div>
 <h2>🎓 {t(("Scholarships","स्कॉलरशिप"))}</h2>
 {hdfc_card()}
