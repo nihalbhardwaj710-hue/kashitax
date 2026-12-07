@@ -535,3 +535,12 @@ details.fcol summary svg{display:none}
 .ig-ic{width:40px;height:40px;border-radius:12px;background:#FCE7F0;color:#B4235A;display:grid;place-items:center;flex:none}.ig-ic svg{width:22px;height:22px}
 .ig b{display:block;color:var(--navy)}.ig span span{font-size:13px;color:var(--muted)}.ig em{margin-left:auto;font-style:normal;font-weight:700;color:#B4235A;font-size:14px}
 .schk .note{margin-top:22px;font-size:13px;color:var(--muted)}
+
+/* students card shine (7 Dec): only a soft light sweeps across */
+.path.stu{position:relative;overflow:hidden}
+.path.stu::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;pointer-events:none;
+  background:linear-gradient(100deg,transparent 0%,rgba(255,214,90,.0) 15%,rgba(255,214,90,.55) 50%,rgba(255,214,90,0) 85%,transparent 100%);
+  transform:skewX(-18deg);animation:stuShine 2.8s ease-in-out infinite}
+@keyframes stuShine{0%{left:-60%}55%,100%{left:130%}}
+.newchip{display:inline-block;font-style:normal;background:var(--yellow);color:var(--navy);font-size:10.5px;font-weight:700;border-radius:7px;padding:0 6px;margin-left:4px;vertical-align:2px;line-height:1.7}
+@media (prefers-reduced-motion:reduce){.path.stu::after{display:none}}

@@ -80,7 +80,7 @@ def head(title, desc, path, extra=''):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=11">
+<link rel="stylesheet" href="/style.css?v=12">
 {extra}
 </head>
 <body>
@@ -236,7 +236,7 @@ def home():
 <nav class="paths" aria-label="{E("Choose a section")}"><div class="wrap">
   <div class="path biz"><a class="pm-main" href="/all-services"><span class="pi" aria-hidden="true">₹</span><span><b>{t(("Tax and Business","टैक्स और बिज़नेस"))}</b><small>{t(("GST, income tax, loans, documents","GST, आयकर, लोन, दस्तावेज़"))}</small></span></a>
     <a class="pig" href="{IG_BIZ}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@kashiuniverse.in</a></div>
-  <div class="path stu"><a class="pm-main" href="/jobs"><span class="pi" aria-hidden="true">🎓</span><span><b>{t(("Students","छात्र"))}</b><small>{t(("Forms, scholarships, jobs","फ़ॉर्म, स्कॉलरशिप, नौकरी"))}</small></span></a>
+  <div class="path stu"><a class="pm-main" href="/scholarship-check"><span class="pi" aria-hidden="true">🎓</span><span><b>{t(("Students","छात्र"))} <i class="newchip">{t(("NEW","नया"))}</i></b><small>{t(("Check scholarship money","स्कॉलरशिप पैसा चेक करें"))}</small></span></a>
     <a class="pig" href="{IG_STU}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@studentupdate.in</a></div>
 </div></nav>
 <section class="hero"><div class="wrap grid">
