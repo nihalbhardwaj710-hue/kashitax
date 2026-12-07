@@ -80,7 +80,7 @@ def head(title, desc, path, extra=''):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=12">
+<link rel="stylesheet" href="/style.css?v=13">
 {extra}
 </head>
 <body>
@@ -236,7 +236,7 @@ def home():
 <nav class="paths" aria-label="{E("Choose a section")}"><div class="wrap">
   <div class="path biz"><a class="pm-main" href="/all-services"><span class="pi" aria-hidden="true">₹</span><span><b>{t(("Tax and Business","टैक्स और बिज़नेस"))}</b><small>{t(("GST, income tax, loans, documents","GST, आयकर, लोन, दस्तावेज़"))}</small></span></a>
     <a class="pig" href="{IG_BIZ}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@kashiuniverse.in</a></div>
-  <div class="path stu"><a class="pm-main" href="/scholarship-check"><span class="pi" aria-hidden="true">🎓</span><span><b>{t(("Students","छात्र"))} <i class="newchip">{t(("NEW","नया"))}</i></b><small>{t(("Check scholarship money","स्कॉलरशिप पैसा चेक करें"))}</small></span></a>
+  <div class="path stu"><a class="pm-main" href="/students"><span class="pi" aria-hidden="true">🎓</span><span><b>{t(("Students","छात्र"))} <i class="newchip">{t(("NEW","नया"))}</i></b><small>{t(("Scholarship money check, HDFC","स्कॉलरशिप पैसा चेक, HDFC"))}</small></span></a>
     <a class="pig" href="{IG_STU}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@studentupdate.in</a></div>
 </div></nav>
 <section class="hero"><div class="wrap grid">
@@ -431,6 +431,75 @@ def scholarship_check():
 {footer()}'''
     write('scholarship-check.html', head('Scholarship money check (PFMS) | Kashi Universe', 'Check whether your UP scholarship money has come, with your bank account number on the official PFMS website. Simple 4 steps.', '/scholarship-check') + body)
 
+HDFC_URL = 'https://www.buddy4study.com/page/hdfc-bank-parivartans-ecss-programme'
+def hdfc_card():
+    return f'''<div class="schcard"><b>{t(("HDFC Parivartan Scholarship 2026-27","HDFC परिवर्तन स्कॉलरशिप 2026-27"))}</b>
+<span>{t(("Class 1 to PG · ₹15,000 to ₹75,000 · Last date 15 December","कक्षा 1 से PG तक · ₹15,000 से ₹75,000 तक · आख़िरी तारीख़ 15 दिसंबर"))}</span>
+<a class="btn b-yellow" href="/hdfc-parivartan">{t(("See details","विवरण देखें"))}{ic("right")}</a></div>'''
+
+def students():
+    body = f'''{header()}
+<main id="main" class="schk">
+<section class="s"><div class="wrap narrow">
+<div class="crumb"><a href="/">{t(("Home","होम"))}</a> / {t(("Students","छात्र"))}</div>
+<h1>{t(("Students","छात्र"))}</h1>
+<p class="lead">{t(("Scholarships, forms and results, explained simply.","स्कॉलरशिप, फ़ॉर्म और रिज़ल्ट, आसान भाषा में।"))}</p>
+<div style="margin-top:18px">{sch_check_card()}</div>
+<h2>🎓 {t(("Scholarships","स्कॉलरशिप"))}</h2>
+{hdfc_card()}
+<a class="morelink" href="/jobs#scholarship">{t(("All open scholarships","सभी खुली स्कॉलरशिप"))}{ic("right")}</a>
+<a class="morelink" href="/jobs">{t(("Open government job forms","खुले सरकारी नौकरी फ़ॉर्म"))}{ic("right")}</a>
+<a class="ig" href="{IG_STU}" target="_blank" rel="noopener"><span class="ig-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><span><b>@studentupdate.in</b><span>{t(("Scholarship, result and vacancy updates in simple Hindi","स्कॉलरशिप, रिज़ल्ट और वैकेंसी अपडेट आसान हिंदी में"))}</span></span><em>{t(("Follow","फ़ॉलो करें"))}</em></a>
+</div></section></main>
+{footer()}'''
+    write('students.html', head('Students: scholarships and forms | Kashi Universe', 'Check scholarship money (PFMS), HDFC Parivartan Scholarship 2026-27 and open government forms.', '/students') + body)
+
+def hdfc():
+    amt = [(("Class 1 to 6","कक्षा 1 से 6"),"₹15,000"),(("Class 7 to 12, ITI, Diploma, Polytechnic","कक्षा 7 से 12, ITI, डिप्लोमा, पॉलिटेक्निक"),"₹18,000"),
+           (("BA, BSc, BCom","BA, BSc, BCom"),"₹30,000"),(("Professional UG like B.Tech","B.Tech जैसे प्रोफ़ेशनल UG"),"₹50,000"),
+           (("PG (MA, MSc, MCom)","PG (MA, MSc, MCom)"),"₹35,000"),(("Professional PG like MBA","MBA जैसे प्रोफ़ेशनल PG"),"₹75,000")]
+    rows = ''.join(f'<tr><td>{t(a)}</td><td class="num">{v}</td></tr>' for a,v in amt)
+    steps = [("Tap the “Open official form” button below (it opens on Buddy4Study)","नीचे “ऑफ़िशियल फ़ॉर्म खोलें” बटन दबाएँ (Buddy4Study पर खुलेगा)"),
+             ("Register or log in","रजिस्टर या लॉगिन करें"),("Verify with Aadhaar","आधार से वेरिफ़ाई करें"),
+             ("Choose the category for your class","अपनी कक्षा वाली कैटेगरी चुनें"),("Fill in the form and tap Submit","फ़ॉर्म भरें और Submit दबाएँ")]
+    st = ''.join(f'<li><span class="n">{i+1}</span><div><b>{t(x)}</b></div></li>' for i,x in enumerate(steps))
+    wa_en = 'https://wa.me/{n}?text=' + 'HDFC%20Parivartan%20form%20bharwana%20hai'
+    body = f'''{header()}
+<main id="main" class="schk">
+<section class="s"><div class="wrap narrow">
+<div class="crumb"><a href="/">{t(("Home","होम"))}</a> / <a href="/students">{t(("Students","छात्र"))}</a> / HDFC Parivartan</div>
+<h1>{t(("HDFC Parivartan Scholarship 2026-27","HDFC परिवर्तन स्कॉलरशिप 2026-27"))}</h1>
+<p class="lead">{t(("Class 1 to PG · ₹15,000 to ₹75,000 a year · Last date 15 December 2026","कक्षा 1 से PG तक · ₹15,000 से ₹75,000 सालाना · आख़िरी तारीख़ 15 दिसंबर 2026"))}</p>
+<a class="jump" href="#help">{t(("Can’t fill it yourself? We will fill it for you","ख़ुद नहीं भर पा रहे? हम भर देंगे"))}{ic("right")}</a>
+<h2>{t(("How much you get","कितना मिलेगा"))}</h2>
+<table class="amt"><thead><tr><th>{t(("Class / course","कक्षा / कोर्स"))}</th><th>{t(("Amount","राशि"))}</th></tr></thead><tbody>{rows}</tbody></table>
+<h2>{t(("Conditions","शर्तें"))}</h2>
+<ul class="conds"><li>{t(("At least 55% marks in your last exam","पिछली परीक्षा में कम से कम 55% अंक"))}</li><li>{t(("Family income ₹2.5 lakh a year or less","घर की सालाना आमदनी ₹2.5 लाख या कम"))}</li></ul>
+<h2>{t(("How to fill it","कैसे भरें"))}</h2>
+<ol class="steps4">{st}</ol>
+<p class="okline">✅ {t(("No biometric, nothing to submit at school, everything is online.","न बायोमेट्रिक, न स्कूल में जमा करना, सब ऑनलाइन।"))}</p>
+<a class="btn b-navy full big" href="{HDFC_URL}" target="_blank" rel="noopener">{t(("Open official form","ऑफ़िशियल फ़ॉर्म खोलें"))}{ic("right")}</a>
+<p class="small">{t(("Opens the official scholarship page on Buddy4Study in a new tab. Check the last date there too.","Buddy4Study पर स्कॉलरशिप का ऑफ़िशियल पेज नए टैब में खुलेगा। आख़िरी तारीख़ वहाँ भी देख लें।"))}</p>
+<div class="help hbig" id="help">
+<h2>{t(("Can’t fill it yourself? We will fill it 🤝","ख़ुद नहीं भर पा रहे? हम भर देंगे 🤝"))}</h2>
+<p class="fee">{t(("Service charge ₹250, paid after the form is complete","सेवा शुल्क ₹250, पैसा फ़ॉर्म पूरा होने के बाद"))}</p>
+<form data-lead novalidate>
+  <div class="field"><label for="h-n">{t(("Your name","आपका नाम"))}</label><input id="h-n" name="name" autocomplete="name" required><span class="msg">{t(("Please write your name","कृपया नाम लिखें"))}</span></div>
+  <div class="field"><label for="h-m">{t(("Mobile number","मोबाइल नंबर"))}</label><input id="h-m" name="mobile" inputmode="numeric" autocomplete="tel" maxlength="13" required><span class="msg">{t(("Enter a 10-digit mobile number","10 अंकों का मोबाइल नंबर लिखें"))}</span></div>
+  <div class="field"><label for="h-s">{t(("Scholarship","स्कॉलरशिप"))}</label><select id="h-s" name="service">
+    <option value="@HDFC Parivartan Scholarship|HDFC परिवर्तन स्कॉलरशिप" selected>HDFC Parivartan / HDFC परिवर्तन</option>
+    <option value="@Other scholarship|दूसरी स्कॉलरशिप">Other scholarship / दूसरी स्कॉलरशिप</option></select></div>
+  <button class="btn b-yellow full" type="submit"><span class="lbl">{t(("Send request","अनुरोध भेजें"))}</span></button>
+  <div class="done" hidden role="status"></div>
+  <p class="tiny">{t(("Only your name and mobile. We never ask for Aadhaar number, OTP or passwords here.","सिर्फ़ नाम और मोबाइल। हम यहाँ आधार नंबर, OTP या पासवर्ड कभी नहीं माँगते।"))}</p>
+</form>
+<p class="wa2">WhatsApp: <a href="{wa_en.format(n="918317004490")}" target="_blank" rel="noopener">83170 04490</a> / <a href="{wa_en.format(n="919559873009")}" target="_blank" rel="noopener">95598 73009</a></p>
+</div>
+<p class="note">{t(("Students are selected by HDFC Bank; we give no guarantee. We are a private service centre and have no connection with HDFC Bank.","चयन HDFC बैंक करता है, हम कोई गारंटी नहीं देते। हम प्राइवेट सर्विस सेंटर हैं, HDFC बैंक से कोई संबंध नहीं।"))}</p>
+</div></section></main>
+{footer()}'''
+    write('hdfc-parivartan.html', head('HDFC Parivartan Scholarship 2026-27: amount, eligibility, how to apply | Kashi Universe', 'HDFC Parivartan ECSS 2026-27: ₹15,000 to ₹75,000, 55% marks, income up to ₹2.5 lakh, last date 15 December 2026. Steps and official link. We fill it for ₹250 after the work.', '/hdfc-parivartan') + body)
+
 LEGAL = [('terms','Terms and Conditions','terms'),('privacy-policy','Privacy Policy','privacy-policy'),('refund-policy','Refund and Cancellation Policy','refund-policy')]
 def legal():
     import markdown
@@ -464,6 +533,6 @@ if __name__ == '__main__':
     shutil.copy('style.css', os.path.join(OUT, 'style.css'))
     shutil.copy('site.js', os.path.join(OUT, 'site.js'))
     open(os.path.join(OUT, '_headers'), 'w').write("/*\n  Cache-Control: public, max-age=0, must-revalidate\n/img/*\n  Cache-Control: public, max-age=86400\n")
-    home(); jobs(); not_found(); catalog_page(); legal(); scholarship_check()
+    home(); jobs(); not_found(); catalog_page(); legal(); scholarship_check(); students(); hdfc()
     for s in S: service(s)
     print('built', len(S) + 3, 'pages')
