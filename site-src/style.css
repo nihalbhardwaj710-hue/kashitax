@@ -478,3 +478,15 @@ details.fcol summary svg{display:none}
 
 .sph{display:flex;align-items:center;gap:14px}.sph .ic{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex:none}.sph .ic svg{width:30px;height:30px}
 @media (max-width:640px){.sph .ic{width:46px;height:46px;border-radius:13px}.sph .ic svg{width:25px;height:25px}}
+
+/* legal pages (7 Dec) */
+.legal{max-width:760px}
+.legal h1{font-size:32px;margin:10px 0 6px}
+.legal h2{font-size:20px;margin:26px 0 8px}
+.legal p,.legal li{color:var(--ink,#0b1b3f);line-height:1.65;font-size:15.5px}
+.legal ul,.legal ol{padding-left:22px;margin:6px 0}
+.legal table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14.5px}
+.legal th,.legal td{border:1px solid #dfe5f2;padding:8px 10px;text-align:left;vertical-align:top}
+.legal a{color:#1f5eff}
+.legal-links{display:flex;flex-wrap:wrap;gap:6px 16px}
+.legal-links a{color:inherit;text-decoration:underline;min-height:32px;display:inline-flex;align-items:center}

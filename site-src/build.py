@@ -80,7 +80,7 @@ def head(title, desc, path, extra=''):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=9">
+<link rel="stylesheet" href="/style.css?v=10">
 {extra}
 </head>
 <body>
@@ -131,6 +131,7 @@ def footer():
     <details class="fcol"><summary>{t(("Students and More","छात्र और अन्य"))}{ic("down")}</summary><div class="fl"><a href="/all-services">{t(("All services (A to Z)","सभी सेवाएँ (पूरी सूची)"))}</a>{col("forms")}<a href="/jobs">{t(("Open government forms","खुले सरकारी फ़ॉर्म"))}</a>{col("other")}</div></details>
   </div>
   <div class="bot"><span>© <span data-year>2026</span> Kashi Universe (Kashi Tax &amp; Business Services), {t(("Near Harishchandra PG College, Kashi Library, Ghazipur, Uttar Pradesh","हरिश्चंद्र पीजी कॉलेज के पास, काशी लाइब्रेरी, ग़ाज़ीपुर, उत्तर प्रदेश"))}</span>
+  <span class="legal-links"><a href="/contact-us">{t(("Contact us","संपर्क करें"))}</a><a href="/terms">{t(("Terms","नियम और शर्तें"))}</a><a href="/privacy-policy">{t(("Privacy","गोपनीयता नीति"))}</a><a href="/refund-policy">{t(("Refund and cancellation","रिफ़ंड और रद्द करना"))}</a></span>
   <span>{t(("We are not a government office. We fill forms on the official government websites.","हम सरकारी दफ़्तर नहीं हैं। हम आधिकारिक सरकारी वेबसाइटों पर फ़ॉर्म भरते हैं।"))}</span></div>
 </div></footer>
 <a class="wa-float" href="#" data-wa-generic aria-label="WhatsApp">{WA_ICON.replace('class="i"','')}</a>
@@ -377,6 +378,28 @@ def jobs():
 {footer()}'''
     write('jobs.html', head('Open Government Job Forms and Scholarships | Kashi Universe, Ghazipur', 'Latest open government job forms (UP and all-India) and scholarships with last dates, fees and age limits. We fill any form from ₹199.', '/jobs') + body)
 
+LEGAL = [('terms','Terms and Conditions','terms'),('privacy-policy','Privacy Policy','privacy-policy'),('refund-policy','Refund and Cancellation Policy','refund-policy')]
+def legal():
+    import markdown
+    data = json.load(open(os.path.join(os.path.dirname(__file__), 'legal.json')))
+    for slug, title, key in LEGAL:
+        html = markdown.markdown(data[key], extensions=['tables'])
+        body = f'''{header()}<main id="main"><section class="s"><div class="wrap legal">
+<div class="crumb"><a href="/">{t(("Home","होम"))}</a> / {E(title)}</div>{html}</div></section></main>{footer()}'''
+        write(slug + '.html', head(title + ' | Kashi Universe', title + ' of Kashi Tax & Business Services (Kashi Universe), Ghazipur, Uttar Pradesh.', '/' + slug) + body)
+    body = f'''{header()}<main id="main"><section class="s"><div class="wrap legal">
+<div class="crumb"><a href="/">{t(("Home","होम"))}</a> / Contact us</div>
+<h1>Contact us</h1>
+<p><b>Kashi Tax &amp; Business Services</b> (Kashi Universe)<br>Proprietor: Pragati Bhardwaj<br>Udyam: UDYAM-UP-30-0075270</p>
+<h2>Office</h2><p>Near Harishchandra PG College, Kashi Library, Jakhanian, Ghazipur, Uttar Pradesh 275203</p>
+<h2>Phone and WhatsApp</h2><p><a href="tel:+{PHONE}">{PHONE_SHOW}</a></p>
+<h2>Email</h2><p><a href="mailto:{EMAIL}">{EMAIL}</a></p>
+<h2>Working hours</h2><p>Monday to Saturday, 10 AM to 7 PM. Messages on WhatsApp are answered between 9 AM and 9 PM.</p>
+<h2>About us</h2><p>We are a private service centre in Ghazipur. We help with GST, income tax returns, business registration, loan papers, government documents and online forms. We are not a government office; we fill and submit forms on the official websites for our customers.</p>
+<p>See also: <a href="/terms">Terms and Conditions</a> · <a href="/privacy-policy">Privacy Policy</a> · <a href="/refund-policy">Refund and Cancellation Policy</a></p>
+</div></section></main>{footer()}'''
+    write('contact-us.html', head('Contact us | Kashi Universe', 'Address, phone, email and working hours of Kashi Tax & Business Services, Ghazipur.', '/contact-us') + body)
+
 def not_found():
     body = f'''{header()}<main id="main"><section class="s"><div class="wrap" style="text-align:center;max-width:640px">
 <h1 style="font-size:36px">{t(("This page is not here","यह पेज नहीं मिला"))}</h1>
@@ -388,6 +411,6 @@ if __name__ == '__main__':
     shutil.copy('style.css', os.path.join(OUT, 'style.css'))
     shutil.copy('site.js', os.path.join(OUT, 'site.js'))
     open(os.path.join(OUT, '_headers'), 'w').write("/*\n  Cache-Control: public, max-age=0, must-revalidate\n/img/*\n  Cache-Control: public, max-age=86400\n")
-    home(); jobs(); not_found(); catalog_page()
+    home(); jobs(); not_found(); catalog_page(); legal()
     for s in S: service(s)
     print('built', len(S) + 3, 'pages')
