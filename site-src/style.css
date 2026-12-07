@@ -490,3 +490,48 @@ details.fcol summary svg{display:none}
 .legal a{color:#1f5eff}
 .legal-links{display:flex;flex-wrap:wrap;gap:6px 16px}
 .legal-links a{color:inherit;text-decoration:underline;min-height:32px;display:inline-flex;align-items:center}
+
+/* section switch on home (7 Dec) */
+.paths{background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
+.paths .wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.path{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.pm-main{display:flex;align-items:center;gap:10px;min-height:44px}
+.pm-main b{display:block;color:var(--navy);font-size:15.5px;line-height:1.25}
+.pm-main small{display:block;color:var(--muted);font-size:12.5px;line-height:1.3}
+.pi{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none;font-weight:700;font-size:18px}
+.biz .pi{background:var(--sky);color:var(--blue-d)}
+.stu .pi{background:#FFF4D6}
+.pig{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#B4235A;min-height:32px}
+.pig svg{width:17px;height:17px}
+@media (max-width:560px){.paths .wrap{gap:8px;padding:0 12px}.path{padding:9px 10px}.pm-main{gap:8px}.pi{width:32px;height:32px;font-size:15px}.pm-main b{font-size:14px}.pm-main small{font-size:11.5px}.pig{font-size:11.5px}}
+
+/* scholarship money check (7 Dec) */
+.pcheck{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:18px;box-shadow:0 2px 10px rgba(16,24,40,.05)}
+.pc-ic{width:46px;height:46px;border-radius:13px;background:#E7F6EC;color:var(--green);display:grid;place-items:center;font-weight:700;font-size:22px;flex:none}
+.pc-tx{flex:1;min-width:0}.pc-tx b{display:block;color:var(--navy);font-size:16.5px;line-height:1.3}.pc-tx span{color:var(--muted);font-size:13.5px}
+@media (max-width:560px){.pcheck{flex-wrap:wrap}.pcheck .btn{width:100%}}
+.schk .narrow{max-width:720px}
+.schk h1{font-size:34px;margin-bottom:8px}
+.schk h2{font-size:20px;margin:26px 0 12px}
+.schk .lead{color:var(--muted);font-size:16.5px}
+.steps4{list-style:none;display:grid;gap:10px}
+.steps4 li{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.steps4 .n{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.steps4 b{display:block;color:var(--text);font-size:15.5px;line-height:1.35}.steps4 li span:not(.n){color:var(--muted);font-size:13.5px}
+.btn.big{min-height:56px;font-size:17px;margin-top:18px;width:100%}
+.schk .small{font-size:12.5px;color:var(--muted);text-align:center;margin-top:6px}
+.res{list-style:none;display:grid;gap:10px}
+.res li{display:flex;gap:12px;align-items:center;border-radius:14px;padding:12px 14px;border:1px solid}
+.res .e{font-size:24px}.res b{display:block;font-size:15.5px}.res li span:not(.e){font-size:14px;color:var(--text)}
+.r-ok{background:#ECF8F0;border-color:#BFE6CB}.r-ok b{color:var(--green)}
+.r-way{background:#EEF4FF;border-color:#C9DAFF}.r-way b{color:var(--blue-d)}
+.r-no{background:#FFF7E6;border-color:#F5DCA4}.r-no b{color:#8A5A00}
+.warn{margin-top:20px;background:#FDECEC;border:1px solid #F3C0C0;color:#7A1C1C;border-radius:14px;padding:14px 16px;font-size:15px}
+.help{margin-top:26px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px}
+.help h2{margin-top:0}.help>p{color:var(--muted);margin-bottom:12px}
+.help form{display:grid;gap:12px}
+.wa2{margin-top:12px;font-size:14.5px}.wa2 a{color:var(--green);font-weight:700}
+.ig{display:flex;align-items:center;gap:12px;margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.ig-ic{width:40px;height:40px;border-radius:12px;background:#FCE7F0;color:#B4235A;display:grid;place-items:center;flex:none}.ig-ic svg{width:22px;height:22px}
+.ig b{display:block;color:var(--navy)}.ig span span{font-size:13px;color:var(--muted)}.ig em{margin-left:auto;font-style:normal;font-weight:700;color:#B4235A;font-size:14px}
+.schk .note{margin-top:22px;font-size:13px;color:var(--muted)}

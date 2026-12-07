@@ -80,7 +80,7 @@ def head(title, desc, path, extra=''):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=10">
+<link rel="stylesheet" href="/style.css?v=11">
 {extra}
 </head>
 <body>
@@ -154,7 +154,8 @@ def options():
 def lead_form(slug=None, compact=False):
     sel = '' if slug else f'''<div class="field wide"><label for="f-s">{t(("Service","सेवा"))}</label><select id="f-s" name="service"><option value="">Choose a service / सेवा चुनें</option>{options()}</select></div>'''
     hidden = f'<input type="hidden" name="service" value="{slug}">' if slug else ''
-    k = (slug or '').replace('@','rq')
+    import re as _re
+    k = _re.sub(r'\W', '', (slug or '').replace('@','rq'))[:12]
     return f'''<form data-lead novalidate>{hidden}
   <div class="field"><label for="f-n{k}">{t(("Your name","आपका नाम"))}</label><input id="f-n{k}" name="name" autocomplete="name" required><span class="msg">{t(("Please write your name","कृपया नाम लिखें"))}</span></div>
   <div class="field"><label for="f-m{k}">{t(("Mobile number","मोबाइल नंबर"))}</label><input id="f-m{k}" name="mobile" inputmode="numeric" autocomplete="tel" maxlength="13" required><span class="msg">{t(("Enter a 10-digit mobile number","10 अंकों का मोबाइल नंबर लिखें"))}</span></div>
@@ -232,6 +233,12 @@ def home():
     people = {p['id']: {'img':p['img'],'name':p['name'][0],'role':p['role'],'work':p['work'],'edu':p['edu'],'exp':p['exp'],'contact':p.get('contact',False)} for p in TEAM}
     body = f'''{header()}
 <main id="main">
+<nav class="paths" aria-label="{E("Choose a section")}"><div class="wrap">
+  <div class="path biz"><a class="pm-main" href="/all-services"><span class="pi" aria-hidden="true">₹</span><span><b>{t(("Tax and Business","टैक्स और बिज़नेस"))}</b><small>{t(("GST, income tax, loans, documents","GST, आयकर, लोन, दस्तावेज़"))}</small></span></a>
+    <a class="pig" href="{IG_BIZ}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@kashiuniverse.in</a></div>
+  <div class="path stu"><a class="pm-main" href="/jobs"><span class="pi" aria-hidden="true">🎓</span><span><b>{t(("Students","छात्र"))}</b><small>{t(("Forms, scholarships, jobs","फ़ॉर्म, स्कॉलरशिप, नौकरी"))}</small></span></a>
+    <a class="pig" href="{IG_STU}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@studentupdate.in</a></div>
+</div></nav>
 <section class="hero"><div class="wrap grid">
   <div>
     <span class="chip" data-enter="1"><i>{t(("NEW","नया"))}</i>{t(("Kashi Tax is now Kashi Universe","Kashi Tax अब Kashi Universe है"))}</span>
@@ -366,6 +373,7 @@ def jobs():
 <h1 style="font-size:38px">{t(("Open government forms","खुले सरकारी फ़ॉर्म"))}</h1>
 <p class="lead" style="color:var(--muted);margin-top:10px;max-width:680px">{t(("UP forms first, then all-India forms, with last dates. Tap a form to see dates, fees, age limit and posts. We fill any form from ₹199, paid after the form is filled.","पहले UP के फ़ॉर्म, फिर पूरे भारत के, आख़िरी तारीख़ के साथ। फ़ॉर्म पर टैप करें: तारीख़, फ़ीस, आयु सीमा और पद दिखेंगे। कोई भी फ़ॉर्म हम ₹199 से भरते हैं, भुगतान फ़ॉर्म भरने के बाद।"))}</p></div></section>
 <section class="s" style="padding-top:20px"><div class="wrap">
+  {sch_check_card()}
   <div class="toolbar"><input class="search" id="jobSearch" type="search" data-ph-en="Search forms, e.g. UP Police, UPTET, BPSC" data-ph-hi="फ़ॉर्म खोजें, जैसे UP Police, UPTET, BPSC" aria-label="Search"><span class="count" id="jobCount"></span></div>
   <div class="jobs" id="jobList"><div class="empty">{t(("Loading…","लोड हो रहा है…"))}</div></div>
   <div style="display:flex;justify-content:center;margin-top:20px"><button class="btn b-line" id="moreJobs" hidden>{t(("Show more forms","और फ़ॉर्म दिखाएँ"))}</button></div>
@@ -377,6 +385,51 @@ def jobs():
 </main>
 {footer()}'''
     write('jobs.html', head('Open Government Job Forms and Scholarships | Kashi Universe, Ghazipur', 'Latest open government job forms (UP and all-India) and scholarships with last dates, fees and age limits. We fill any form from ₹199.', '/jobs') + body)
+
+PFMS = 'https://pfms.gov.in/SitePages/KnowYourPayment_Dw_NewNew.aspx'
+IG_BIZ = 'https://www.instagram.com/kashiuniverse.in/'
+IG_STU = 'https://www.instagram.com/studentupdate.in/'
+def sch_check_card():
+    return f'''<a class="pcheck" href="/scholarship-check"><span class="pc-ic" aria-hidden="true">₹</span>
+<span class="pc-tx"><b>{t(("Has your scholarship money come?","स्कॉलरशिप का पैसा आया या नहीं?"))}</b><span>{t(("Check from home in 1 minute","घर बैठे 1 मिनट में चेक करें"))}</span></span>
+<span class="btn b-yellow sm">{t(("Check now","अभी चेक करें"))}</span></a>'''
+
+def scholarship_check():
+    steps = [
+        (("Write the name of your bank","अपने बैंक का नाम लिखें"), ("Start typing and pick your bank from the list.","टाइप करें और सूची से अपना बैंक चुनें।")),
+        (("Enter your bank account number twice","बैंक खाता नंबर दो बार डालें"), ("The same number in both boxes.","दोनों बॉक्स में एक ही नंबर।")),
+        (("Fill in the code shown and tap \u201cSend OTP\u201d","नीचे दिखा कोड भरें और \u201cSend OTP\u201d दबाएँ"), ("Type the letters exactly as shown.","अक्षर बिल्कुल वैसे ही लिखें जैसे दिखें।")),
+        (("Enter the OTP from your bank-linked mobile and tap Search","बैंक से जुड़े मोबाइल पर आया OTP डालें और Search दबाएँ"), ("The OTP comes to the mobile number linked with your bank account.","OTP उसी मोबाइल पर आएगा जो बैंक खाते से जुड़ा है।")),
+    ]
+    st = ''.join(f'<li><span class="n">{i+1}</span><div><b>{t(a)}</b><span>{t(b)}</span></div></li>' for i,(a,b) in enumerate(steps))
+    res = [
+        ('ok','✅','Credit Success',("The money has reached your account.","पैसा खाते में आ गया है।")),
+        ('way','🚚','Sent to Bank',("The money is on its way. Wait 2–3 days.","पैसा रास्ते में है। 2–3 दिन रुकिए।")),
+        ('no','⏳',("Nothing shows","कुछ नहीं दिखा"),("The money has not been sent yet.","पैसा अभी भेजा नहीं गया है।")),
+    ]
+    rs = ''.join(f'<li class="r-{c}"><span class="e" aria-hidden="true">{e}</span><div><b>{t(l) if isinstance(l,tuple) else l}</b><span>{t(m)}</span></div></li>' for c,e,l,m in res)
+    body = f'''{header()}
+<main id="main" class="schk">
+<section class="s"><div class="wrap narrow">
+<div class="crumb"><a href="/">{t(("Home","होम"))}</a> / <a href="/jobs#scholarship">{t(("Scholarships","छात्रवृत्ति"))}</a> / {t(("Check scholarship money","स्कॉलरशिप पैसा चेक"))}</div>
+<h1>{t(("Has your scholarship money come?","स्कॉलरशिप का पैसा आया या नहीं?"))}</h1>
+<p class="lead">{t(("UP Scholarship money is paid through PFMS. Check it with your bank account number.","UP स्कॉलरशिप का पैसा PFMS से आता है। अपने बैंक खाता नंबर से चेक करें।"))}</p>
+<h2>{t(("4 simple steps on the PFMS website","PFMS वेबसाइट पर 4 आसान स्टेप"))}</h2>
+<ol class="steps4">{st}</ol>
+<a class="btn b-yellow full big" href="{PFMS}" target="_blank" rel="noopener">{t(("Check on PFMS","PFMS पर चेक करें"))}{ic("right")}</a>
+<p class="small">{t(("Opens the official PFMS website (pfms.gov.in) in a new tab.","आधिकारिक PFMS वेबसाइट (pfms.gov.in) नए टैब में खुलेगी।"))}</p>
+<h2>{t(("What the result means","रिज़ल्ट का मतलब"))}</h2>
+<ul class="res">{rs}</ul>
+<div class="warn" role="note"><b>⚠️ {t(("Do not tell your OTP to anyone.","अपना OTP किसी को मत बताइए।"))}</b> {t(("We never ask for your OTP.","हम कभी OTP नहीं माँगते।"))}</div>
+<div class="help" id="help"><h2>{t(("Money not received, or a mistake in the form?","पैसा नहीं आया या फ़ॉर्म में गलती है?"))}</h2>
+<p>{t(("Our team will help. Send your name and mobile number, and we will call you.","हमारी टीम मदद करेगी। नाम और मोबाइल नंबर भेजिए, हम कॉल करेंगे।"))}</p>
+{lead_form("@Scholarship Help|स्कॉलरशिप सहायता")}
+<p class="wa2">WhatsApp: <a href="https://wa.me/918317004490" target="_blank" rel="noopener">83170 04490</a> / <a href="https://wa.me/919559873009" target="_blank" rel="noopener">95598 73009</a></p></div>
+<a class="ig" href="{IG_STU}" target="_blank" rel="noopener"><span class="ig-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><span><b>@studentupdate.in</b><span>{t(("Scholarship, result and vacancy updates in simple Hindi","स्कॉलरशिप, रिज़ल्ट और वैकेंसी अपडेट आसान हिंदी में"))}</span></span><em>{t(("Follow","फ़ॉलो करें"))}</em></a>
+<p class="note">{t(("We are a private service centre, not a government department. This page only links to the official PFMS website; we do not ask for your account number or OTP here.","हम प्राइवेट सर्विस सेंटर हैं, सरकारी विभाग नहीं। यह पेज सिर्फ़ आधिकारिक PFMS वेबसाइट का लिंक देता है; हम यहाँ आपका खाता नंबर या OTP नहीं माँगते।"))}</p>
+</div></section></main>
+{footer()}'''
+    write('scholarship-check.html', head('Scholarship money check (PFMS) | Kashi Universe', 'Check whether your UP scholarship money has come, with your bank account number on the official PFMS website. Simple 4 steps.', '/scholarship-check') + body)
 
 LEGAL = [('terms','Terms and Conditions','terms'),('privacy-policy','Privacy Policy','privacy-policy'),('refund-policy','Refund and Cancellation Policy','refund-policy')]
 def legal():
@@ -411,6 +464,6 @@ if __name__ == '__main__':
     shutil.copy('style.css', os.path.join(OUT, 'style.css'))
     shutil.copy('site.js', os.path.join(OUT, 'site.js'))
     open(os.path.join(OUT, '_headers'), 'w').write("/*\n  Cache-Control: public, max-age=0, must-revalidate\n/img/*\n  Cache-Control: public, max-age=86400\n")
-    home(); jobs(); not_found(); catalog_page(); legal()
+    home(); jobs(); not_found(); catalog_page(); legal(); scholarship_check()
     for s in S: service(s)
     print('built', len(S) + 3, 'pages')
