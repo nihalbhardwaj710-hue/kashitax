@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <path id="top" d="M 300 300 m -232 0 a 232 232 0 1 1 464 0"/>
+    <path id="bot" d="M 300 300 m -250 0 a 250 250 0 1 0 500 0"/>
+  </defs>
+  <circle cx="300" cy="300" r="292" fill="#c8102e"/>
+  <circle cx="300" cy="300" r="282" fill="none" stroke="#f5c518" stroke-width="6"/>
+  <circle cx="300" cy="300" r="190" fill="#ffffff" stroke="#f5c518" stroke-width="8"/>
+  <text font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="25" fill="#ffffff" letter-spacing="0.5">
+    <textPath href="#top" startOffset="50%" text-anchor="middle">HARISHCHANDRA SENIOR SECONDARY SCHOOL</textPath>
+  </text>
+  <text font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="34" fill="#ffffff" letter-spacing="3">
+    <textPath href="#bot" startOffset="50%" text-anchor="middle">JAKHANIYA, GHAZIPUR (U.P.)</textPath>
+  </text>
+  <g fill="#f5c518">
+    <polygon points="62,300 70,322 93,322 75,336 82,358 62,345 42,358 49,336 31,322 54,322" transform="translate(0,8)"/>
+    <polygon points="538,300 546,322 569,322 551,336 558,358 538,345 518,358 525,336 507,322 530,322" transform="translate(0,8)"/>
+  </g>
+  <g transform="translate(300,250)">
+    <g stroke="#f5a300" stroke-width="7" stroke-linecap="round">
+      <line x1="0" y1="-60" x2="0" y2="-118"/>
+      <line x1="-30" y1="-52" x2="-58" y2="-102"/>
+      <line x1="30" y1="-52" x2="58" y2="-102"/>
+      <line x1="-52" y1="-30" x2="-102" y2="-58"/>
+      <line x1="52" y1="-30" x2="102" y2="-58"/>
+      <line x1="-60" y1="0" x2="-114" y2="0"/>
+      <line x1="60" y1="0" x2="114" y2="0"/>
+    </g>
+    <path d="M -55 0 A 55 55 0 0 1 55 0 Z" fill="#f5b301"/>
+  </g>
+  <g transform="translate(300,330)" stroke="#14388a" stroke-width="7" stroke-linejoin="round">
+    <path d="M 0 -60 C -40 -78 -90 -78 -120 -62 L -120 60 C -90 46 -40 46 0 64 Z" fill="#ffffff"/>
+    <path d="M 0 -60 C 40 -78 90 -78 120 -62 L 120 60 C 90 46 40 46 0 64 Z" fill="#ffffff"/>
+    <path d="M -132 -48 L -132 76 C -90 60 -40 62 0 80 C 40 62 90 60 132 76 L 132 -48" fill="none"/>
+  </g>
+</svg>
