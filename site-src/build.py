@@ -245,10 +245,10 @@ def home():
   <div class="h2visual" data-enter="4" aria-hidden="true">
     <div class="h2phone"><img src="/img/app-home.jpg" alt="" width="540" height="960" fetchpriority="high"></div>
     <div class="h2stack">
-      <div class="h2card"><span class="ic">₹</span><span><small>GST</small><b>{t(("GSTR-3B filed on time","GSTR-3B समय पर फ़ाइल"))}</b></span><em>{t(("Done","हो गया"))}</em></div>
-      <div class="h2card"><span class="ic">ITR</span><span><small>{t(("INCOME TAX","आयकर"))}</small><b>{t(("ITR filed and verified","ITR फ़ाइल और वेरिफ़ाई"))}</b></span><em>{t(("Done","हो गया"))}</em></div>
-      <div class="h2card"><span class="ic">PAN</span><span><small>{t(("DOCUMENTS","दस्तावेज़"))}</small><b>{t(("PAN application sent","PAN आवेदन भेजा"))}</b></span><em>{t(("Done","हो गया"))}</em></div>
-      <div class="h2card"><span class="ic">📝</span><span><small>{t(("FORMS","फ़ॉर्म"))}</small><b>{t(("UP Police form submitted","UP पुलिस फ़ॉर्म जमा"))}</b></span><em>{t(("Done","हो गया"))}</em></div>
+      <div class="h2card">{svc_icon("gst-return",variant="F")}<span><small>GST</small><b>{t(("GSTR-3B filed on time","GSTR-3B समय पर फ़ाइल"))}</b></span><em>{t(("Done","हो गया"))}</em></div>
+      <div class="h2card">{svc_icon("itr-filing",variant="F")}<span><small>{t(("INCOME TAX","आयकर"))}</small><b>{t(("ITR filed and verified","ITR फ़ाइल और वेरिफ़ाई"))}</b></span><em>{t(("Done","हो गया"))}</em></div>
+      <div class="h2card">{svc_icon("pan-card",variant="F")}<span><small>{t(("DOCUMENTS","दस्तावेज़"))}</small><b>{t(("PAN application sent","PAN आवेदन भेजा"))}</b></span><em>{t(("Done","हो गया"))}</em></div>
+      <div class="h2card">{svc_icon("govt-job-form",variant="F")}<span><small>{t(("FORMS","फ़ॉर्म"))}</small><b>{t(("UP Police form submitted","UP पुलिस फ़ॉर्म जमा"))}</b></span><em>{t(("Done","हो गया"))}</em></div>
     </div>
   </div>
 </div>
