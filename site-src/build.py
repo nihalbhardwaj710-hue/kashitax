@@ -5,7 +5,7 @@ from data import *
 from catalog import CATALOG, STEPS, NOTE
 from icons import svc_icon
 
-OUT = '/home/claude/kashitax/website'
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'website')
 SITE = 'https://kashitax.pages.dev'
 E = html.escape
 
@@ -131,7 +131,7 @@ def footer():
     <details class="fcol"><summary>{t(("Students and More","छात्र और अन्य"))}{ic("down")}</summary><div class="fl"><a href="/all-services">{t(("All services (A to Z)","सभी सेवाएँ (पूरी सूची)"))}</a>{col("forms")}<a href="/jobs">{t(("Open government forms","खुले सरकारी फ़ॉर्म"))}</a>{col("other")}</div></details>
   </div>
   <div class="bot"><span>© <span data-year>2026</span> Kashi Universe (Kashi Tax &amp; Business Services), {t(("Near Harishchandra PG College, Kashi Library, Ghazipur, Uttar Pradesh","हरिश्चंद्र पीजी कॉलेज के पास, काशी लाइब्रेरी, ग़ाज़ीपुर, उत्तर प्रदेश"))}</span>
-  <span class="legal-links"><a href="/contact-us">{t(("Contact us","संपर्क करें"))}</a><a href="/terms">{t(("Terms","नियम और शर्तें"))}</a><a href="/privacy-policy">{t(("Privacy","गोपनीयता नीति"))}</a><a href="/refund-policy">{t(("Refund and cancellation","रिफ़ंड और रद्द करना"))}</a></span>
+  <span class="legal-links"><a href="/contact-us">{t(("Contact us","संपर्क करें"))}</a><a href="/terms">{t(("Terms","नियम और शर्तें"))}</a><a href="/privacy-policy">{t(("Privacy","गोपनीयता नीति"))}</a><a href="/refund-policy">{t(("Refund and cancellation","रिफ़ंड और रद्द करना"))}</a><a href="/delete-account">{t(("Delete account","खाता हटाएँ"))}</a></span>
   <span>{t(("We are not a government office. We fill forms on the official government websites.","हम सरकारी दफ़्तर नहीं हैं। हम आधिकारिक सरकारी वेबसाइटों पर फ़ॉर्म भरते हैं।"))}</span></div>
 </div></footer>
 <a class="wa-float" href="#" data-wa-generic aria-label="WhatsApp">{WA_ICON.replace('class="i"','')}</a>
@@ -533,6 +533,33 @@ def legal():
 </div></section></main>{footer()}'''
     write('contact-us.html', head('Contact us | Kashi Universe', 'Address, phone, email and working hours of Kashi Tax & Business Services, Ghazipur.', '/contact-us') + body)
 
+def delete_account():
+    wa_msg = "Namaste, mujhe apna Kashi Universe account delete karwana hai. Mera registered mobile number: "
+    steps_app = [(("Open the Kashi Universe app and tap Menu","Kashi Universe ऐप खोलें और मेनू दबाएँ"),),
+                 (("Scroll down and tap “Delete my account”","नीचे जाकर “मेरा खाता हटाएँ” दबाएँ"),),
+                 (("Tap Delete to confirm","पक्का करने के लिए हटाएँ दबाएँ"),)]
+    st = ''.join(f'<li><span class="n">{i+1}</span><div><b>{t(a[0])}</b></div></li>' for i,a in enumerate(steps_app))
+    body = f"""{header()}<main id="main"><section class="s"><div class="wrap narrow legal">
+<div class="crumb"><a href="/">{t(("Home","होम"))}</a> / {t(("Delete your account","खाता हटाएँ"))}</div>
+<h1>{t(("Delete your Kashi Universe account","अपना Kashi Universe खाता हटाएँ"))}</h1>
+<p class="lead">{t(("Kashi Universe app by Kashi Tax &amp; Business Services, Ghazipur. You can delete your account and data at any time.","Kashi Universe ऐप (Kashi Tax &amp; Business Services, ग़ाज़ीपुर)। आप कभी भी अपना खाता और डेटा हटा सकते हैं।"))}</p>
+<h2>{t(("In the app","ऐप में"))}</h2>
+<ol class="steps4">{st}</ol>
+<h2>{t(("Without the app","बिना ऐप के"))}</h2>
+<p>{t(("Send us a request from your registered mobile number. We delete the account within 7 days and confirm on WhatsApp or email.","अपने रजिस्टर्ड मोबाइल नंबर से हमें रिक्वेस्ट भेजें। हम 7 दिन के अंदर खाता हटाकर WhatsApp या ईमेल पर बता देंगे।"))}</p>
+<p><a class="btn b-green" href="https://wa.me/{PHONE}?text={wa_msg.replace(' ', '%20')}" target="_blank" rel="noopener">{t(("Request on WhatsApp","WhatsApp पर रिक्वेस्ट भेजें"))}</a>
+<a class="btn b-line" href="mailto:{EMAIL}?subject=Delete%20my%20Kashi%20Universe%20account">{t(("Request by email","ईमेल से रिक्वेस्ट भेजें"))}</a></p>
+<h2>{t(("What is deleted","क्या हटेगा"))}</h2>
+<ul><li>{t(("Your profile (name, mobile number, email)","आपकी प्रोफ़ाइल (नाम, मोबाइल नंबर, ईमेल)"))}</li>
+<li>{t(("Your requests, uploaded documents and messages","आपकी रिक्वेस्ट, डाले गए दस्तावेज़ और मैसेज"))}</li>
+<li>{t(("Notifications and Kashi Coins","नोटिफ़िकेशन और काशी कॉइन्स"))}</li></ul>
+<h2>{t(("What we may keep","क्या रखा जा सकता है"))}</h2>
+<p>{t(("Payment receipts in our account books, for as long as tax law requires. Nothing else.","हमारे हिसाब-किताब में भुगतान की रसीदें, जितने समय तक टैक्स क़ानून कहता है। इसके अलावा कुछ नहीं।"))}</p>
+<p>{t(("Only want some documents removed? Ask us on WhatsApp; you do not have to delete the account.","सिर्फ़ कुछ दस्तावेज़ हटवाने हैं? WhatsApp पर बताएँ, खाता हटाना ज़रूरी नहीं।"))}</p>
+<p>See also: <a href="/privacy-policy">Privacy Policy</a> · <a href="/contact-us">Contact us</a></p>
+</div></section></main>{footer()}"""
+    write('delete-account.html', head('Delete your account | Kashi Universe', 'How to delete your Kashi Universe account and data: in the app or by request on WhatsApp or email.', '/delete-account') + body)
+
 def not_found():
     body = f'''{header()}<main id="main"><section class="s"><div class="wrap" style="text-align:center;max-width:640px">
 <h1 style="font-size:36px">{t(("This page is not here","यह पेज नहीं मिला"))}</h1>
@@ -544,6 +571,6 @@ if __name__ == '__main__':
     shutil.copy('style.css', os.path.join(OUT, 'style.css'))
     shutil.copy('site.js', os.path.join(OUT, 'site.js'))
     open(os.path.join(OUT, '_headers'), 'w').write("/*\n  Cache-Control: public, max-age=0, must-revalidate\n/img/*\n  Cache-Control: public, max-age=86400\n")
-    home(); jobs(); not_found(); catalog_page(); legal(); scholarship_check(); students(); hdfc()
+    home(); jobs(); not_found(); catalog_page(); legal(); scholarship_check(); students(); hdfc(); delete_account()
     for s in S: service(s)
     print('built', len(S) + 3, 'pages')
