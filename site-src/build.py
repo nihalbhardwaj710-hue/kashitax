@@ -233,18 +233,34 @@ def home():
     people = {p['id']: {'img':p['img'],'name':p['name'][0],'role':p['role'],'work':p['work'],'edu':p['edu'],'exp':p['exp'],'contact':p.get('contact',False)} for p in TEAM}
     body = f'''{header()}
 <main id="main">
+<section class="hero2" aria-labelledby="h2Title"><div class="wrap h2grid">
+  <div class="h2copy">
+    <span class="h2chip" data-enter="1"><i>{t(("NEW","नया"))}</i>{t(("Kashi Tax is now Kashi Universe","Kashi Tax अब Kashi Universe है"))}</span>
+    <h1 id="h2Title" data-enter="1">{t(("Tax, loan papers and government forms, <em>done by experts</em> in Ghazipur","टैक्स, लोन के कागज़ और सरकारी फ़ॉर्म, <em>एक्सपर्ट के हाथों</em>, ग़ाज़ीपुर में"))}</h1>
+    <p class="h2lead" data-enter="2">{t(("GST, income tax return, PAN, Udyam, job and scholarship forms. Send documents from home, track the work, and for most work pay after it is done.","GST, आयकर रिटर्न, PAN, उद्यम, नौकरी और स्कॉलरशिप फ़ॉर्म। घर से दस्तावेज़ भेजें, काम देखते रहें, और ज़्यादातर काम का भुगतान काम के बाद।"))}</p>
+    <form class="h2search" action="/all-services" method="get" role="search" data-enter="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="sr" for="heroQ">{t(("Search a service","सेवा खोजें"))}</label><input id="heroQ" name="q" type="search" autocomplete="off" data-ph-en="Search GST return, ITR, PAN card…" data-ph-hi="GST रिटर्न, ITR, PAN कार्ड खोजें…" placeholder="Search GST return, ITR, PAN card…"><button type="submit">{t(("Search","खोजें"))}</button></form>
+    <div class="h2acts" data-enter="3"><a class="btn b-yellow" href="#quick">{t(("Request a call back","कॉल बैक माँगें"))}</a><a class="btn h2ghost" href="https://nihalbhardwaj710-hue.github.io/kashitax/" target="_blank" rel="noopener">{t(("Download the app","ऐप डाउनलोड करें"))}</a></div>
+    <ul class="h2facts" data-enter="3"><li><b>{t(("Pay after work","काम के बाद भुगतान"))}</b></li><li><b class="num" data-open-count>40+</b> {t(("forms open now","फ़ॉर्म अभी खुले"))}</li><li><b>9 AM – 9 PM</b> {t(("every day","रोज़"))}</li></ul>
+  </div>
+  <div class="h2visual" data-enter="4" aria-hidden="true">
+    <div class="h2phone"><img src="/img/app-home.jpg" alt="" width="540" height="960" fetchpriority="high"></div>
+    <div class="h2stack">
+      <div class="h2card"><span class="ic">₹</span><span><small>GST</small><b>{t(("GSTR-3B filed on time","GSTR-3B समय पर फ़ाइल"))}</b></span><em>{t(("Done","हो गया"))}</em></div>
+      <div class="h2card"><span class="ic">ITR</span><span><small>{t(("INCOME TAX","आयकर"))}</small><b>{t(("ITR filed and verified","ITR फ़ाइल और वेरिफ़ाई"))}</b></span><em>{t(("Done","हो गया"))}</em></div>
+      <div class="h2card"><span class="ic">PAN</span><span><small>{t(("DOCUMENTS","दस्तावेज़"))}</small><b>{t(("PAN application sent","PAN आवेदन भेजा"))}</b></span><em>{t(("Done","हो गया"))}</em></div>
+      <div class="h2card"><span class="ic">📝</span><span><small>{t(("FORMS","फ़ॉर्म"))}</small><b>{t(("UP Police form submitted","UP पुलिस फ़ॉर्म जमा"))}</b></span><em>{t(("Done","हो गया"))}</em></div>
+    </div>
+  </div>
+</div>
+</section>
 <nav class="paths" aria-label="{E("Choose a section")}"><div class="wrap">
-  <div class="path biz"><a class="pm-main" href="/all-services"><span class="pi" aria-hidden="true">₹</span><span><b>{t(("Tax and Business","टैक्स और बिज़नेस"))}</b><small>{t(("GST, income tax, loans, documents","GST, आयकर, लोन, दस्तावेज़"))}</small></span></a>
-    <a class="pig" href="{IG_BIZ}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@kashiuniverse.in</a></div>
+  <div class="path biz"><a class="pm-main" href="/all-services"><span class="pi" aria-hidden="true">₹</span><span><b>{t(("Tax and Business","टैक्स और बिज़नेस"))}</b><small>{t(("GST, income tax, loans, documents","GST, आयकर, लोन, दस्तावेज़"))}</small></span></a></div>
   <div class="path stu"><a class="pm-main" href="/students"><span class="pi" aria-hidden="true">🎓</span><span><b>{t(("Students","छात्र"))} <i class="newchip">{t(("NEW","नया"))}</i></b><small>{t(("Scholarship money check, HDFC","स्कॉलरशिप पैसा चेक, HDFC"))}</small></span></a>
     <a class="pig" href="{IG_STU}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@studentupdate.in</a></div>
 </div></nav>
 <section class="hero"><div class="wrap grid">
   <div>
-    <span class="chip" data-enter="1"><i>{t(("NEW","नया"))}</i>{t(("Kashi Tax is now Kashi Universe","Kashi Tax अब Kashi Universe है"))}</span>
-    <h1 data-enter="1">{t(("Uttar Pradesh’s trusted partner for <em>tax, business</em> and government forms","उत्तर प्रदेश का भरोसेमंद साथी: <em>टैक्स, बिज़नेस</em> और सरकारी फ़ॉर्म"))}</h1>
-    <p class="lead" data-enter="2">{t(("Register your GST, file your income tax return, get papers ready for a bank loan, or apply for a job or scholarship. Our team does it for you, and for most work you pay after it is done.","GST रजिस्ट्रेशन, आयकर रिटर्न, बैंक लोन के कागज़, या नौकरी और छात्रवृत्ति का फ़ॉर्म। हमारी टीम आपके लिए करती है, और ज़्यादातर काम में भुगतान काम होने के बाद।"))}</p>
-    <div class="quick" data-enter="3"><h2>{t(("Tell us what you need. We will call you back.","बताइए क्या काम है। हम आपको कॉल करेंगे।"))}</h2>{lead_form()}</div>
+    <div class="quick" id="quick" data-enter="3"><h2>{t(("Tell us what you need. We will call you back.","बताइए क्या काम है। हम आपको कॉल करेंगे।"))}</h2>{lead_form()}</div>
   </div>
   <aside class="crew" data-enter="4" aria-labelledby="crewH">
     <h2 id="crewH">{t(("The people who do your work","आपका काम करने वाले लोग"))}</h2>

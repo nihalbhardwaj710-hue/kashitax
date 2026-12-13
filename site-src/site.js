@@ -98,7 +98,7 @@
     D.querySelectorAll('.ci').forEach(function(r){var m=!q||r.getAttribute('data-name').indexOf(q)>=0;r.hidden=!m;if(m)n++});
     D.querySelectorAll('section.cat').forEach(function(sec){sec.hidden=!sec.querySelector('.ci:not([hidden])')});
     D.getElementById('catCount').textContent=T(n+' services',n+' सेवाएँ')}
-  if(cs){cs.oninput=catFilter;rerender.push(catFilter)}
+  if(cs){cs.oninput=catFilter;rerender.push(catFilter);try{var q0=new URLSearchParams(location.search).get('q');if(q0){cs.value=q0;catFilter()}}catch(e){}}
 
   /* team profile */
   var pm=D.getElementById('pm'),team=window.KU_TEAM||{};
