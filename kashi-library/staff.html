@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Staff: make a bill</title>
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#f6f3ec;color:#1d2a26;font-size:17px}.box{max-width:520px;margin:24px auto;background:#fff;border:1px solid #e4ddcc;border-radius:14px;padding:22px}
+h1{font-size:24px;margin:0 0 12px;color:#0f3d33}label{display:block;font-weight:600;margin:12px 0 5px}input{width:100%;box-sizing:border-box;padding:12px;border:1.5px solid #c9c1ad;border-radius:10px;font-size:17px}
+button{width:100%;margin-top:14px;padding:14px;border:0;border-radius:10px;background:#f2b134;color:#0f3d33;font-weight:800;font-size:17px;cursor:pointer}button.s{background:#0f3d33;color:#fff;width:auto;padding:9px 12px;font-size:14px;margin:6px 6px 0 0}
+.err{color:#b3261e;font-weight:600;margin-top:10px}.bill{border-top:1px dashed #ccc;padding:12px 0}.bill b{color:#0f3d33}.paid{color:#1a7a3a;font-weight:700}.chips span{display:inline-block;background:#eef6f2;border-radius:20px;padding:6px 12px;margin:6px 6px 0 0;cursor:pointer;font-size:14px}</style></head><body>
+<div class="box" id="login"><h1>Staff login</h1><p style="margin:0;color:#555">Use your Kashi Universe app staff or admin login.</p>
+<form id="lf"><label for="em">Email</label><input id="em" type="email" required autocomplete="username"><label for="pw">Password</label><input id="pw" type="password" required autocomplete="current-password"><button>Log in</button></form><div id="lerr" class="err" hidden></div></div>
+<div id="app" hidden><div class="box"><h1>Make a bill</h1>
+<form id="bf"><label for="n">Customer name</label><input id="n" required maxlength="60"><label for="m">Mobile (for WhatsApp)</label><input id="m" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10">
+<label for="it">Form / service</label><input id="it" required maxlength="120" placeholder="Example: UP Police SI form">
+<div class="chips"><span>Govt job form</span><span>Scholarship form</span><span>Admission form</span><span>Exam form</span><span>Resume / CV</span><span>Printout</span></div>
+<label for="a">Amount (₹)</label><input id="a" type="number" min="1" max="100000" required><button>Make bill</button></form><div id="berr" class="err" hidden></div></div>
+<div class="box"><h1>Recent bills</h1><div id="list">Loading…</div><button class="s" id="out" style="margin-top:14px">Log out</button></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+var sb=supabase.createClient('https://cseihjydtgbkqjfghmew.supabase.co','sb_publishable_D9F3AH6E2nEXbjCgzIOwuA_gSWTiGXv');
+var $=function(i){return document.getElementById(i)},PAY=location.href.replace(/staff\.html.*$/,'pay.html');
+function show(on){$('login').hidden=on;$('app').hidden=!on;if(on)load()}
+sb.auth.getSession().then(function(r){show(!!r.data.session)});
+$('lf').onsubmit=function(e){e.preventDefault();$('lerr').hidden=true;sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value}).then(function(r){if(r.error){$('lerr').textContent='Login failed: '+r.error.message;$('lerr').hidden=false}else{$('pw').value='';show(true)}})};
+$('out').onclick=function(){sb.auth.signOut().then(function(){show(false)})};
+document.querySelectorAll('.chips span').forEach(function(c){c.onclick=function(){$('it').value=c.textContent;$('it').focus()}});
+function msg(b){return 'Namaste '+b.name+'. Aapka bill '+b.bill_no+': '+b.item+', ₹'+b.amount+'. Yahan payment karein: '+PAY+'?bill='+b.bill_no+' — Kashi Library & Cyber Cafe, Jakhanian'}
+function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
+function load(){sb.from('cyber_bills').select('*').order('id',{ascending:false}).limit(30).then(function(r){if(r.error){$('list').textContent='Could not load: '+r.error.message+' (only staff or admin can see bills)';return}
+if(!r.data.length){$('list').textContent='No bills yet.';return}
+$('list').innerHTML=r.data.map(function(b){return '<div class="bill"><b>'+b.bill_no+'</b> · '+esc(b.name)+' · ₹'+b.amount+'<br>'+esc(b.item)+'<br>'+(b.status==='paid'?'<span class="paid">Paid</span>':'Unpaid')+
+'<br><button class="s" data-w="'+b.id+'">WhatsApp</button><button class="s" data-c="'+b.id+'">Copy link</button>'+(b.status==='paid'?'':'<button class="s" data-p="'+b.id+'">Mark paid</button>')+'</div>'}).join('');
+r.data.forEach(function(b){var q=function(a){return document.querySelector('[data-'+a+'="'+b.id+'"]')};
+q('w').onclick=function(){location.href='https://wa.me/'+(b.mobile?'91'+b.mobile:'')+'?text='+encodeURIComponent(msg(b))};
+q('c').onclick=function(){navigator.clipboard.writeText(PAY+'?bill='+b.bill_no);this.textContent='Copied'};
+if(q('p'))q('p').onclick=function(){if(confirm('Mark '+b.bill_no+' as paid?'))sb.from('cyber_bills').update({status:'paid',paid_at:new Date().toISOString()}).eq('id',b.id).then(load)}})})}
+$('bf').onsubmit=function(e){e.preventDefault();$('berr').hidden=true;var row={name:$('n').value.trim(),item:$('it').value.trim(),amount:parseInt($('a').value,10)};var m=$('m').value.trim();if(m)row.mobile=m;
+sb.from('cyber_bills').insert(row).select().single().then(function(r){if(r.error){$('berr').textContent='Could not make bill: '+r.error.message;$('berr').hidden=false;return}$('bf').reset();load()})};
+</script></body></html>
