@@ -137,7 +137,7 @@ def footer():
 <a class="wa-float" href="#" data-wa-generic aria-label="WhatsApp">{WA_ICON.replace('class="i"','')}</a>
 <dialog id="pm"><div class="pm" style="position:relative"><button class="x" type="button" aria-label="Close" data-close-pm>{ic("x")}</button><div data-pm-body></div></div></dialog>
 <script>window.KU={json.dumps({"phone":PHONE,"services":{s["slug"]:[s["name"][0],s["name"][1]] for s in S}}, ensure_ascii=False)};</script>
-<script src="/site.js?v=11" defer></script>
+<script src="/site.js?v=12" defer></script>
 </body></html>'''
 
 def svc_card(s):
@@ -586,6 +586,7 @@ def not_found():
 if __name__ == '__main__':
     shutil.copy('style.css', os.path.join(OUT, 'style.css'))
     shutil.copy('site.js', os.path.join(OUT, 'site.js'))
+    shutil.copy('fp.min.js', os.path.join(OUT, 'fp.min.js'))
     open(os.path.join(OUT, '_headers'), 'w').write("/*\n  Cache-Control: public, max-age=0, must-revalidate\n/img/*\n  Cache-Control: public, max-age=86400\n")
     home(); jobs(); not_found(); catalog_page(); legal(); scholarship_check(); students(); hdfc(); delete_account()
     for s in S: service(s)

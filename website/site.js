@@ -197,5 +197,18 @@
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)seen.add(e.target);else seen.delete(e.target)});fl.classList.toggle('away',seen.size>0)},{threshold:0.15});
     D.querySelectorAll('form[data-lead],.apply,.quick').forEach(function(f){io.observe(f)});}
 
+
+  // Visitor count: FingerprintJS v5 (MIT, self-hosted /fp.min.js) gives a browser id; we send it once a day.
+  // Only the id, the page and the day are stored. Not on localhost.
+  (function(){
+    if(/^(localhost|127\.)/.test(location.hostname)||navigator.webdriver)return;
+    var day=new Date(Date.now()+19800000).toISOString().slice(0,10),k='kt_seen_'+location.pathname;
+    try{if(localStorage.getItem(k)===day)return}catch(e){}
+    function go(){var s=D.createElement('script');s.src='/fp.min.js?v=530';s.async=true;s.onload=function(){
+      window.FingerprintJS.load().then(function(a){return a.get()}).then(function(r){
+        return sbFetch('/rest/v1/rpc/track_visit',{method:'POST',headers:{apikey:SK,Authorization:'Bearer '+SK,'Content-Type':'application/json'},body:JSON.stringify({p_visitor:r.visitorId,p_path:location.pathname})})
+      }).then(function(){try{localStorage.setItem(k,day)}catch(e){}}).catch(function(){})};D.head.appendChild(s)}
+    if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:4000});else setTimeout(go,2500);
+  })();
   apply();
 })();
