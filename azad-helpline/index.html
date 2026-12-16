@@ -130,6 +130,9 @@ nav.links a:hover{border-bottom-color:var(--gold)}
 .slider.paused .bar-prog{animation-play-state:paused}
 @keyframes prog{to{width:100%}}
 @media(max-width:760px){.slider{height:auto;aspect-ratio:4/4.4}.arrow{width:42px;height:42px;font-size:26px}.arrow.prev{left:8px}.arrow.next{right:8px}.cap{bottom:52px}.cap .wrap{padding:0 8px}.slide.first>img.cut{right:-14%;height:86%}.slide.first .cap{top:16%;transform:none}.slide.first .cap .wrap{padding-left:46px}.slide.first .cap p{max-width:7ch;font-size:25px}.slide.first .slog{font-size:12px;padding:5px 10px;max-width:15ch;text-align:center}.arrow{top:auto;bottom:10px;transform:none}.arrow:hover{transform:scale(1.06)}.sl-ui{bottom:22px}.cap{bottom:64px}}
+/* tall photos in the wide slider: no head cropping */
+@media(min-width:761px){.slide.tall::before{content:"";position:absolute;inset:-30px;background:var(--bg) center/cover;filter:blur(26px) brightness(.5)}
+.slide.tall>img{position:relative;object-fit:contain!important;object-position:50% 50%!important}}
 /* phone bottom bar */
 .mbar{display:none}
 @media(max-width:760px){.mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:60;box-shadow:0 -4px 14px rgba(0,0,0,.15)}
@@ -272,7 +275,7 @@ footer{background:var(--navy);color:#b9c8f5;padding:40px 0;font-size:15px}
 footer .wrap{display:grid;gap:10px}
 footer b{color:#fff;font-size:18px}
 
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.slide{transition:opacity .6s ease!important}}
 </style>
 </head>
 <body>
@@ -641,18 +644,20 @@ document.getElementById('fJoin').onsubmit=e=>{e.preventDefault();const f=e.targe
  if(lang=='en')document.getElementById('langNow').textContent='English';
 })();
 (function(){const sl=document.getElementById('slider'),S=[...sl.querySelectorAll('.slide')],D=[...sl.querySelectorAll('.dots button')],pp=document.getElementById('pp'),pr=document.getElementById('prog');
- let i=0,t,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;const dur=k=>k==0?3000:(S[k].querySelector('video')?6000:5000);
+ let i=0,t,paused=false;const dur=k=>k==0?3000:(S[k].querySelector('video')?6000:5000);
  function bar(){pr.classList.remove('run');pr.style.setProperty('--d',dur(i)+'ms');void pr.offsetWidth;if(!paused)pr.classList.add('run')}
  function ld(x){if(!x)return;const im=x.querySelector('img[data-src]');if(im){if(im.dataset.srcset)im.srcset=im.dataset.srcset;im.src=im.dataset.src;im.removeAttribute('data-src');im.removeAttribute('data-srcset')}const v=x.querySelector('video');if(v&&v.preload!='auto')v.preload='auto'}
  function go(k){S[i].classList.remove('on');D[i].classList.remove('on');i=(k+S.length)%S.length;S[i].classList.add('on');D[i].classList.add('on');S.forEach((x,k)=>{const v=x.querySelector('video');if(v){if(k==i){v.play().catch(()=>{})}else v.pause()}});
   ld(S[i]);ld(S[(i+1)%S.length]);bar();sched()}
  function sched(){clearTimeout(t);if(!paused)t=setTimeout(()=>go(i+1),dur(i))}
+ 
+ S.forEach(x=>{const im=x.querySelector('img:not(.cut)');if(!im)return;const f=()=>{if(im.naturalHeight>im.naturalWidth*1.05){x.classList.add('tall');x.style.setProperty('--bg','url('+(im.currentSrc||im.src)+')')}};im.addEventListener('load',f);if(im.complete&&im.naturalWidth)f()});
  D.forEach((d,k)=>d.onclick=()=>go(k));
  document.getElementById('prev').onclick=()=>go(i-1);document.getElementById('next').onclick=()=>go(i+1);
  let x0=null;sl.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
  sl.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null});
  pp.onclick=()=>{paused=!paused;sl.classList.toggle('paused',paused);pp.textContent=paused?'▶':'❚❚';pp.setAttribute('aria-label',paused?'चलाएँ':'रोकें');if(!paused)go(i+1);else clearTimeout(t)};
- if(paused){sl.classList.add('paused');pp.textContent='▶'}
+
  addEventListener('load',()=>{ld(S[1]);ld(S[2])});D[0].classList.add('on');bar();sched();})();
 </script>
 </body>
