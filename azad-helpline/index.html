@@ -311,6 +311,15 @@ html,body{overflow-x:clip}
 /* gallery */
 .grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px;margin-top:34px}
 .grid figure{border-radius:12px;overflow:hidden}
+.grid figure{cursor:zoom-in}.gmore{text-align:center;margin-top:22px}
+dialog#lb{margin:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;background:rgba(5,8,30,.94);color:#fff}
+dialog#lb[open]{display:flex;align-items:center;justify-content:center}
+#lb img{max-width:calc(100% - 24px);max-height:calc(100svh - 110px);object-fit:contain;border-radius:8px}
+#lb button{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:0;width:52px;height:52px;border-radius:50%;font-size:26px;cursor:pointer}
+#lb button:hover{background:rgba(255,255,255,.26)}
+#lbX{top:14px;right:14px}#lbP{left:14px;top:50%;transform:translateY(-50%)}#lbN{right:14px;top:50%;transform:translateY(-50%)}
+#lbC{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:16px;opacity:.85;pointer-events:none}
+@media(max-width:760px){#lbP,#lbN{top:auto;bottom:8px;transform:none}#lbC{bottom:24px}}
 .grid img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.grid figure:hover img{transform:scale(1.03)}
 .grid .w2{grid-column:span 2}.grid .h2{grid-row:span 2}
 @media(max-width:760px){.grid{grid-template-columns:1fr 1fr;grid-auto-rows:160px}}
@@ -404,11 +413,11 @@ footer .credit{order:9;margin-top:8px;padding-top:12px;border-top:1px solid rgba
   <div class="slider" id="slider">
     <div class="slide first on"><img class="cut" src="img/azad-cut.webp" srcset="img/azad-cut-520.webp 520w, img/azad-cut.webp 965w" sizes="(max-width:760px) 260px, 45vw" alt="जे.के. आज़ाद" fetchpriority="high"><div class="cap"><div class="wrap"><p data-en="Your problem, our responsibility">आपकी समस्या, हमारी ज़िम्मेदारी</p><span class="slog" data-en="Sarvajan Hitaay, Sarvajan Sukhaay">सर्वजन हिताय, सर्वजन सुखाय</span></div></div></div>
     <div class="slide"><video src="img/drone.mp4" poster="img/drone-720.webp" muted loop playsinline preload="none" aria-label="रोड शो का ड्रोन वीडियो"></video><div class="cap"><div class="wrap"><p data-en="Thousands on the road, one voice">सड़क पर हज़ारों, आवाज़ एक</p><small data-en="Road show, drone view">रोड शो, ड्रोन से</small></div></div></div>
+    <div class="slide"><img data-src="img/rs25-1280.webp" data-srcset="img/rs25-720.webp 720w, img/rs25-1280.webp 1280w" sizes="100vw" alt="रोड शो" loading="lazy" style="object-position:50% 60%"><div class="cap"><div class="wrap"><p data-en="Blue sky, blue flags">नीला आसमान, नीला झंडा</p><small data-en="Road show">रोड शो</small></div></div></div>
     <div class="slide"><img data-src="img/rs29-1280.webp" data-srcset="img/rs29-720.webp 720w, img/rs29-1280.webp 1280w" sizes="100vw" alt="रोड शो" loading="lazy" style="object-position:50% 30%"><div class="cap"><div class="wrap"><p data-en="Among you, with you">आपके बीच, आपके साथ</p><small data-en="Road show">रोड शो</small></div></div></div>
     <div class="slide"><img data-src="img/rs26-1280.webp" data-srcset="img/rs26-720.webp 720w, img/rs26-1280.webp 1280w" sizes="100vw" alt="जनता का स्वागत" loading="lazy" style="object-position:60% 30%"><div class="cap"><div class="wrap"><p data-en="Every hand, one hope">हर हाथ, एक उम्मीद</p><small data-en="Welcomed by the people">जनता का स्वागत</small></div></div></div>
     <div class="slide"><img data-src="img/014-1280.webp" data-srcset="img/014-720.webp 720w, img/014-1280.webp 1280w" sizes="100vw" alt="विशाल कार्यकर्ता सम्मेलन" loading="lazy" style="object-position:50% 40%"><div class="cap"><div class="wrap"><p data-en="The trust of every village">जनता का विश्वास, हर गाँव से</p><small data-en="Grand workers convention">विशाल कार्यकर्ता सम्मेलन</small></div></div></div>
     <div class="slide"><img data-src="img/021-1280.webp" data-srcset="img/021-720.webp 720w, img/021-1280.webp 1280w" sizes="100vw" alt="जनसभा को संबोधित करते हुए" loading="lazy" style="object-position:50% 60%"><div class="cap"><div class="wrap"><p data-en="Your voice on every stage">आपकी आवाज़, हर मंच पर</p><small data-en="Addressing a public meeting">जनसभा को संबोधित करते हुए</small></div></div></div>
-    <div class="slide"><img data-src="img/rs25-1280.webp" data-srcset="img/rs25-720.webp 720w, img/rs25-1280.webp 1280w" sizes="100vw" alt="रोड शो" loading="lazy" style="object-position:50% 60%"><div class="cap"><div class="wrap"><p data-en="Blue sky, blue flags">नीला आसमान, नीला झंडा</p><small data-en="Road show">रोड शो</small></div></div></div>
     <div class="slide"><img data-src="img/030-1280.webp" data-srcset="img/030-720.webp 720w, img/030-1280.webp 1280w" sizes="100vw" alt="पदयात्रा" loading="lazy" style="object-position:50% 45%"><div class="cap"><div class="wrap"><p data-en="Every lane, every village">गली-गली, गाँव-गाँव</p><small data-en="Padyatra">पदयात्रा</small></div></div></div>
     <div class="slide"><img data-src="img/260-crop-1280.webp" data-srcset="img/260-crop-480.webp 480w, img/260-crop-720.webp 720w, img/260-crop-1280.webp 1280w" sizes="100vw" alt="गाँव में महिलाओं के साथ बैठक" loading="lazy" style="object-position:50% 40%"><div class="cap"><div class="wrap"><p data-en="With the women of our villages">माताओं-बहनों के साथ</p><small data-en="Meeting with women in a village">गाँव में महिलाओं के साथ बैठक</small></div></div></div>
     <button type="button" class="arrow prev" id="prev" aria-label="पिछली फ़ोटो">‹</button>
@@ -585,7 +594,19 @@ footer .credit{order:9;margin-top:8px;padding-top:12px;border-top:1px solid rgba
       <figure><img src="img/254-1280.webp" srcset="img/254-720.webp 720w, img/254-1280.webp 1280w" sizes="(max-width:760px) 100vw, 50vw" alt="महिलाओं से बातचीत" loading="lazy"></figure>
       <figure><img src="img/246-1280.webp" srcset="img/246-720.webp 720w, img/246-1280.webp 1280w" sizes="(max-width:760px) 100vw, 50vw" alt="बाबा साहेब की प्रतिमा के पास" loading="lazy"></figure>
       <figure><img src="img/rs24-1280.webp" srcset="img/rs24-720.webp 720w, img/rs24-1280.webp 1280w" sizes="(max-width:760px) 100vw, 50vw" alt="बसपा के झंडे" loading="lazy"></figure>
+      <figure class="more h2" hidden><img data-src="img/g036-720.webp" data-full="img/g036-1280.webp" sizes="(max-width:760px) 50vw, 25vw" alt="जनता का हाथ जोड़कर अभिवादन" loading="lazy"></figure>
+      <figure class="more h2" hidden><img data-src="img/g148-720.webp" data-full="img/g148-1280.webp" sizes="(max-width:760px) 50vw, 25vw" alt="सभा में लोगों का अभिवादन" loading="lazy"></figure>
+      <figure class="more h2" hidden><img data-src="img/g074-720.webp" data-full="img/g074-1280.webp" sizes="(max-width:760px) 50vw, 25vw" alt="गाँव की महिलाओं के बीच" loading="lazy"></figure>
+      <figure class="more h2" hidden><img data-src="img/g064-720.webp" data-full="img/g064-1280.webp" sizes="(max-width:760px) 50vw, 25vw" alt="घर-घर बैठक" loading="lazy"></figure>
+      <figure class="more h2" hidden><img data-src="img/g094-720.webp" data-full="img/g094-1280.webp" sizes="(max-width:760px) 50vw, 25vw" alt="बाबा साहेब की प्रतिमा पर माल्यार्पण" loading="lazy"></figure>
+      <figure class="more h2 w2" hidden><img data-src="img/g017-720.webp" data-full="img/g017-1280.webp" sizes="(max-width:760px) 50vw, 25vw" alt="कार्यकर्ताओं द्वारा माला से स्वागत" loading="lazy"></figure>
+      <figure class="more h2" hidden><img data-src="img/g119-720.webp" data-full="img/g119-1280.webp" sizes="(max-width:760px) 50vw, 25vw" alt="पेड़ के नीचे चौपाल" loading="lazy"></figure>
+      <figure class="more h2" hidden><img data-src="img/g147-720.webp" data-full="img/g147-1280.webp" sizes="(max-width:760px) 50vw, 25vw" alt="गाँव में चौपाल" loading="lazy"></figure>
+      <figure class="more h2" hidden><img data-src="img/g145-720.webp" data-full="img/g145-1280.webp" sizes="(max-width:760px) 50vw, 25vw" alt="कार्यालय पर बैठक" loading="lazy"></figure>
+      <figure class="more h2" hidden><img data-src="img/g097-720.webp" data-full="img/g097-1280.webp" sizes="(max-width:760px) 50vw, 25vw" alt="पदयात्रा" loading="lazy"></figure>
+      <figure class="more h2" hidden><img data-src="img/g122-720.webp" data-full="img/g122-1280.webp" sizes="(max-width:760px) 50vw, 25vw" alt="बाज़ार में जनसंपर्क" loading="lazy"></figure>
     </div>
+    <div class="gmore"><button type="button" class="btn btn-navy" id="gMore" data-en="View more photos (11)">और फ़ोटो देखें (11)</button></div>
   </div>
 </section>
 
@@ -634,6 +655,13 @@ footer .credit{order:9;margin-top:8px;padding-top:12px;border-top:1px solid rgba
   </div>
 </footer>
 
+<dialog id="lb" aria-label="फ़ोटो">
+  <img id="lbI" alt="">
+  <button type="button" id="lbX" aria-label="बंद करें">✕</button>
+  <button type="button" id="lbP" aria-label="पिछली फ़ोटो">‹</button>
+  <button type="button" id="lbN" aria-label="अगली फ़ोटो">›</button>
+  <div id="lbC"></div>
+</dialog>
 <dialog id="qd" aria-labelledby="qd-h">
   <form id="qForm" method="dialog" novalidate>
     <div class="qd-top"><h2 id="qd-h" data-en="Register a complaint">शिकायत दर्ज करें</h2><button type="button" class="qd-x" id="qClose" aria-label="बंद करें">✕</button></div>
@@ -741,6 +769,23 @@ document.getElementById('fJoin').onsubmit=e=>{e.preventDefault();const f=e.targe
  pp.onclick=()=>{paused=!paused;sl.classList.toggle('paused',paused);pp.textContent=paused?'▶':'❚❚';pp.setAttribute('aria-label',paused?'चलाएँ':'रोकें');if(!paused)go(i+1);else clearTimeout(t)};
 
  addEventListener('load',()=>setTimeout(()=>{ld(S[1]);ld(S[2])},2500));D[0].classList.add('on');bar();sched();})();
+
+/* gallery: more + lightbox */
+(function(){
+  const g=document.querySelector('#jansampark .grid'),btn=document.getElementById('gMore'),lb=document.getElementById('lb'),I=document.getElementById('lbI'),C=document.getElementById('lbC');
+  btn.addEventListener('click',()=>{g.querySelectorAll('figure.more').forEach(f=>{const i=f.querySelector('img');if(i.dataset.src){i.src=i.dataset.src;delete i.dataset.src}f.hidden=false});btn.parentNode.remove()});
+  let list=[],k=0;
+  const show=()=>{const im=list[k];I.src=im.dataset.full||im.currentSrc||im.src;I.alt=im.alt;C.textContent=(k+1)+' / '+list.length};
+  const go=d=>{k=(k+d+list.length)%list.length;show()};
+  g.addEventListener('click',e=>{const f=e.target.closest('figure');if(!f)return;list=[...g.querySelectorAll('figure:not([hidden]) img')];k=list.indexOf(f.querySelector('img'));show();lb.showModal()});
+  document.getElementById('lbX').onclick=()=>lb.close();
+  document.getElementById('lbP').onclick=()=>go(-1);
+  document.getElementById('lbN').onclick=()=>go(1);
+  lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+  lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+  let x0=null;lb.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(dx<0?1:-1);x0=null});
+})();
 </script>
 </body>
 </html>
