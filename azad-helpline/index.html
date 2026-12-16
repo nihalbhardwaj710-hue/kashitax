@@ -77,9 +77,9 @@ nav.links a:hover{border-bottom-color:var(--gold)}
  .util>a{display:none}.util>button span{display:none}#langBtn span{display:inline}
  .strip-l{font-size:13px}}
 /* intro v2: logo + Babasaheb, compact on phones */
-.intro .wrap{grid-template-columns:auto 1fr auto;gap:14px 22px}
-.intro .cta{grid-column:3;grid-row:1}
-.badges{grid-column:1/-1;grid-row:2;justify-content:center;gap:28px;padding-top:12px;border-top:1px solid var(--line)}
+.intro .wrap{grid-template-columns:auto 1fr auto auto;gap:22px}
+.badges{justify-content:center}
+.badges .bsp{width:92px!important;height:92px!important}
 .badges{display:flex;align-items:center;gap:16px}
 .badges .bsp{width:76px;height:76px;border-radius:50%;border:3px solid var(--gold);box-shadow:0 4px 12px rgba(0,0,0,.15);box-sizing:border-box;background:#fff}
 .baba{display:flex;align-items:center;gap:10px;max-width:190px}
@@ -93,7 +93,7 @@ nav.links a:hover{border-bottom-color:var(--gold)}
  .intro .who{font-size:13px;margin-top:2px;line-height:1.35}
  .intro .meta{font-size:13px;margin-top:1px}
  .badges{gap:10px;padding-right:4px}
- .badges .bsp{width:44px;height:44px;border-width:2px}
+ .badges .bsp{width:54px!important;height:54px!important;border-width:2px}
  .baba{max-width:none}.baba img{width:40px;height:40px;border-width:2px}
  .intro .cta{display:none}
 }
@@ -115,13 +115,28 @@ nav.links a:hover{border-bottom-color:var(--gold)}
 .ldr figcaption{max-width:170px}
 .leaders{gap:28px}
 @media(max-width:860px){
- .badges{grid-column:1/-1;justify-content:center;gap:14px;padding-top:6px;border-top:1px solid var(--line)}
+ .badges{grid-column:auto}
  .leaders{gap:10px}
  .ldr img{width:44px;height:44px;border-width:2px}
  .ldr figcaption{display:flex;max-width:96px}
  .ldr small{font-size:10.5px}.ldr span{font-size:11.5px}
 }
 @media(max-width:380px){.ldr figcaption{max-width:78px}.ldr span{font-size:10.5px}}
+/* inspiration + leadership band */
+.lead-band{padding:56px 0;background:linear-gradient(180deg,#fff,var(--sky))}
+.lead-band h2{text-align:center;margin:0 0 26px}
+.lead-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:860px;margin:0 auto}
+.lead-card{margin:0;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 10px 28px rgba(12,29,82,.08);transition:transform .2s}
+.lead-card:hover{transform:translateY(-2px)}
+.lead-img{height:300px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.amb .lead-img{background:radial-gradient(circle at 50% 70%,#3b5bf0,#0c1d52 75%)}
+.amb .lead-img img{height:96%;width:auto;object-fit:contain}
+.beh .lead-img img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.lead-card figcaption{padding:16px 20px 20px;display:flex;flex-direction:column;gap:2px;text-align:center}
+.lead-card small{font-size:14px;font-weight:700;color:var(--blue)}
+.lead-card b{font-size:21px;color:var(--navy);line-height:1.25}
+.lead-card span{font-size:15px;color:var(--muted)}
+@media(max-width:600px){.lead-band{padding:40px 0}.lead-grid{gap:12px}.lead-img{height:190px}.lead-card figcaption{padding:10px 8px 14px}.lead-card b{font-size:16px}.lead-card span{font-size:13px}.lead-card small{font-size:12px}}
 /* slider */
 .hero{position:relative;background:var(--navy);border-top:4px solid var(--gold)}
 .slider{position:relative;height:min(72svh,600px);overflow:hidden}
@@ -243,7 +258,7 @@ textarea{min-height:110px;resize:vertical}
 .facts div{border-top:2px solid rgba(255,255,255,.2);padding-top:12px}
 .facts b{display:block;font-size:20px}.facts small{color:#b9c8f5;font-size:15px}
 .leader{display:flex;gap:14px;align-items:center;margin-top:28px;background:rgba(255,255,255,.07);border-radius:14px;padding:14px}
-.leader .ph{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.15);flex:none;display:grid;place-items:center;font-size:26px}
+.leader .ph{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);flex:none}
 @media(max-width:860px){.about .wrap{grid-template-columns:1fr;gap:30px}.about .pic{aspect-ratio:4/3}}
 
 .facts{grid-template-columns:1fr 1fr}.facts b{font-size:18px}
@@ -341,18 +356,14 @@ footer b{color:#fff;font-size:18px}
 
 <div class="intro" id="top">
   <div class="wrap hero-enter">
-    <div class="face"><img src="img/face.jpg" alt="जे.के. आज़ाद" width="400" height="400"></div>
+    <div class="face"><img src="img/face-256.webp" alt="जे.के. आज़ाद" width="256" height="256"></div>
     <div class="who-box">
       <h1 data-en="J.K. Azad">जे.के. आज़ाद</h1>
       <p class="who" data-en="BSP candidate · 355 Muhammadabad Gohna (SC), Mau">बसपा प्रत्याशी · 355 मुहम्मदाबाद गोहना (सु०), मऊ</p>
       <p class="meta"><b data-en="Sarvajan Hitaay, Sarvajan Sukhaay">सर्वजन हिताय, सर्वजन सुखाय</b></p>
     </div>
     <div class="badges">
-      <span class="bspwrap"><img class="bsp" src="img/bsp-logo.png?v=4" alt="बहुजन समाज पार्टी" width="480" height="480"></span>
-      <div class="leaders">
-        <figure class="ldr"><img src="img/ambedkar.jpg?v=4" alt="बाबा साहब डॉ. भीमराव अम्बेडकर" width="300" height="300"><figcaption><small data-en="Inspiration">प्रेरणा</small><span data-en="Babasaheb Dr. B.R. Ambedkar">बाबा साहब डॉ. भीमराव अम्बेडकर</span></figcaption></figure>
-        <figure class="ldr"><img src="img/behenji.jpg" alt="बहन कुमारी मायावती जी" width="300" height="300"><figcaption><small data-en="Leadership">नेतृत्व</small><span data-en="Behen Kumari Mayawati ji">बहन कुमारी मायावती जी</span></figcaption></figure>
-      </div>
+      <span class="bspwrap"><img class="bsp" src="img/bsp-logo.webp?v=5" alt="बहुजन समाज पार्टी" width="240" height="240"></span>
     </div>
     <div class="cta">
       <a class="btn btn-gold" href="#shikayat" data-en="Register a complaint">शिकायत दर्ज करें</a>
@@ -373,7 +384,7 @@ footer b{color:#fff;font-size:18px}
     <div class="slide"><img data-src="img/021-1280.webp" data-srcset="img/021-720.webp 720w, img/021-1280.webp 1280w" sizes="100vw" alt="जनसभा को संबोधित करते हुए" loading="lazy" style="object-position:50% 60%"><div class="cap"><div class="wrap"><p data-en="Your voice on every stage">आपकी आवाज़, हर मंच पर</p><small data-en="Addressing a public meeting">जनसभा को संबोधित करते हुए</small></div></div></div>
     <div class="slide"><img data-src="img/rs25-1280.webp" data-srcset="img/rs25-720.webp 720w, img/rs25-1280.webp 1280w" sizes="100vw" alt="रोड शो" loading="lazy" style="object-position:50% 60%"><div class="cap"><div class="wrap"><p data-en="Blue sky, blue flags">नीला आसमान, नीला झंडा</p><small data-en="Road show">रोड शो</small></div></div></div>
     <div class="slide"><img data-src="img/030-1280.webp" data-srcset="img/030-720.webp 720w, img/030-1280.webp 1280w" sizes="100vw" alt="पदयात्रा" loading="lazy" style="object-position:50% 45%"><div class="cap"><div class="wrap"><p data-en="Every lane, every village">गली-गली, गाँव-गाँव</p><small data-en="Padyatra">पदयात्रा</small></div></div></div>
-    <div class="slide"><img data-src="img/260-crop-1280.webp" data-srcset="img/260-crop-720.webp 720w, img/260-crop-1280.webp 1280w" sizes="100vw" alt="गाँव में महिलाओं के साथ बैठक" loading="lazy" style="object-position:50% 40%"><div class="cap"><div class="wrap"><p data-en="With the women of our villages">माताओं-बहनों के साथ</p><small data-en="Meeting with women in a village">गाँव में महिलाओं के साथ बैठक</small></div></div></div>
+    <div class="slide"><img data-src="img/260-crop-1280.webp" data-srcset="img/260-crop-480.webp 480w, img/260-crop-720.webp 720w, img/260-crop-1280.webp 1280w" sizes="100vw" alt="गाँव में महिलाओं के साथ बैठक" loading="lazy" style="object-position:50% 40%"><div class="cap"><div class="wrap"><p data-en="With the women of our villages">माताओं-बहनों के साथ</p><small data-en="Meeting with women in a village">गाँव में महिलाओं के साथ बैठक</small></div></div></div>
     <button type="button" class="arrow prev" id="prev" aria-label="पिछली फ़ोटो">‹</button>
     <button type="button" class="arrow next" id="next" aria-label="अगली फ़ोटो">›</button>
     <div class="sl-ui"><div class="dots"><button type="button" aria-label="फ़ोटो 9"></button><button type="button" aria-label="फ़ोटो 1"></button><button type="button" aria-label="फ़ोटो 2"></button><button type="button" aria-label="फ़ोटो 3"></button><button type="button" aria-label="फ़ोटो 4"></button><button type="button" aria-label="फ़ोटो 5"></button><button type="button" aria-label="फ़ोटो 6"></button><button type="button" aria-label="फ़ोटो 7"></button><button type="button" aria-label="फ़ोटो 8"></button></div><button type="button" class="pp" id="pp" aria-label="रोकें">❚❚</button></div>
@@ -381,9 +392,25 @@ footer b{color:#fff;font-size:18px}
   </div>
 </section>
 
+<section class="lead-band" aria-labelledby="lead-h">
+  <div class="wrap">
+    <h2 id="lead-h" data-en="Inspiration and leadership">प्रेरणा और नेतृत्व</h2>
+    <div class="lead-grid">
+      <figure class="lead-card amb">
+        <div class="lead-img"><img src="img/ambedkar-full.webp" srcset="img/ambedkar-full-300.webp 300w, img/ambedkar-full.webp 619w" sizes="(max-width:600px) 30vw, 200px" alt="बाबा साहब डॉ. भीमराव अम्बेडकर" width="619" height="1100" loading="lazy"></div>
+        <figcaption><small data-en="Inspiration">प्रेरणा</small><b data-en="Babasaheb Dr. B.R. Ambedkar">बाबा साहब डॉ. भीमराव अम्बेडकर</b><span data-en="Architect of the Indian Constitution">भारतीय संविधान के निर्माता</span></figcaption>
+      </figure>
+      <figure class="lead-card beh">
+        <div class="lead-img"><img src="img/behenji-card.webp" srcset="img/behenji-card-400.webp 400w, img/behenji-card.webp 720w" sizes="(max-width:600px) 46vw, 420px" alt="बहन कुमारी मायावती जी" width="720" height="900" loading="lazy"></div>
+        <figcaption><small data-en="Leadership">नेतृत्व</small><b data-en="Behen Kumari Mayawati ji">बहन कुमारी मायावती जी</b><span data-en="Four-time Chief Minister of Uttar Pradesh">उत्तर प्रदेश की चार बार मुख्यमंत्री</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <section class="women" id="mahila">
   <div class="wrap">
-    <figure class="w-photo"><img src="img/260-crop-1280.webp" srcset="img/260-crop-720.webp 720w, img/260-crop-1280.webp 1280w" sizes="(max-width:760px) 100vw, 50vw" alt="गाँव की महिलाओं के साथ बैठक करते जे.के. आज़ाद" loading="lazy"></figure>
+    <figure class="w-photo"><img src="img/260-crop-1280.webp" srcset="img/260-crop-480.webp 480w, img/260-crop-720.webp 720w, img/260-crop-1280.webp 1280w" sizes="(max-width:760px) 100vw, 50vw" alt="गाँव की महिलाओं के साथ बैठक करते जे.के. आज़ाद" loading="lazy"></figure>
     <div>
       <p class="eyebrow" data-en="For women">महिलाओं के लिए</p>
       <h2 data-en="Mothers and sisters, your voice reaches us directly">माताओं-बहनों की बात, सीधे हम तक</h2>
@@ -425,7 +452,7 @@ footer b{color:#fff;font-size:18px}
       <h2 data-en="Tell us your problem">अपनी समस्या बताइए</h2>
       <p class="sub" data-en="Electricity, road, pension, ration or any other problem. Every complaint is seen at the office.">बिजली, सड़क, पेंशन, राशन या कोई भी परेशानी। हर शिकायत कार्यालय में देखी जाएगी।</p>
       <div class="cats" id="catList"></div>
-      <figure class="side-photo"><img src="img/260-crop-1280.webp" srcset="img/260-crop-720.webp 720w, img/260-crop-1280.webp 1280w" sizes="(max-width:760px) 100vw, 50vw" alt="गाँव की महिलाओं के साथ जनसंपर्क" loading="lazy"></figure>
+      <figure class="side-photo"><img src="img/260-crop-1280.webp" srcset="img/260-crop-480.webp 480w, img/260-crop-720.webp 720w, img/260-crop-1280.webp 1280w" sizes="(max-width:760px) 100vw, 50vw" alt="गाँव की महिलाओं के साथ जनसंपर्क" loading="lazy"></figure>
     </div>
 
     <div class="card">
@@ -485,8 +512,7 @@ footer b{color:#fff;font-size:18px}
       </div>
       <blockquote class="quote" data-en="&ldquo;Our life is dedicated to the self-respect, social justice, education, jobs and equal rights of the Bahujan Samaj.&rdquo;">“बहुजन समाज के आत्मसम्मान, सामाजिक न्याय, शिक्षा, रोज़गार एवं समान अधिकारों के लिए जीवन समर्पित है।”</blockquote>
       <div class="leader">
-        <!-- TODO: बहन जी की फ़ोटो (अच्छी quality) यहाँ .ph की जगह लगानी है -->
-        <div class="ph" aria-hidden="true">🐘</div>
+        <img class="ph" src="img/behenji.jpg" alt="" width="300" height="300" loading="lazy">
         <div><b data-en="Under the leadership of Behen Kumari Mayawati ji">बहन कुमारी मायावती जी के नेतृत्व में</b><br><small style="color:#b9c8f5" data-en="Bahujan Samaj Party">बहुजन समाज पार्टी</small></div>
       </div>
     </div>
@@ -687,7 +713,7 @@ document.getElementById('fJoin').onsubmit=e=>{e.preventDefault();const f=e.targe
  sl.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null});
  pp.onclick=()=>{paused=!paused;sl.classList.toggle('paused',paused);pp.textContent=paused?'▶':'❚❚';pp.setAttribute('aria-label',paused?'चलाएँ':'रोकें');if(!paused)go(i+1);else clearTimeout(t)};
 
- addEventListener('load',()=>{ld(S[1]);ld(S[2])});D[0].classList.add('on');bar();sched();})();
+ addEventListener('load',()=>setTimeout(()=>{ld(S[1]);ld(S[2])},2500));D[0].classList.add('on');bar();sched();})();
 </script>
 </body>
 </html>
