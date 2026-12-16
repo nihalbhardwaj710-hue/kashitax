@@ -33,16 +33,16 @@ a{color:inherit}
 .lang button[aria-pressed=true]{background:#fff;color:var(--navy)}
 .intro{background:#fff}
 .intro .wrap{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:26px;padding:26px 0}
-.face{width:128px;height:128px;border-radius:50%;overflow:hidden;border:4px solid var(--blue);box-shadow:0 0 0 5px #fff,0 0 0 7px var(--gold),0 10px 24px rgba(12,29,82,.2);background:#fff;flex:none}
+.face{width:128px;height:128px;border-radius:50%;overflow:hidden;border:4px solid var(--blue);box-shadow:0 0 0 5px #fff,0 0 0 7px var(--gold),0 8px 20px rgba(0,0,0,.15);background:#fff;flex:none}
 .face img{width:100%;height:100%;object-fit:cover}
 .intro h1{font-size:clamp(36px,5vw,60px);line-height:1.05;font-weight:800;color:var(--blue);letter-spacing:-.5px}
 .intro .who{font-size:clamp(20px,2.4vw,28px);font-weight:800;color:var(--navy);letter-spacing:1px;margin-top:4px}
 .intro .meta{color:var(--muted);font-size:17px;margin-top:4px}
-.intro .meta b{color:#c07f00;font-weight:700}
+.intro .meta b{color:#8a5a00;font-weight:700}
 .intro .cta{display:flex;flex-direction:column;gap:10px;min-width:230px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:12px;font:inherit;font-weight:700;font-size:18px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s}
 .btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(0) scale(.98)}
-.btn-gold{background:var(--gold);color:#1b1200;box-shadow:0 6px 18px rgba(240,162,11,.28)}.btn-gold:hover{background:#ffb21f}
+.btn-gold{background:var(--gold);color:#1b1200;box-shadow:0 4px 12px rgba(0,0,0,.12)}.btn-gold:hover{background:#ffb21f}
 .btn-navy{background:var(--navy);color:#fff}.btn-navy:hover{background:var(--deep)}
 .btn-line{background:transparent;color:var(--blue);border:1.5px solid var(--line)}
 .btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:var(--deep)}
@@ -55,7 +55,7 @@ header.nav a:hover{border-bottom-color:var(--gold)}
 /* slider */
 .hero{position:relative;background:var(--navy);border-top:4px solid var(--gold)}
 .slider{position:relative;height:min(72svh,600px);overflow:hidden}
-.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease,visibility 1.1s;visibility:hidden}
+.slide{position:absolute;inset:0;opacity:0;will-change:opacity;transition:opacity 1.1s ease,visibility 1.1s;visibility:hidden}
 .slide.on{opacity:1;visibility:visible}
 .slide>video{width:100%;height:100%;object-fit:cover;display:block}
 .slide>img{width:100%;height:100%;object-fit:cover;transform:scale(1.07);transition:transform 6.5s linear}
@@ -109,7 +109,7 @@ h2{font-size:clamp(30px,4vw,46px);line-height:1.15;font-weight:800;color:var(--n
 .women{background:linear-gradient(180deg,#fff6ef,#fff)}
 .women .wrap{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
 .women .eyebrow{color:#c2410c}
-.w-photo{border-radius:22px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 24px 50px rgba(194,65,12,.15);position:relative}
+.w-photo{border-radius:22px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 18px 40px rgba(0,0,0,.12);position:relative}
 .w-photo img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.w-photo:hover img{transform:scale(1.03)}
 .w-topics{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 24px}
 .w-topics span{background:#fff;border:1.5px solid #fed7aa;color:#9a3412;font-weight:700;border-radius:99px;padding:6px 14px;font-size:15px}
@@ -138,7 +138,7 @@ h2{font-size:clamp(30px,4vw,46px);line-height:1.15;font-weight:800;color:var(--n
 .tabs{display:flex;gap:6px;background:var(--sky);border-radius:12px;padding:5px;margin-bottom:20px}
 .tabs button{flex:1;border:0;background:transparent;font:inherit;font-weight:700;padding:11px;border-radius:9px;cursor:pointer;color:var(--muted);min-height:46px}
 .tabs button[aria-selected=true]{background:#fff;color:var(--blue);box-shadow:0 2px 8px rgba(20,49,143,.1)}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 10px 30px rgba(12,29,82,.06)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
 form{display:grid;gap:16px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 label{display:grid;gap:6px;font-weight:600;font-size:16px}
@@ -223,7 +223,7 @@ footer b{color:#fff;font-size:18px}
 
 <div class="intro" id="top">
   <div class="wrap hero-enter">
-    <div class="face"><img src="img/face.jpg" alt="जे.के. आज़ाद" width="400" height="400"></div>
+    <div class="face"><img src="img/face-1280.webp" srcset="img/face-720.webp 720w, img/face-1280.webp 1280w" sizes="(max-width:760px) 100vw, 50vw" alt="जे.के. आज़ाद" width="400" height="400"></div>
     <div>
       <h1 data-en="Azad Helpline">आज़ाद हेल्पलाइन</h1>
       <p class="who" data-en="J.K. AZAD">जे.के. आज़ाद</p>
@@ -251,14 +251,14 @@ footer b{color:#fff;font-size:18px}
 <section class="hero" style="padding:0" aria-label="जनसंपर्क की तस्वीरें">
   <div class="slider" id="slider">
     <div class="slide first on"><img class="cut" src="img/azad-cut.webp" alt="जे.के. आज़ाद" fetchpriority="high"><div class="cap"><div class="wrap"><p data-en="Your problem, our responsibility">आपकी समस्या, हमारी ज़िम्मेदारी</p><span class="slog" data-en="Sarvajan Hitaay, Sarvajan Sukhaay">सर्वजन हिताय, सर्वजन सुखाय</span></div></div></div>
-    <div class="slide"><video src="img/drone.mp4" poster="img/drone.jpg" muted loop playsinline preload="none" aria-label="रोड शो का ड्रोन वीडियो"></video><div class="cap"><div class="wrap"><p data-en="Thousands on the road, one voice">सड़क पर हज़ारों, आवाज़ एक</p><small data-en="Road show, drone view">रोड शो, ड्रोन से</small></div></div></div>
-    <div class="slide"><img src="img/rs29.jpg" alt="रोड शो" loading="lazy" style="object-position:50% 30%"><div class="cap"><div class="wrap"><p data-en="Among you, with you">आपके बीच, आपके साथ</p><small data-en="Road show">रोड शो</small></div></div></div>
-    <div class="slide"><img src="img/rs26.jpg" alt="जनता का स्वागत" loading="lazy" style="object-position:60% 30%"><div class="cap"><div class="wrap"><p data-en="Every hand, one hope">हर हाथ, एक उम्मीद</p><small data-en="Welcomed by the people">जनता का स्वागत</small></div></div></div>
-    <div class="slide"><img src="img/014.jpg" alt="विशाल कार्यकर्ता सम्मेलन" loading="lazy" style="object-position:50% 40%"><div class="cap"><div class="wrap"><p data-en="The trust of every village">जनता का विश्वास, हर गाँव से</p><small data-en="Grand workers convention">विशाल कार्यकर्ता सम्मेलन</small></div></div></div>
-    <div class="slide"><img src="img/021.jpg" alt="जनसभा को संबोधित करते हुए" loading="lazy" style="object-position:50% 60%"><div class="cap"><div class="wrap"><p data-en="Your voice on every stage">आपकी आवाज़, हर मंच पर</p><small data-en="Addressing a public meeting">जनसभा को संबोधित करते हुए</small></div></div></div>
-    <div class="slide"><img src="img/rs25.jpg" alt="रोड शो" loading="lazy" style="object-position:50% 60%"><div class="cap"><div class="wrap"><p data-en="Blue sky, blue flags">नीला आसमान, नीला झंडा</p><small data-en="Road show">रोड शो</small></div></div></div>
-    <div class="slide"><img src="img/030.jpg" alt="पदयात्रा" loading="lazy" style="object-position:50% 45%"><div class="cap"><div class="wrap"><p data-en="Every lane, every village">गली-गली, गाँव-गाँव</p><small data-en="Padyatra">पदयात्रा</small></div></div></div>
-    <div class="slide"><img src="img/260-crop.jpg" alt="गाँव में महिलाओं के साथ बैठक" loading="lazy" style="object-position:50% 40%"><div class="cap"><div class="wrap"><p data-en="With the women of our villages">माताओं-बहनों के साथ</p><small data-en="Meeting with women in a village">गाँव में महिलाओं के साथ बैठक</small></div></div></div>
+    <div class="slide"><video src="img/drone.mp4" poster="img/drone-720.webp" muted loop playsinline preload="auto" aria-label="रोड शो का ड्रोन वीडियो"></video><div class="cap"><div class="wrap"><p data-en="Thousands on the road, one voice">सड़क पर हज़ारों, आवाज़ एक</p><small data-en="Road show, drone view">रोड शो, ड्रोन से</small></div></div></div>
+    <div class="slide"><img src="img/rs29-1280.webp" srcset="img/rs29-720.webp 720w, img/rs29-1280.webp 1280w" sizes="100vw" alt="रोड शो" loading="lazy" style="object-position:50% 30%"><div class="cap"><div class="wrap"><p data-en="Among you, with you">आपके बीच, आपके साथ</p><small data-en="Road show">रोड शो</small></div></div></div>
+    <div class="slide"><img src="img/rs26-1280.webp" srcset="img/rs26-720.webp 720w, img/rs26-1280.webp 1280w" sizes="100vw" alt="जनता का स्वागत" loading="lazy" style="object-position:60% 30%"><div class="cap"><div class="wrap"><p data-en="Every hand, one hope">हर हाथ, एक उम्मीद</p><small data-en="Welcomed by the people">जनता का स्वागत</small></div></div></div>
+    <div class="slide"><img src="img/014-1280.webp" srcset="img/014-720.webp 720w, img/014-1280.webp 1280w" sizes="100vw" alt="विशाल कार्यकर्ता सम्मेलन" loading="lazy" style="object-position:50% 40%"><div class="cap"><div class="wrap"><p data-en="The trust of every village">जनता का विश्वास, हर गाँव से</p><small data-en="Grand workers convention">विशाल कार्यकर्ता सम्मेलन</small></div></div></div>
+    <div class="slide"><img src="img/021-1280.webp" srcset="img/021-720.webp 720w, img/021-1280.webp 1280w" sizes="100vw" alt="जनसभा को संबोधित करते हुए" loading="lazy" style="object-position:50% 60%"><div class="cap"><div class="wrap"><p data-en="Your voice on every stage">आपकी आवाज़, हर मंच पर</p><small data-en="Addressing a public meeting">जनसभा को संबोधित करते हुए</small></div></div></div>
+    <div class="slide"><img src="img/rs25-1280.webp" srcset="img/rs25-720.webp 720w, img/rs25-1280.webp 1280w" sizes="100vw" alt="रोड शो" loading="lazy" style="object-position:50% 60%"><div class="cap"><div class="wrap"><p data-en="Blue sky, blue flags">नीला आसमान, नीला झंडा</p><small data-en="Road show">रोड शो</small></div></div></div>
+    <div class="slide"><img src="img/030-1280.webp" srcset="img/030-720.webp 720w, img/030-1280.webp 1280w" sizes="100vw" alt="पदयात्रा" loading="lazy" style="object-position:50% 45%"><div class="cap"><div class="wrap"><p data-en="Every lane, every village">गली-गली, गाँव-गाँव</p><small data-en="Padyatra">पदयात्रा</small></div></div></div>
+    <div class="slide"><img src="img/260-crop-1280.webp" srcset="img/260-crop-720.webp 720w, img/260-crop-1280.webp 1280w" sizes="100vw" alt="गाँव में महिलाओं के साथ बैठक" loading="lazy" style="object-position:50% 40%"><div class="cap"><div class="wrap"><p data-en="With the women of our villages">माताओं-बहनों के साथ</p><small data-en="Meeting with women in a village">गाँव में महिलाओं के साथ बैठक</small></div></div></div>
     <button type="button" class="arrow prev" id="prev" aria-label="पिछली फ़ोटो">‹</button>
     <button type="button" class="arrow next" id="next" aria-label="अगली फ़ोटो">›</button>
     <div class="sl-ui"><div class="dots"><button type="button" aria-label="फ़ोटो 9"></button><button type="button" aria-label="फ़ोटो 1"></button><button type="button" aria-label="फ़ोटो 2"></button><button type="button" aria-label="फ़ोटो 3"></button><button type="button" aria-label="फ़ोटो 4"></button><button type="button" aria-label="फ़ोटो 5"></button><button type="button" aria-label="फ़ोटो 6"></button><button type="button" aria-label="फ़ोटो 7"></button><button type="button" aria-label="फ़ोटो 8"></button></div><button type="button" class="pp" id="pp" aria-label="रोकें">❚❚</button></div>
@@ -268,7 +268,7 @@ footer b{color:#fff;font-size:18px}
 
 <section class="women" id="mahila">
   <div class="wrap">
-    <figure class="w-photo"><img src="img/260-crop.jpg" alt="गाँव की महिलाओं के साथ बैठक करते जे.के. आज़ाद" loading="lazy"></figure>
+    <figure class="w-photo"><img src="img/260-crop-1280.webp" srcset="img/260-crop-720.webp 720w, img/260-crop-1280.webp 1280w" sizes="(max-width:760px) 100vw, 50vw" alt="गाँव की महिलाओं के साथ बैठक करते जे.के. आज़ाद" loading="lazy"></figure>
     <div>
       <p class="eyebrow" data-en="For women">महिलाओं के लिए</p>
       <h2 data-en="Mothers and sisters, your voice reaches us directly">माताओं-बहनों की बात, सीधे हम तक</h2>
@@ -310,7 +310,7 @@ footer b{color:#fff;font-size:18px}
       <h2 data-en="Tell us your problem">अपनी समस्या बताइए</h2>
       <p class="sub" data-en="Electricity, road, pension, ration or any other problem. Every complaint is seen at the office.">बिजली, सड़क, पेंशन, राशन या कोई भी परेशानी। हर शिकायत कार्यालय में देखी जाएगी।</p>
       <div class="cats" id="catList"></div>
-      <figure class="side-photo"><img src="img/260-crop.jpg" alt="गाँव की महिलाओं के साथ जनसंपर्क" loading="lazy"></figure>
+      <figure class="side-photo"><img src="img/260-crop-1280.webp" srcset="img/260-crop-720.webp 720w, img/260-crop-1280.webp 1280w" sizes="(max-width:760px) 100vw, 50vw" alt="गाँव की महिलाओं के साथ जनसंपर्क" loading="lazy"></figure>
     </div>
 
     <div class="card">
@@ -357,7 +357,7 @@ footer b{color:#fff;font-size:18px}
 
 <section class="about" id="parichay">
   <div class="wrap">
-    <figure class="pic"><img src="img/azad-white.jpg" alt="जे.के. आज़ाद" loading="lazy"></figure>
+    <figure class="pic"><img src="img/azad-white-1280.webp" srcset="img/azad-white-720.webp 720w, img/azad-white-1280.webp 1280w" sizes="(max-width:760px) 100vw, 50vw" alt="जे.के. आज़ाद" loading="lazy"></figure>
     <div>
       <p class="eyebrow" data-en="About">परिचय</p>
       <h2 data-en="Akshaydeep alias J.K. Azad">अक्षयदीप उर्फ़ जे.के. आज़ाद</h2>
@@ -410,14 +410,14 @@ footer b{color:#fff;font-size:18px}
     <h2 data-en="Among the people, in every village">गाँव-गाँव, लोगों के बीच</h2>
     <p class="sub" data-en="Meetings, padyatras and village chaupals across the constituency.">पूरे क्षेत्र में सभाएँ, पदयात्रा और गाँव की चौपाल।</p>
     <div class="grid">
-      <figure class="w2 h2"><img src="img/014.jpg" alt="कार्यकर्ता सम्मेलन में भीड़" loading="lazy"></figure>
-      <figure><img src="img/021.jpg" alt="सभा को संबोधित करते हुए" loading="lazy"></figure>
-      <figure><img src="img/030.jpg" alt="पदयात्रा" loading="lazy"></figure>
-      <figure class="w2"><img src="img/rs06.jpg" alt="रोड शो में जनता" loading="lazy"></figure>
-      <figure><img src="img/rs22.jpg" alt="गाड़ी से अभिवादन" loading="lazy"></figure>
-      <figure><img src="img/254.jpg" alt="महिलाओं से बातचीत" loading="lazy"></figure>
-      <figure><img src="img/246.jpg" alt="बाबा साहेब की प्रतिमा के पास" loading="lazy"></figure>
-      <figure><img src="img/rs24.jpg" alt="बसपा के झंडे" loading="lazy"></figure>
+      <figure class="w2 h2"><img src="img/014-1280.webp" srcset="img/014-720.webp 720w, img/014-1280.webp 1280w" sizes="(max-width:760px) 100vw, 50vw" alt="कार्यकर्ता सम्मेलन में भीड़" loading="lazy"></figure>
+      <figure><img src="img/021-1280.webp" srcset="img/021-720.webp 720w, img/021-1280.webp 1280w" sizes="(max-width:760px) 100vw, 50vw" alt="सभा को संबोधित करते हुए" loading="lazy"></figure>
+      <figure><img src="img/030-1280.webp" srcset="img/030-720.webp 720w, img/030-1280.webp 1280w" sizes="(max-width:760px) 100vw, 50vw" alt="पदयात्रा" loading="lazy"></figure>
+      <figure class="w2"><img src="img/rs06-1280.webp" srcset="img/rs06-720.webp 720w, img/rs06-1280.webp 1280w" sizes="(max-width:760px) 100vw, 50vw" alt="रोड शो में जनता" loading="lazy"></figure>
+      <figure><img src="img/rs22-1280.webp" srcset="img/rs22-720.webp 720w, img/rs22-1280.webp 1280w" sizes="(max-width:760px) 100vw, 50vw" alt="गाड़ी से अभिवादन" loading="lazy"></figure>
+      <figure><img src="img/254-1280.webp" srcset="img/254-720.webp 720w, img/254-1280.webp 1280w" sizes="(max-width:760px) 100vw, 50vw" alt="महिलाओं से बातचीत" loading="lazy"></figure>
+      <figure><img src="img/246-1280.webp" srcset="img/246-720.webp 720w, img/246-1280.webp 1280w" sizes="(max-width:760px) 100vw, 50vw" alt="बाबा साहेब की प्रतिमा के पास" loading="lazy"></figure>
+      <figure><img src="img/rs24-1280.webp" srcset="img/rs24-720.webp 720w, img/rs24-1280.webp 1280w" sizes="(max-width:760px) 100vw, 50vw" alt="बसपा के झंडे" loading="lazy"></figure>
     </div>
   </div>
 </section>
@@ -428,7 +428,7 @@ footer b{color:#fff;font-size:18px}
       <p class="eyebrow" data-en="Join">जुड़िए</p>
       <h2 data-en="Join as a worker">कार्यकर्ता के रूप में जुड़िए</h2>
       <p class="sub" data-en="Help people in your village reach the helpline. Fill in your details and the office will contact you.">अपने गाँव के लोगों की बात हेल्पलाइन तक पहुँचाइए। अपनी जानकारी भरिए, कार्यालय आपसे संपर्क करेगा।</p>
-      <figure class="side-photo"><img src="img/093.jpg" alt="कार्यकर्ताओं के साथ" loading="lazy"></figure>
+      <figure class="side-photo"><img src="img/093-1280.webp" srcset="img/093-720.webp 720w, img/093-1280.webp 1280w" sizes="(max-width:760px) 100vw, 50vw" alt="कार्यकर्ताओं के साथ" loading="lazy"></figure>
     </div>
     <div class="card">
       <form id="fJoin" novalidate>
@@ -505,9 +505,9 @@ document.getElementById('fStatus').onsubmit=e=>{e.preventDefault();const f=e.tar
    :(lang=='hi'?'इस नंबर की कोई शिकायत नहीं मिली। नंबर दोबारा जाँचिए।':'No complaint found with this number. Please check it.')};
 document.getElementById('fJoin').onsubmit=e=>{e.preventDefault();const f=e.target;if(!check(f))return;f.style.display='none';document.getElementById('joinDone').style.display='block'};
 (function(){const sl=document.getElementById('slider'),S=[...sl.querySelectorAll('.slide')],D=[...sl.querySelectorAll('.dots button')],pp=document.getElementById('pp'),pr=document.getElementById('prog');
- let i=0,t,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;const dur=k=>k==0?3000:5000;
+ let i=0,t,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;const dur=k=>k==0?3000:(S[k].querySelector('video')?6000:5000);
  function bar(){pr.classList.remove('run');pr.style.setProperty('--d',dur(i)+'ms');void pr.offsetWidth;if(!paused)pr.classList.add('run')}
- function go(k){S[i].classList.remove('on');D[i].classList.remove('on');i=(k+S.length)%S.length;S[i].classList.add('on');D[i].classList.add('on');S.forEach((x,k)=>{const v=x.querySelector('video');if(v){if(k==i){v.preload='auto';v.currentTime=0;v.play().catch(()=>{})}else v.pause()}});
+ function go(k){S[i].classList.remove('on');D[i].classList.remove('on');i=(k+S.length)%S.length;S[i].classList.add('on');D[i].classList.add('on');S.forEach((x,k)=>{const v=x.querySelector('video');if(v){if(k==i){v.play().catch(()=>{})}else v.pause()}});
   const n=S[(i+1)%S.length].querySelector('img');if(n)n.loading='eager';bar();sched()}
  function sched(){clearTimeout(t);if(!paused)t=setTimeout(()=>go(i+1),dur(i))}
  D.forEach((d,k)=>d.onclick=()=>go(k));
