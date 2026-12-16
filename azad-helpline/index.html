@@ -77,7 +77,9 @@ nav.links a:hover{border-bottom-color:var(--gold)}
  .util>a{display:none}.util>button span{display:none}#langBtn span{display:inline}
  .strip-l{font-size:13px}}
 /* intro v2: logo + Babasaheb, compact on phones */
-.intro .wrap{grid-template-columns:auto 1fr auto auto;gap:22px}
+.intro .wrap{grid-template-columns:auto 1fr auto;gap:14px 22px}
+.intro .cta{grid-column:3;grid-row:1}
+.badges{grid-column:1/-1;grid-row:2;justify-content:center;gap:28px;padding-top:12px;border-top:1px solid var(--line)}
 .badges{display:flex;align-items:center;gap:16px}
 .badges .bsp{width:96px;height:96px;border-radius:50%;box-shadow:0 6px 16px rgba(0,0,0,.15)}
 .baba{display:flex;align-items:center;gap:10px;max-width:190px}
@@ -105,6 +107,23 @@ nav.links a:hover{border-bottom-color:var(--gold)}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes shine{0%,55%{background-position:150% 0}85%,100%{background-position:-60% 0}}
 @keyframes pulse{0%,55%,100%{transform:scale(1)}70%{transform:scale(1.05)}}
+/* leaders: Babasaheb + Behenji */
+.leaders{display:flex;gap:14px}
+.ldr{display:flex;align-items:center;gap:8px;margin:0}
+.ldr img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:0 4px 12px rgba(0,0,0,.15);flex:none}
+.ldr figcaption{display:flex;flex-direction:column;line-height:1.25;max-width:120px}
+.ldr small{font-size:12px;font-weight:700;color:var(--blue)}
+.ldr span{font-size:14px;font-weight:800;color:var(--navy)}
+.ldr figcaption{max-width:170px}
+.leaders{gap:28px}
+@media(max-width:860px){
+ .badges{grid-column:1/-1;justify-content:center;gap:14px;padding-top:6px;border-top:1px solid var(--line)}
+ .leaders{gap:10px}
+ .ldr img{width:44px;height:44px;border-width:2px}
+ .ldr figcaption{display:flex;max-width:96px}
+ .ldr small{font-size:10.5px}.ldr span{font-size:11.5px}
+}
+@media(max-width:380px){.ldr figcaption{max-width:78px}.ldr span{font-size:10.5px}}
 /* slider */
 .hero{position:relative;background:var(--navy);border-top:4px solid var(--gold)}
 .slider{position:relative;height:min(72svh,600px);overflow:hidden}
@@ -332,7 +351,10 @@ footer b{color:#fff;font-size:18px}
     </div>
     <div class="badges">
       <span class="bspwrap"><img class="bsp" src="img/bsp-logo.png?v=4" alt="बहुजन समाज पार्टी" width="480" height="480"></span>
-      <figure class="baba"><img src="img/ambedkar.jpg?v=2" alt="बाबा साहब डॉ. भीमराव अम्बेडकर" width="240" height="240"><figcaption data-en="Inspiration: Babasaheb Dr. B.R. Ambedkar">प्रेरणा: बाबा साहब डॉ. भीमराव अम्बेडकर</figcaption></figure>
+      <div class="leaders">
+        <figure class="ldr"><img src="img/ambedkar.jpg?v=3" alt="बाबा साहब डॉ. भीमराव अम्बेडकर" width="300" height="300"><figcaption><small data-en="Inspiration">प्रेरणा</small><span data-en="Babasaheb Dr. B.R. Ambedkar">बाबा साहब डॉ. भीमराव अम्बेडकर</span></figcaption></figure>
+        <figure class="ldr"><img src="img/behenji.jpg" alt="बहन कुमारी मायावती जी" width="300" height="300"><figcaption><small data-en="Leadership">नेतृत्व</small><span data-en="Behen Kumari Mayawati ji">बहन कुमारी मायावती जी</span></figcaption></figure>
+      </div>
     </div>
     <div class="cta">
       <a class="btn btn-gold" href="#shikayat" data-en="Register a complaint">शिकायत दर्ज करें</a>
