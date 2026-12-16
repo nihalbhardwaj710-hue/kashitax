@@ -81,27 +81,25 @@ nav.links a:hover{border-bottom-color:var(--gold)}
 .intro .cta{grid-column:3;grid-row:1}
 .badges{grid-column:1/-1;grid-row:2;justify-content:center;gap:28px;padding-top:12px;border-top:1px solid var(--line)}
 .badges{display:flex;align-items:center;gap:16px}
-.badges .bsp{width:96px;height:96px;border-radius:50%;box-shadow:0 6px 16px rgba(0,0,0,.15)}
+.badges .bsp{width:76px;height:76px;border-radius:50%;border:3px solid var(--gold);box-shadow:0 4px 12px rgba(0,0,0,.15);box-sizing:border-box;background:#fff}
 .baba{display:flex;align-items:center;gap:10px;max-width:190px}
 .baba img{width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);flex:none}
 .baba figcaption{font-size:14px;font-weight:700;color:var(--navy);line-height:1.3}
 @media(max-width:1100px){.baba figcaption{display:none}}
 @media(max-width:860px){
- .bspwrap::before{inset:-5px;border-width:2px}
  .intro .wrap{grid-template-columns:auto 1fr auto;gap:10px 12px;padding:12px 0}
  .face{width:60px;height:60px;border-width:3px;box-shadow:0 0 0 3px #fff,0 0 0 4px var(--gold)}
  .intro h1{font-size:26px}
  .intro .who{font-size:13px;margin-top:2px;line-height:1.35}
  .intro .meta{font-size:13px;margin-top:1px}
  .badges{gap:10px;padding-right:4px}
- .badges .bsp{width:46px;height:46px}
+ .badges .bsp{width:44px;height:44px;border-width:2px}
  .baba{max-width:none}.baba img{width:40px;height:40px;border-width:2px}
  .intro .cta{display:none}
 }
 @media(max-width:400px){.baba{display:none}}
 /* BSP logo motion: rotating gold ring + shine */
 .bspwrap{position:relative;display:inline-block;border-radius:50%;flex:none}
-.bspwrap::before{content:"";position:absolute;inset:-7px;border-radius:50%;border:3px dashed var(--gold);animation:spin 14s linear infinite}
 .bspwrap::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);background-size:250% 100%;background-position:150% 0;animation:shine 4.5s ease-in-out infinite;pointer-events:none}
 .bspwrap .bsp{display:block;animation:pulse 4.5s ease-in-out infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -110,7 +108,7 @@ nav.links a:hover{border-bottom-color:var(--gold)}
 /* leaders: Babasaheb + Behenji */
 .leaders{display:flex;gap:14px}
 .ldr{display:flex;align-items:center;gap:8px;margin:0}
-.ldr img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:0 4px 12px rgba(0,0,0,.15);flex:none}
+.ldr img{width:76px;height:76px;box-sizing:border-box;border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:0 4px 12px rgba(0,0,0,.15);flex:none}
 .ldr figcaption{display:flex;flex-direction:column;line-height:1.25;max-width:120px}
 .ldr small{font-size:12px;font-weight:700;color:var(--blue)}
 .ldr span{font-size:14px;font-weight:800;color:var(--navy)}
