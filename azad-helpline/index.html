@@ -51,11 +51,26 @@ nav.links a{text-decoration:none;color:var(--muted)}nav.links a:hover{color:var(
 .btn-gold{background:var(--gold);color:#1b1200;box-shadow:0 6px 18px rgba(240,162,11,.3)}.btn-gold:hover{background:#ffb21f}
 .btn-line{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45)}.btn-line:hover{background:rgba(255,255,255,.08)}
 .btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:var(--deep)}
-.hero-img{align-self:end;position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center}
-.hero-img img{max-height:calc(100svh - 100px);width:auto;object-fit:contain;-webkit-mask-image:radial-gradient(ellipse 70% 75% at 50% 42%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 70% 75% at 50% 42%,#000 60%,transparent 100%)}
+.hero-img{align-self:center;padding:40px 0}
+.slider{position:relative;aspect-ratio:4/5;width:min(100%,500px);margin-left:auto;border-radius:22px;overflow:hidden;background:#050826;box-shadow:0 30px 60px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}
+.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 6.5s linear}
+.slide.on img{transform:scale(1)}
+.slide.first img{object-position:50% 20%}
+.slider::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(transparent,rgba(5,8,38,.75));pointer-events:none}
+.sl-ui{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dots{display:flex;gap:6px}
+.dots button{width:30px;height:4px;border-radius:4px;border:0;background:rgba(255,255,255,.35);cursor:pointer;padding:0;position:relative;overflow:hidden}
+.dots button::before{content:"";position:absolute;inset:-20px -2px}
+.dots button i{position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
+.dots button.on i{animation:fill var(--d,5s) linear forwards}
+.slider.paused .dots button.on i{animation-play-state:paused}
+@keyframes fill{to{transform:scaleX(1)}}
+.pp{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(5,8,38,.5);color:#fff;cursor:pointer;font-size:14px;display:grid;place-items:center}
 .hero-enter{animation:up .8s cubic-bezier(.2,.7,.2,1) both}.hero-enter.d2{animation-delay:.15s}
 @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;min-height:auto}.hero-text{padding:36px 0 0}.hero-img img{max-height:56svh}.hero h1{margin-top:14px}.cta .btn{flex:1 1 100%}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;min-height:auto}.hero-text{padding:36px 0 0}.hero-img{order:-1;padding:18px 0 0}.slider{margin:0 auto;aspect-ratio:1/1;width:100%}.hero-text{padding:22px 0 40px}.hero h1{margin-top:14px}.cta .btn{flex:1 1 100%}}
 
 /* women safety band */
 .safety{background:var(--gold);color:#1b1200}
@@ -178,7 +193,10 @@ footer b{color:#fff;font-size:18px}
       </div>
     </div>
     <div class="hero-img hero-enter d2">
-      <img src="img/057.jpg" alt="जे.के. आज़ाद" width="1100" height="1482" fetchpriority="high">
+      <div class="slider" id="slider" aria-roledescription="carousel" aria-label="जनसंपर्क की तस्वीरें">
+        <div class="slide on first"><img src="img/057.jpg" alt="जे.के. आज़ाद" fetchpriority="high"></div><div class="slide"><img src="img/014.jpg" alt="विशाल कार्यकर्ता सम्मेलन" loading="lazy"></div><div class="slide"><img src="img/021.jpg" alt="सभा को संबोधित करते हुए" loading="lazy"></div><div class="slide"><img src="img/017.jpg" alt="कार्यकर्ताओं द्वारा स्वागत" loading="lazy"></div><div class="slide"><img src="img/030.jpg" alt="पदयात्रा" loading="lazy"></div><div class="slide"><img src="img/260.jpg" alt="गाँव की महिलाओं के साथ बैठक" loading="lazy"></div><div class="slide"><img src="img/074.jpg" alt="जनसभा में लोगों के बीच" loading="lazy"></div>
+        <div class="sl-ui"><div class="dots"><button type="button" aria-label="फ़ोटो 1"><i></i></button><button type="button" aria-label="फ़ोटो 2"><i></i></button><button type="button" aria-label="फ़ोटो 3"><i></i></button><button type="button" aria-label="फ़ोटो 4"><i></i></button><button type="button" aria-label="फ़ोटो 5"><i></i></button><button type="button" aria-label="फ़ोटो 6"><i></i></button><button type="button" aria-label="फ़ोटो 7"><i></i></button></div><button type="button" class="pp" id="pp" aria-label="रोकें">❚❚</button></div>
+      </div>
     </div>
   </div>
 </section>
@@ -372,6 +390,16 @@ document.getElementById('fStatus').onsubmit=e=>{e.preventDefault();const f=e.tar
   o.innerHTML=r?(lang=='hi'?`<b>${no}</b>: शिकायत दर्ज है। कार्यालय में जाँच चल रही है।`:`<b>${no}</b>: Registered. Under review at the office.`)
    :(lang=='hi'?'इस नंबर की कोई शिकायत नहीं मिली। नंबर दोबारा जाँचिए।':'No complaint found with this number. Please check it.')};
 document.getElementById('fJoin').onsubmit=e=>{e.preventDefault();const f=e.target;if(!check(f))return;f.style.display='none';document.getElementById('joinDone').style.display='block'};
+(function(){const sl=document.getElementById('slider'),S=[...sl.querySelectorAll('.slide')],D=[...sl.querySelectorAll('.dots button')],pp=document.getElementById('pp');
+ let i=0,t,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;const dur=k=>k==0?3000:5000;
+ function go(k){S[i].classList.remove('on');D[i].classList.remove('on');i=(k+S.length)%S.length;S[i].classList.add('on');
+  const im=S[i].querySelector('img');if(im.loading=='lazy')im.loading='eager';D[i].style.setProperty('--d',dur(i)+'ms');void D[i].offsetWidth;D[i].classList.add('on');sched()}
+ function sched(){clearTimeout(t);if(!paused)t=setTimeout(()=>go(i+1),dur(i))}
+ D.forEach((d,k)=>d.onclick=()=>go(k));
+ pp.onclick=()=>{paused=!paused;sl.classList.toggle('paused',paused);pp.textContent=paused?'▶':'❚❚';pp.setAttribute('aria-label',paused?'चलाएँ':'रोकें');if(!paused)go(i+1);else clearTimeout(t)};
+ if(paused){sl.classList.add('paused');pp.textContent='▶'}
+ S.slice(1,3).forEach(s=>s.querySelector('img').loading='eager');
+ D[0].style.setProperty('--d','3000ms');D[0].classList.add('on');sched();})();
 </script>
 </body>
 </html>
