@@ -13,12 +13,14 @@
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Mukta:wght@500;700;800&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Mukta:wght@500;700;800&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{--blue:#1a3fb0;--navy:#0c1d52;--deep:#14318f;--sky:#eef2fd;--line:#d5ddf3;--gold:#f0a20b;--ink:#141a2e;--muted:#55607d;--white:#fff;--r:14px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Mukta,system-ui,sans-serif;color:var(--ink);background:#fff;font-size:17px;line-height:1.6}
+body{font-family:Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;color:var(--ink);background:#fff;font-size:17px;line-height:1.6}
 img{display:block;max-width:100%}
 a{color:inherit}
 .wrap{width:min(1140px,100% - 40px);margin-inline:auto}
@@ -28,16 +30,13 @@ a{color:inherit}
 /* top strip + intro (school style) */
 .strip{background:var(--navy);color:#cfd9f7;font-size:14px;font-weight:600}
 .strip .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:42px}
-.lang{display:flex;border:1.5px solid #fff;border-radius:99px;overflow:hidden;font-weight:700;font-size:13px}
-.lang button{border:0;background:transparent;color:#fff;padding:4px 12px;cursor:pointer;font:inherit;min-height:32px}
-.lang button[aria-pressed=true]{background:#fff;color:var(--navy)}
 .intro{background:#fff}
 .intro .wrap{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:26px;padding:26px 0}
 .face{width:128px;height:128px;border-radius:50%;overflow:hidden;border:4px solid var(--blue);box-shadow:0 0 0 5px #fff,0 0 0 7px var(--gold),0 8px 20px rgba(0,0,0,.15);background:#fff;flex:none}
 .face img{width:100%;height:100%;object-fit:cover}
 .intro h1{font-size:clamp(36px,5vw,60px);line-height:1.05;font-weight:800;color:var(--blue);letter-spacing:-.5px}
-.intro .who{font-size:clamp(20px,2.4vw,28px);font-weight:800;color:var(--navy);letter-spacing:1px;margin-top:4px}
-.intro .meta{color:var(--muted);font-size:17px;margin-top:4px}
+.intro .who{font-size:clamp(16px,1.8vw,21px);font-weight:700;color:var(--navy);margin-top:6px}
+.intro .meta{font-size:clamp(16px,1.6vw,19px);margin-top:4px}
 .intro .meta b{color:#8a5a00;font-weight:700}
 .intro .cta{display:flex;flex-direction:column;gap:10px;min-width:230px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:12px;font:inherit;font-weight:700;font-size:18px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s}
@@ -47,11 +46,36 @@ a{color:inherit}
 .btn-line{background:transparent;color:var(--blue);border:1.5px solid var(--line)}
 .btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:var(--deep)}
 @media(max-width:860px){.intro .wrap{grid-template-columns:auto 1fr;gap:16px 18px;padding:20px 0 22px}.face{width:96px;height:96px}.intro .cta{grid-column:1/-1;flex-direction:row;min-width:0}.intro .cta .btn{flex:1;font-size:16px;padding:0 10px}}
-header.nav{position:sticky;top:0;z-index:50;background:var(--blue)}
-header.nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-header.nav .wrap::-webkit-scrollbar{display:none}
-header.nav a{color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:15px 18px;white-space:nowrap;border-bottom:3px solid transparent}
-header.nav a:hover{border-bottom-color:var(--gold)}
+/* utility strip + header (party-site style) */
+.strip-l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.util{display:flex;align-items:center;gap:2px;flex:none}
+.util>button,.util>a,.langdd>button{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:#e6ecff;font:inherit;font-size:14px;font-weight:600;text-decoration:none;padding:8px 10px;min-height:40px;cursor:pointer;border-radius:8px}
+.util>*+*{border-left:1px solid rgba(255,255,255,.18)}
+.util>button:hover,.util>a:hover,.langdd>button:hover{background:rgba(255,255,255,.08)}
+.util svg{width:16px;height:16px;flex:none}.util .car{width:13px;height:13px}
+.langdd{position:relative}
+.langmenu{position:absolute;right:0;top:calc(100% + 6px);background:#fff;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.2);padding:6px;min-width:150px;z-index:80}
+.langmenu button{display:block;width:100%;text-align:left;border:0;background:none;font:inherit;font-weight:700;font-size:16px;color:var(--navy);padding:10px 12px;border-radius:8px;cursor:pointer;min-height:44px}
+.langmenu button:hover{background:var(--sky)}
+.langmenu button[aria-pressed=true]{background:var(--blue);color:#fff}
+header.nav{position:sticky;top:0;z-index:50;background:var(--blue);box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.navrow{display:flex;align-items:center;gap:20px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:20px;flex:none}
+.brand img{width:40px;height:40px;border-radius:50%}
+nav.links{display:flex;gap:2px;margin-left:auto}
+nav.links a{color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:18px 14px;border-bottom:3px solid transparent}
+nav.links a:hover{border-bottom-color:var(--gold)}
+.burger{display:none;margin-left:auto;width:46px;height:46px;border:0;background:rgba(255,255,255,.12);border-radius:10px;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.burger span{width:22px;height:2.5px;background:#fff;border-radius:2px;transition:transform .25s,opacity .2s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+@media(max-width:860px){.burger{display:flex}
+ nav.links{position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--navy);margin:0;padding:8px 20px 16px;box-shadow:0 18px 30px rgba(0,0,0,.25);display:none}
+ nav.links.open{display:flex;animation:up .25s ease both}
+ nav.links a{padding:14px 6px;border-bottom:1px solid rgba(255,255,255,.1);font-size:19px}
+ .util>a{display:none}.util>button span{display:none}#langBtn span{display:inline}
+ .strip-l{font-size:13px}}
 /* slider */
 .hero{position:relative;background:var(--navy);border-top:4px solid var(--gold)}
 .slider{position:relative;height:min(72svh,600px);overflow:hidden}
@@ -66,19 +90,20 @@ header.nav a:hover{border-bottom-color:var(--gold)}
 .cap small{display:block;font-size:clamp(15px,1.6vw,19px);font-weight:600;color:#dbe3fb;margin-top:6px}
 .slide.first{background:radial-gradient(circle at 70% 45%,#3b5bf0 0%,#1a3fb0 35%,#0c1d52 75%)}
 .slide.first::after{display:none}
-.slide.first>img.cut{position:absolute;right:6%;bottom:0;height:96%;width:auto;object-fit:contain;transform:translateY(20px);opacity:0;transition:transform 1s .2s,opacity 1s .2s}
-.slide.first.on>img.cut{transform:none;opacity:1}
+.slide.first>img.cut{position:absolute;right:6%;bottom:0;height:96%;width:auto;object-fit:contain;transform:translateY(14px);transition:transform 1s .1s}
+.slide.first.on>img.cut{transform:none}
 .slide.first .cap{bottom:auto;top:46%;transform:translateY(-50%)}
 .slide.first .cap p{max-width:13ch}
 .slide.first .slog{display:inline-block;margin-top:14px;background:var(--gold);color:#1b1200;font-weight:800;padding:6px 16px;border-radius:99px;font-size:clamp(14px,1.8vw,20px)}
 .arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--navy);font-size:30px;line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .15s}
 .arrow:hover{transform:translateY(-50%) scale(1.06)}
 .arrow.prev{left:16px}.arrow.next{right:16px}
-.sl-ui{position:absolute;left:0;right:0;bottom:22px;z-index:3;display:flex;justify-content:center;align-items:center;gap:14px}
+.sl-ui>*{pointer-events:auto}
+.sl-ui{pointer-events:none;position:absolute;left:0;right:0;bottom:22px;z-index:3;display:flex;justify-content:center;align-items:center;gap:14px}
 .dots{display:flex;gap:8px;align-items:center}
-.dots button{width:12px;height:12px;border-radius:99px;border:0;background:rgba(255,255,255,.55);cursor:pointer;padding:0;transition:width .3s,background .3s;position:relative}
-.dots button::before{content:"";position:absolute;inset:-14px -4px}
-.dots button.on{width:34px;background:var(--gold)}
+.dots{gap:2px}.dots button{width:24px;height:24px;border:0;background:none;cursor:pointer;padding:0;position:relative;transition:width .3s}.dots button::after{content:"";position:absolute;left:6px;right:6px;top:6px;bottom:6px;border-radius:99px;background:rgba(255,255,255,.6);transition:background .3s}
+
+.dots button.on{width:44px}.dots button.on::after{background:var(--gold)}
 .pp{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(5,8,38,.45);color:#fff;cursor:pointer;font-size:12px;display:grid;place-items:center}
 .bar-prog{position:absolute;left:0;bottom:0;height:4px;background:var(--gold);z-index:3;width:0}
 .bar-prog.run{animation:prog var(--d,5s) linear forwards}
@@ -203,6 +228,7 @@ dialog#qd[open]{animation:qin .28s cubic-bezier(.2,.8,.2,1)}
 .cats button,.w-topics button{font:inherit;cursor:pointer;transition:transform .15s,background .15s}
 .cats button:hover,.w-topics button:hover{transform:translateY(-2px)}
 html,body{overflow-x:clip}
+[id]{scroll-margin-top:72px}
 /* gallery */
 .grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px;margin-top:34px}
 .grid figure{border-radius:12px;overflow:hidden}
@@ -234,21 +260,43 @@ footer b{color:#fff;font-size:18px}
 
 <div class="strip">
   <div class="wrap">
-    <span data-en="355 Muhammadabad Gohna (SC), Mau · BSP">355 मुहम्मदाबाद गोहना (सु०), मऊ · बसपा</span>
-    <div class="lang" role="group" aria-label="भाषा / Language">
-      <button type="button" id="hi" aria-pressed="true">हिंदी</button>
-      <button type="button" id="en" aria-pressed="false">English</button>
+    <span class="strip-l" data-en="355 Muhammadabad Gohna (SC), Mau · BSP">355 मुहम्मदाबाद गोहना (सु०), मऊ · बसपा</span>
+    <div class="util">
+      <button type="button" id="shareBtn" aria-label="शेयर करें / Share"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-en="Share">शेयर करें</span></button>
+      <a href="#sampark"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-en="Contact us">संपर्क करें</span></a>
+      <div class="langdd">
+        <button type="button" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="भाषा चुनें / Choose language"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg><span id="langNow">हिंदी</span><svg class="car" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+        <div class="langmenu" id="langMenu" hidden>
+          <button type="button" id="hi" aria-pressed="true">हिंदी</button>
+          <button type="button" id="en" aria-pressed="false">English</button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
+
+<header class="nav">
+  <div class="wrap navrow">
+    <a class="brand" href="#top" aria-label="आज़ाद हेल्पलाइन"><img src="img/logo-96.png" alt="" width="40" height="40"><span data-en="AZAD HELPLINE">आज़ाद हेल्पलाइन</span></a>
+    <nav class="links" id="navLinks" aria-label="Menu">
+      <a href="#shikayat" data-en="Complaint">शिकायत</a>
+      <a href="#mahila" data-en="Women">महिला</a>
+      <a href="#parichay" data-en="About">परिचय</a>
+      <a href="#jansampark" data-en="Outreach">जनसंपर्क</a>
+      <a href="#judiye" data-en="Join">जुड़िए</a>
+      <a href="#sampark" data-en="Contact">संपर्क</a>
+    </nav>
+    <button type="button" class="burger" id="burger" aria-label="मेनू खोलें" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+  </div>
+</header>
 
 <div class="intro" id="top">
   <div class="wrap hero-enter">
     <div class="face"><img src="img/face-1280.webp" srcset="img/face-720.webp 720w, img/face-1280.webp 1280w" sizes="(max-width:760px) 100vw, 50vw" alt="जे.के. आज़ाद" width="400" height="400"></div>
     <div>
-      <h1 data-en="Azad Helpline">आज़ाद हेल्पलाइन</h1>
-      <p class="who" data-en="J.K. AZAD">जे.के. आज़ाद</p>
-      <p class="meta" data-en="BSP candidate · <b>Sarvajan Hitaay, Sarvajan Sukhaay</b>">बसपा प्रत्याशी · <b>सर्वजन हिताय, सर्वजन सुखाय</b></p>
+      <h1 data-en="J.K. Azad">जे.के. आज़ाद</h1>
+      <p class="who" data-en="BSP candidate · 355 Muhammadabad Gohna (SC), Mau">बसपा प्रत्याशी · 355 मुहम्मदाबाद गोहना (सु०), मऊ</p>
+      <p class="meta"><b data-en="Sarvajan Hitaay, Sarvajan Sukhaay">सर्वजन हिताय, सर्वजन सुखाय</b></p>
     </div>
     <div class="cta">
       <a class="btn btn-gold" href="#shikayat" data-en="Register a complaint">शिकायत दर्ज करें</a>
@@ -257,29 +305,19 @@ footer b{color:#fff;font-size:18px}
   </div>
 </div>
 
-<header class="nav">
-  <nav class="wrap" aria-label="Menu">
-    <a href="#shikayat" data-en="Complaint">शिकायत</a>
-    <a href="#mahila" data-en="Women">महिला</a>
-    <a href="#parichay" data-en="About">परिचय</a>
-    <a href="#jansampark" data-en="Outreach">जनसंपर्क</a>
-    <a href="#judiye" data-en="Join">जुड़िए</a>
-    <a href="#sampark" data-en="Contact">संपर्क</a>
-  </nav>
-</header>
 
 <main id="main">
 <section class="hero" style="padding:0" aria-label="जनसंपर्क की तस्वीरें">
   <div class="slider" id="slider">
-    <div class="slide first on"><img class="cut" src="img/azad-cut.webp" alt="जे.के. आज़ाद" fetchpriority="high"><div class="cap"><div class="wrap"><p data-en="Your problem, our responsibility">आपकी समस्या, हमारी ज़िम्मेदारी</p><span class="slog" data-en="Sarvajan Hitaay, Sarvajan Sukhaay">सर्वजन हिताय, सर्वजन सुखाय</span></div></div></div>
-    <div class="slide"><video src="img/drone.mp4" poster="img/drone-720.webp" muted loop playsinline preload="auto" aria-label="रोड शो का ड्रोन वीडियो"></video><div class="cap"><div class="wrap"><p data-en="Thousands on the road, one voice">सड़क पर हज़ारों, आवाज़ एक</p><small data-en="Road show, drone view">रोड शो, ड्रोन से</small></div></div></div>
-    <div class="slide"><img src="img/rs29-1280.webp" srcset="img/rs29-720.webp 720w, img/rs29-1280.webp 1280w" sizes="100vw" alt="रोड शो" loading="lazy" style="object-position:50% 30%"><div class="cap"><div class="wrap"><p data-en="Among you, with you">आपके बीच, आपके साथ</p><small data-en="Road show">रोड शो</small></div></div></div>
-    <div class="slide"><img src="img/rs26-1280.webp" srcset="img/rs26-720.webp 720w, img/rs26-1280.webp 1280w" sizes="100vw" alt="जनता का स्वागत" loading="lazy" style="object-position:60% 30%"><div class="cap"><div class="wrap"><p data-en="Every hand, one hope">हर हाथ, एक उम्मीद</p><small data-en="Welcomed by the people">जनता का स्वागत</small></div></div></div>
-    <div class="slide"><img src="img/014-1280.webp" srcset="img/014-720.webp 720w, img/014-1280.webp 1280w" sizes="100vw" alt="विशाल कार्यकर्ता सम्मेलन" loading="lazy" style="object-position:50% 40%"><div class="cap"><div class="wrap"><p data-en="The trust of every village">जनता का विश्वास, हर गाँव से</p><small data-en="Grand workers convention">विशाल कार्यकर्ता सम्मेलन</small></div></div></div>
-    <div class="slide"><img src="img/021-1280.webp" srcset="img/021-720.webp 720w, img/021-1280.webp 1280w" sizes="100vw" alt="जनसभा को संबोधित करते हुए" loading="lazy" style="object-position:50% 60%"><div class="cap"><div class="wrap"><p data-en="Your voice on every stage">आपकी आवाज़, हर मंच पर</p><small data-en="Addressing a public meeting">जनसभा को संबोधित करते हुए</small></div></div></div>
-    <div class="slide"><img src="img/rs25-1280.webp" srcset="img/rs25-720.webp 720w, img/rs25-1280.webp 1280w" sizes="100vw" alt="रोड शो" loading="lazy" style="object-position:50% 60%"><div class="cap"><div class="wrap"><p data-en="Blue sky, blue flags">नीला आसमान, नीला झंडा</p><small data-en="Road show">रोड शो</small></div></div></div>
-    <div class="slide"><img src="img/030-1280.webp" srcset="img/030-720.webp 720w, img/030-1280.webp 1280w" sizes="100vw" alt="पदयात्रा" loading="lazy" style="object-position:50% 45%"><div class="cap"><div class="wrap"><p data-en="Every lane, every village">गली-गली, गाँव-गाँव</p><small data-en="Padyatra">पदयात्रा</small></div></div></div>
-    <div class="slide"><img src="img/260-crop-1280.webp" srcset="img/260-crop-720.webp 720w, img/260-crop-1280.webp 1280w" sizes="100vw" alt="गाँव में महिलाओं के साथ बैठक" loading="lazy" style="object-position:50% 40%"><div class="cap"><div class="wrap"><p data-en="With the women of our villages">माताओं-बहनों के साथ</p><small data-en="Meeting with women in a village">गाँव में महिलाओं के साथ बैठक</small></div></div></div>
+    <div class="slide first on"><img class="cut" src="img/azad-cut.webp" srcset="img/azad-cut-520.webp 520w, img/azad-cut.webp 965w" sizes="(max-width:760px) 260px, 45vw" alt="जे.के. आज़ाद" fetchpriority="high"><div class="cap"><div class="wrap"><p data-en="Your problem, our responsibility">आपकी समस्या, हमारी ज़िम्मेदारी</p><span class="slog" data-en="Sarvajan Hitaay, Sarvajan Sukhaay">सर्वजन हिताय, सर्वजन सुखाय</span></div></div></div>
+    <div class="slide"><video src="img/drone.mp4" poster="img/drone-720.webp" muted loop playsinline preload="none" aria-label="रोड शो का ड्रोन वीडियो"></video><div class="cap"><div class="wrap"><p data-en="Thousands on the road, one voice">सड़क पर हज़ारों, आवाज़ एक</p><small data-en="Road show, drone view">रोड शो, ड्रोन से</small></div></div></div>
+    <div class="slide"><img data-src="img/rs29-1280.webp" data-srcset="img/rs29-720.webp 720w, img/rs29-1280.webp 1280w" sizes="100vw" alt="रोड शो" loading="lazy" style="object-position:50% 30%"><div class="cap"><div class="wrap"><p data-en="Among you, with you">आपके बीच, आपके साथ</p><small data-en="Road show">रोड शो</small></div></div></div>
+    <div class="slide"><img data-src="img/rs26-1280.webp" data-srcset="img/rs26-720.webp 720w, img/rs26-1280.webp 1280w" sizes="100vw" alt="जनता का स्वागत" loading="lazy" style="object-position:60% 30%"><div class="cap"><div class="wrap"><p data-en="Every hand, one hope">हर हाथ, एक उम्मीद</p><small data-en="Welcomed by the people">जनता का स्वागत</small></div></div></div>
+    <div class="slide"><img data-src="img/014-1280.webp" data-srcset="img/014-720.webp 720w, img/014-1280.webp 1280w" sizes="100vw" alt="विशाल कार्यकर्ता सम्मेलन" loading="lazy" style="object-position:50% 40%"><div class="cap"><div class="wrap"><p data-en="The trust of every village">जनता का विश्वास, हर गाँव से</p><small data-en="Grand workers convention">विशाल कार्यकर्ता सम्मेलन</small></div></div></div>
+    <div class="slide"><img data-src="img/021-1280.webp" data-srcset="img/021-720.webp 720w, img/021-1280.webp 1280w" sizes="100vw" alt="जनसभा को संबोधित करते हुए" loading="lazy" style="object-position:50% 60%"><div class="cap"><div class="wrap"><p data-en="Your voice on every stage">आपकी आवाज़, हर मंच पर</p><small data-en="Addressing a public meeting">जनसभा को संबोधित करते हुए</small></div></div></div>
+    <div class="slide"><img data-src="img/rs25-1280.webp" data-srcset="img/rs25-720.webp 720w, img/rs25-1280.webp 1280w" sizes="100vw" alt="रोड शो" loading="lazy" style="object-position:50% 60%"><div class="cap"><div class="wrap"><p data-en="Blue sky, blue flags">नीला आसमान, नीला झंडा</p><small data-en="Road show">रोड शो</small></div></div></div>
+    <div class="slide"><img data-src="img/030-1280.webp" data-srcset="img/030-720.webp 720w, img/030-1280.webp 1280w" sizes="100vw" alt="पदयात्रा" loading="lazy" style="object-position:50% 45%"><div class="cap"><div class="wrap"><p data-en="Every lane, every village">गली-गली, गाँव-गाँव</p><small data-en="Padyatra">पदयात्रा</small></div></div></div>
+    <div class="slide"><img data-src="img/260-crop-1280.webp" data-srcset="img/260-crop-720.webp 720w, img/260-crop-1280.webp 1280w" sizes="100vw" alt="गाँव में महिलाओं के साथ बैठक" loading="lazy" style="object-position:50% 40%"><div class="cap"><div class="wrap"><p data-en="With the women of our villages">माताओं-बहनों के साथ</p><small data-en="Meeting with women in a village">गाँव में महिलाओं के साथ बैठक</small></div></div></div>
     <button type="button" class="arrow prev" id="prev" aria-label="पिछली फ़ोटो">‹</button>
     <button type="button" class="arrow next" id="next" aria-label="अगली फ़ोटो">›</button>
     <div class="sl-ui"><div class="dots"><button type="button" aria-label="फ़ोटो 9"></button><button type="button" aria-label="फ़ोटो 1"></button><button type="button" aria-label="फ़ोटो 2"></button><button type="button" aria-label="फ़ोटो 3"></button><button type="button" aria-label="फ़ोटो 4"></button><button type="button" aria-label="फ़ोटो 5"></button><button type="button" aria-label="फ़ोटो 6"></button><button type="button" aria-label="फ़ोटो 7"></button><button type="button" aria-label="फ़ोटो 8"></button></div><button type="button" class="pp" id="pp" aria-label="रोकें">❚❚</button></div>
@@ -565,11 +603,25 @@ document.getElementById('fJoin').onsubmit=e=>{e.preventDefault();const f=e.targe
   document.getElementById('qNo').textContent=no;body.hidden=true;done.hidden=false;document.getElementById('qCopy').focus()});
  document.getElementById('qCopy').onclick=function(){const t=document.getElementById('qNo').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{this.textContent=lang=='hi'?'कॉपी हो गया ✓':'Copied ✓'}).catch(()=>{})};
 })();
+
+(function(){const lb=document.getElementById('langBtn'),lm=document.getElementById('langMenu'),bg=document.getElementById('burger'),nl=document.getElementById('navLinks');
+ lb.onclick=e=>{e.stopPropagation();const o=lm.hidden;lm.hidden=!o;lb.setAttribute('aria-expanded',o)};
+ document.addEventListener('click',e=>{if(!e.target.closest('.langdd')){lm.hidden=true;lb.setAttribute('aria-expanded','false')}});
+ lm.addEventListener('click',()=>{lm.hidden=true;lb.setAttribute('aria-expanded','false');document.getElementById('langNow').textContent=lang=='hi'?'हिंदी':'English'});
+ bg.onclick=()=>{const o=!nl.classList.contains('open');nl.classList.toggle('open',o);bg.setAttribute('aria-expanded',o)};
+ nl.addEventListener('click',e=>{if(e.target.closest('a')){nl.classList.remove('open');bg.setAttribute('aria-expanded','false')}});
+ document.addEventListener('keydown',e=>{if(e.key=='Escape'){lm.hidden=true;nl.classList.remove('open');bg.setAttribute('aria-expanded','false')}});
+ document.getElementById('shareBtn').onclick=async function(){const u=location.href.split('#')[0].split('?')[0],t=document.title;
+  try{if(navigator.share){await navigator.share({title:t,url:u});return}}catch(e){return}
+  try{await navigator.clipboard.writeText(u);const sp=this.querySelector('span');const o=sp.textContent;sp.textContent=lang=='hi'?'लिंक कॉपी ✓':'Link copied ✓';this.querySelector('span').style.display='inline';setTimeout(()=>{sp.textContent=o;sp.style.display=''},2200)}catch(e){window.open('https://wa.me/?text='+encodeURIComponent(t+' '+u))}};
+ if(lang=='en')document.getElementById('langNow').textContent='English';
+})();
 (function(){const sl=document.getElementById('slider'),S=[...sl.querySelectorAll('.slide')],D=[...sl.querySelectorAll('.dots button')],pp=document.getElementById('pp'),pr=document.getElementById('prog');
  let i=0,t,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;const dur=k=>k==0?3000:(S[k].querySelector('video')?6000:5000);
  function bar(){pr.classList.remove('run');pr.style.setProperty('--d',dur(i)+'ms');void pr.offsetWidth;if(!paused)pr.classList.add('run')}
+ function ld(x){if(!x)return;const im=x.querySelector('img[data-src]');if(im){if(im.dataset.srcset)im.srcset=im.dataset.srcset;im.src=im.dataset.src;im.removeAttribute('data-src');im.removeAttribute('data-srcset')}const v=x.querySelector('video');if(v&&v.preload!='auto')v.preload='auto'}
  function go(k){S[i].classList.remove('on');D[i].classList.remove('on');i=(k+S.length)%S.length;S[i].classList.add('on');D[i].classList.add('on');S.forEach((x,k)=>{const v=x.querySelector('video');if(v){if(k==i){v.play().catch(()=>{})}else v.pause()}});
-  const n=S[(i+1)%S.length].querySelector('img');if(n)n.loading='eager';bar();sched()}
+  ld(S[i]);ld(S[(i+1)%S.length]);bar();sched()}
  function sched(){clearTimeout(t);if(!paused)t=setTimeout(()=>go(i+1),dur(i))}
  D.forEach((d,k)=>d.onclick=()=>go(k));
  document.getElementById('prev').onclick=()=>go(i-1);document.getElementById('next').onclick=()=>go(i+1);
@@ -577,7 +629,7 @@ document.getElementById('fJoin').onsubmit=e=>{e.preventDefault();const f=e.targe
  sl.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null});
  pp.onclick=()=>{paused=!paused;sl.classList.toggle('paused',paused);pp.textContent=paused?'▶':'❚❚';pp.setAttribute('aria-label',paused?'चलाएँ':'रोकें');if(!paused)go(i+1);else clearTimeout(t)};
  if(paused){sl.classList.add('paused');pp.textContent='▶'}
- {const v=S[1].querySelector('video');if(v)v.preload='auto'}D[0].classList.add('on');bar();sched();})();
+ addEventListener('load',()=>{ld(S[1]);ld(S[2])});D[0].classList.add('on');bar();sched();})();
 </script>
 </body>
 </html>
