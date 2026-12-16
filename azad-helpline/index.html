@@ -24,53 +24,73 @@ a{color:inherit}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:99}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
-/* header */
-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:20px;color:var(--navy)}
-.brand .mk{width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:18px}
-nav.links{display:flex;gap:22px;font-weight:600;font-size:16px}
-nav.links a{text-decoration:none;color:var(--muted)}nav.links a:hover{color:var(--blue)}
-.lang{display:flex;border:1.5px solid var(--blue);border-radius:99px;overflow:hidden;font-weight:700;font-size:14px}
-.lang button{border:0;background:#fff;color:var(--blue);padding:7px 13px;cursor:pointer;font:inherit;min-height:38px}
-.lang button[aria-pressed=true]{background:var(--blue);color:#fff}
-@media(max-width:860px){nav.links{display:none}}
-
-/* hero */
-.hero{background:radial-gradient(ellipse at 75% 45%,#0d1b5e 0%,#050826 60%);color:#fff;overflow:hidden;position:relative}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;align-items:end;gap:20px;min-height:calc(100svh - 64px)}
-.hero-text{padding:56px 0 64px;align-self:center}
-.tag{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:6px 14px;border-radius:99px;font-weight:600;font-size:15px}
-.hero h1{font-size:clamp(40px,6.2vw,76px);line-height:1.04;font-weight:800;margin:18px 0 10px;letter-spacing:-.5px}
-.hero h1 span{display:block;font-size:.42em;line-height:1.3;font-weight:600;color:#b9c8f5;letter-spacing:0;margin-top:10px}
-.hero p.lead{font-size:20px;color:#dce4fb;max-width:30ch}
-.slogan{margin-top:16px;font-weight:700;color:var(--gold);font-size:19px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:12px;font:inherit;font-weight:700;font-size:17px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s}
+/* top strip + intro (school style) */
+.strip{background:var(--navy);color:#cfd9f7;font-size:14px;font-weight:600}
+.strip .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:42px}
+.lang{display:flex;border:1.5px solid #fff;border-radius:99px;overflow:hidden;font-weight:700;font-size:13px}
+.lang button{border:0;background:transparent;color:#fff;padding:4px 12px;cursor:pointer;font:inherit;min-height:32px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--navy)}
+.intro{background:#fff}
+.intro .wrap{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:26px;padding:26px 0}
+.face{width:128px;height:128px;border-radius:50%;overflow:hidden;border:4px solid var(--blue);box-shadow:0 0 0 5px #fff,0 0 0 7px var(--gold),0 10px 24px rgba(12,29,82,.2);background:#fff;flex:none}
+.face img{width:100%;height:100%;object-fit:cover}
+.intro h1{font-size:clamp(36px,5vw,60px);line-height:1.05;font-weight:800;color:var(--blue);letter-spacing:-.5px}
+.intro .who{font-size:clamp(20px,2.4vw,28px);font-weight:800;color:var(--navy);letter-spacing:1px;margin-top:4px}
+.intro .meta{color:var(--muted);font-size:17px;margin-top:4px}
+.intro .meta b{color:#c07f00;font-weight:700}
+.intro .cta{display:flex;flex-direction:column;gap:10px;min-width:230px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:12px;font:inherit;font-weight:700;font-size:18px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s}
 .btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(0) scale(.98)}
-.btn-gold{background:var(--gold);color:#1b1200;box-shadow:0 6px 18px rgba(240,162,11,.3)}.btn-gold:hover{background:#ffb21f}
-.btn-line{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45)}.btn-line:hover{background:rgba(255,255,255,.08)}
+.btn-gold{background:var(--gold);color:#1b1200;box-shadow:0 6px 18px rgba(240,162,11,.28)}.btn-gold:hover{background:#ffb21f}
+.btn-navy{background:var(--navy);color:#fff}.btn-navy:hover{background:var(--deep)}
+.btn-line{background:transparent;color:var(--blue);border:1.5px solid var(--line)}
 .btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:var(--deep)}
-.hero-img{align-self:center;padding:40px 0}
-.slider{position:relative;aspect-ratio:4/5;width:min(100%,500px);margin-left:auto;border-radius:22px;overflow:hidden;background:#050826;box-shadow:0 30px 60px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12)}
-.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}
-.slide.on{opacity:1}
-.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 6.5s linear}
-.slide.on img{transform:scale(1)}
-.slide.first img{object-position:50% 20%}
-.slider::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(transparent,rgba(5,8,38,.75));pointer-events:none}
-.sl-ui{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.dots{display:flex;gap:6px}
-.dots button{width:30px;height:4px;border-radius:4px;border:0;background:rgba(255,255,255,.35);cursor:pointer;padding:0;position:relative;overflow:hidden}
-.dots button::before{content:"";position:absolute;inset:-20px -2px}
-.dots button i{position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
-.dots button.on i{animation:fill var(--d,5s) linear forwards}
-.slider.paused .dots button.on i{animation-play-state:paused}
-@keyframes fill{to{transform:scaleX(1)}}
-.pp{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(5,8,38,.5);color:#fff;cursor:pointer;font-size:14px;display:grid;place-items:center}
-.hero-enter{animation:up .8s cubic-bezier(.2,.7,.2,1) both}.hero-enter.d2{animation-delay:.15s}
-@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;min-height:auto}.hero-text{padding:36px 0 0}.hero-img{order:-1;padding:18px 0 0}.slider{margin:0 auto;aspect-ratio:1/1;width:100%}.hero-text{padding:22px 0 40px}.hero h1{margin-top:14px}.cta .btn{flex:1 1 100%}}
+@media(max-width:860px){.intro .wrap{grid-template-columns:auto 1fr;gap:16px 18px;padding:20px 0 22px}.face{width:96px;height:96px}.intro .cta{grid-column:1/-1;flex-direction:row;min-width:0}.intro .cta .btn{flex:1;font-size:16px;padding:0 10px}}
+header.nav{position:sticky;top:0;z-index:50;background:var(--blue)}
+header.nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+header.nav .wrap::-webkit-scrollbar{display:none}
+header.nav a{color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:15px 18px;white-space:nowrap;border-bottom:3px solid transparent}
+header.nav a:hover{border-bottom-color:var(--gold)}
+/* slider */
+.hero{position:relative;background:var(--navy);border-top:4px solid var(--gold)}
+.slider{position:relative;height:min(72svh,600px);overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease,visibility 1.1s;visibility:hidden}
+.slide.on{opacity:1;visibility:visible}
+.slide>img{width:100%;height:100%;object-fit:cover;transform:scale(1.07);transition:transform 6.5s linear}
+.slide.on>img{transform:scale(1)}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(5,8,38,.85),rgba(5,8,38,.15) 45%,transparent 70%);pointer-events:none}
+.cap{position:absolute;left:0;right:0;bottom:62px;z-index:2;color:#fff}
+.cap p{font-size:clamp(26px,4vw,48px);font-weight:800;line-height:1.1;text-shadow:0 3px 14px rgba(0,0,0,.45);max-width:20ch}
+.cap small{display:block;font-size:clamp(15px,1.6vw,19px);font-weight:600;color:#dbe3fb;margin-top:6px}
+.slide.first{background:radial-gradient(circle at 70% 45%,#3b5bf0 0%,#1a3fb0 35%,#0c1d52 75%)}
+.slide.first::after{display:none}
+.slide.first>img.cut{position:absolute;right:6%;bottom:0;height:96%;width:auto;object-fit:contain;transform:translateY(20px);opacity:0;transition:transform 1s .2s,opacity 1s .2s}
+.slide.first.on>img.cut{transform:none;opacity:1}
+.slide.first .cap{bottom:auto;top:46%;transform:translateY(-50%)}
+.slide.first .cap p{max-width:13ch}
+.slide.first .slog{display:inline-block;margin-top:14px;background:var(--gold);color:#1b1200;font-weight:800;padding:6px 16px;border-radius:99px;font-size:clamp(14px,1.8vw,20px)}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--navy);font-size:30px;line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .15s}
+.arrow:hover{transform:translateY(-50%) scale(1.06)}
+.arrow.prev{left:16px}.arrow.next{right:16px}
+.sl-ui{position:absolute;left:0;right:0;bottom:22px;z-index:3;display:flex;justify-content:center;align-items:center;gap:14px}
+.dots{display:flex;gap:8px;align-items:center}
+.dots button{width:12px;height:12px;border-radius:99px;border:0;background:rgba(255,255,255,.55);cursor:pointer;padding:0;transition:width .3s,background .3s;position:relative}
+.dots button::before{content:"";position:absolute;inset:-14px -4px}
+.dots button.on{width:34px;background:var(--gold)}
+.pp{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(5,8,38,.45);color:#fff;cursor:pointer;font-size:12px;display:grid;place-items:center}
+.bar-prog{position:absolute;left:0;bottom:0;height:4px;background:var(--gold);z-index:3;width:0}
+.bar-prog.run{animation:prog var(--d,5s) linear forwards}
+.slider.paused .bar-prog{animation-play-state:paused}
+@keyframes prog{to{width:100%}}
+@media(max-width:760px){.slider{height:auto;aspect-ratio:5/4.4}.arrow{width:42px;height:42px;font-size:26px}.arrow.prev{left:8px}.arrow.next{right:8px}.cap{bottom:52px}.cap .wrap{padding:0 8px}.slide.first>img.cut{right:-14%;height:86%}.slide.first .cap{top:16%;transform:none}.slide.first .cap .wrap{padding-left:46px}.slide.first .cap p{max-width:7ch;font-size:25px}.slide.first .slog{font-size:12px;padding:5px 10px;max-width:15ch;text-align:center}.arrow{top:auto;bottom:10px;transform:none}.arrow:hover{transform:scale(1.06)}.sl-ui{bottom:22px}.cap{bottom:64px}}
+/* phone bottom bar */
+.mbar{display:none}
+@media(max-width:760px){.mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:60;box-shadow:0 -4px 14px rgba(0,0,0,.15)}
+.mbar a{display:flex;align-items:center;justify-content:center;min-height:58px;font-weight:800;font-size:18px;text-decoration:none}
+.mbar .a1{background:var(--gold);color:#1b1200}.mbar .a2{background:var(--blue);color:#fff}
+body{padding-bottom:58px}}
+.hero-enter{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
 /* women safety band */
 .safety{background:var(--gold);color:#1b1200}
@@ -125,7 +145,7 @@ textarea{min-height:110px;resize:vertical}
 .about .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
 .about h2{color:#fff}.about .eyebrow{color:var(--gold)}.about .sub{color:#c9d4f5}
 .about .pic{border-radius:18px;overflow:hidden;aspect-ratio:4/5}
-.about .pic img{width:100%;height:100%;object-fit:cover}
+.about .pic{background:#fff}.about .pic img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
 .facts div{border-top:2px solid rgba(255,255,255,.2);padding-top:12px}
 .facts b{display:block;font-size:20px}.facts small{color:#b9c8f5;font-size:15px}
@@ -133,6 +153,16 @@ textarea{min-height:110px;resize:vertical}
 .leader .ph{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.15);flex:none;display:grid;place-items:center;font-size:26px}
 @media(max-width:860px){.about .wrap{grid-template-columns:1fr;gap:30px}.about .pic{aspect-ratio:4/3}}
 
+.facts{grid-template-columns:1fr 1fr}.facts b{font-size:18px}
+.quote{margin-top:24px;border-left:4px solid var(--gold);padding:6px 0 6px 16px;font-size:19px;font-weight:600;color:#fff}
+.work .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px}
+.work .col{background:var(--sky);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.work h3{font-size:22px;color:var(--navy);margin-bottom:12px}
+.work ul{list-style:none;display:grid;gap:10px}
+.work li{padding-left:30px;position:relative;color:var(--ink)}
+.work li::before{content:"✓";position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:var(--blue);color:#fff;font-size:12px;display:grid;place-items:center;font-weight:800}
+.motto{background:var(--blue);color:#fff;text-align:center;font-weight:800;font-size:clamp(22px,3vw,34px);padding:26px 0}
+@media(max-width:760px){.work .cols{grid-template-columns:1fr}}
 /* gallery */
 .grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px;margin-top:34px}
 .grid figure{border-radius:12px;overflow:hidden}
@@ -146,7 +176,7 @@ textarea{min-height:110px;resize:vertical}
 @media(max-width:860px){.join .wrap{grid-template-columns:1fr;gap:28px}}
 
 /* contact */
-.contact-list{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.contact-list{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
 .contact-list a,.contact-list div{display:block;text-decoration:none;border:1px solid var(--line);border-radius:var(--r);padding:22px;transition:transform .15s,border-color .15s}
 .contact-list a:hover{transform:translateY(-2px);border-color:var(--blue)}
 .contact-list b{display:block;color:var(--navy);font-size:19px}.contact-list small{color:var(--muted);font-size:15px}
@@ -162,42 +192,55 @@ footer b{color:#fff;font-size:18px}
 <body>
 <a class="skip" href="#main" data-en="Skip to content">सीधे जानकारी पर जाएँ</a>
 
-<header>
-  <div class="wrap bar">
-    <a class="brand" href="#top"><span class="mk" aria-hidden="true">🐘</span><span data-en="Azad Helpline">आज़ाद हेल्पलाइन</span></a>
-    <nav class="links" aria-label="Menu">
-      <a href="#shikayat" data-en="Complaint">शिकायत</a>
-      <a href="#parichay" data-en="About">परिचय</a>
-      <a href="#jansampark" data-en="Outreach">जनसंपर्क</a>
-      <a href="#judiye" data-en="Join">जुड़िए</a>
-      <a href="#sampark" data-en="Contact">संपर्क</a>
-    </nav>
+<div class="strip">
+  <div class="wrap">
+    <span data-en="355 Muhammadabad Gohna (SC), Mau · BSP">355 मुहम्मदाबाद गोहना (सु०), मऊ · बसपा</span>
     <div class="lang" role="group" aria-label="भाषा / Language">
       <button type="button" id="hi" aria-pressed="true">हिंदी</button>
       <button type="button" id="en" aria-pressed="false">English</button>
     </div>
   </div>
+</div>
+
+<div class="intro" id="top">
+  <div class="wrap hero-enter">
+    <div class="face"><img src="img/face.jpg" alt="जे.के. आज़ाद" width="400" height="400"></div>
+    <div>
+      <h1 data-en="Azad Helpline">आज़ाद हेल्पलाइन</h1>
+      <p class="who" data-en="J.K. AZAD">जे.के. आज़ाद</p>
+      <p class="meta" data-en="BSP candidate · <b>Sarvajan Hitaay, Sarvajan Sukhaay</b>">बसपा प्रत्याशी · <b>सर्वजन हिताय, सर्वजन सुखाय</b></p>
+    </div>
+    <div class="cta">
+      <a class="btn btn-gold" href="#shikayat" data-en="Register a complaint">शिकायत दर्ज करें</a>
+      <a class="btn btn-navy" href="#shikayat" onclick="showTab('status')" data-en="Check status">स्थिति देखें</a>
+    </div>
+  </div>
+</div>
+
+<header class="nav">
+  <nav class="wrap" aria-label="Menu">
+    <a href="#shikayat" data-en="Complaint">शिकायत</a>
+    <a href="#parichay" data-en="About">परिचय</a>
+    <a href="#jansampark" data-en="Outreach">जनसंपर्क</a>
+    <a href="#judiye" data-en="Join">जुड़िए</a>
+    <a href="#sampark" data-en="Contact">संपर्क</a>
+  </nav>
 </header>
 
 <main id="main">
-<section class="hero" id="top" style="padding:0">
-  <div class="wrap">
-    <div class="hero-text hero-enter">
-      <span class="tag" data-en="BSP candidate · 355 Muhammadabad Gohna (SC), Mau">बसपा प्रत्याशी · 355 मुहम्मदाबाद गोहना (सु०), मऊ</span>
-      <h1 data-en="Azad Helpline<span>Your problem, our responsibility</span>">आज़ाद हेल्पलाइन<span>आपकी समस्या, हमारी ज़िम्मेदारी</span></h1>
-      <p class="lead" data-en="Register your problem here. J.K. Azad's office will look into every complaint.">अपनी समस्या यहाँ दर्ज कीजिए। हर शिकायत जे.के. आज़ाद के कार्यालय में देखी जाएगी।</p>
-      <p class="slogan" data-en="Sarvajan Hitaay, Sarvajan Sukhaay">सर्वजन हिताय, सर्वजन सुखाय</p>
-      <div class="cta">
-        <a class="btn btn-gold" href="#shikayat" data-en="Register a complaint">शिकायत दर्ज करें</a>
-        <a class="btn btn-line" href="#shikayat" onclick="showTab('status')" data-en="Check complaint status">शिकायत की स्थिति देखें</a>
-      </div>
-    </div>
-    <div class="hero-img hero-enter d2">
-      <div class="slider" id="slider" aria-roledescription="carousel" aria-label="जनसंपर्क की तस्वीरें">
-        <div class="slide on first"><img src="img/057.jpg" alt="जे.के. आज़ाद" fetchpriority="high"></div><div class="slide"><img src="img/014.jpg" alt="विशाल कार्यकर्ता सम्मेलन" loading="lazy"></div><div class="slide"><img src="img/021.jpg" alt="सभा को संबोधित करते हुए" loading="lazy"></div><div class="slide"><img src="img/017.jpg" alt="कार्यकर्ताओं द्वारा स्वागत" loading="lazy"></div><div class="slide"><img src="img/030.jpg" alt="पदयात्रा" loading="lazy"></div><div class="slide"><img src="img/260.jpg" alt="गाँव की महिलाओं के साथ बैठक" loading="lazy"></div><div class="slide"><img src="img/074.jpg" alt="जनसभा में लोगों के बीच" loading="lazy"></div>
-        <div class="sl-ui"><div class="dots"><button type="button" aria-label="फ़ोटो 1"><i></i></button><button type="button" aria-label="फ़ोटो 2"><i></i></button><button type="button" aria-label="फ़ोटो 3"><i></i></button><button type="button" aria-label="फ़ोटो 4"><i></i></button><button type="button" aria-label="फ़ोटो 5"><i></i></button><button type="button" aria-label="फ़ोटो 6"><i></i></button><button type="button" aria-label="फ़ोटो 7"><i></i></button></div><button type="button" class="pp" id="pp" aria-label="रोकें">❚❚</button></div>
-      </div>
-    </div>
+<section class="hero" style="padding:0" aria-label="जनसंपर्क की तस्वीरें">
+  <div class="slider" id="slider">
+    <div class="slide first on"><img class="cut" src="img/056-cut.webp" alt="जे.के. आज़ाद" fetchpriority="high"><div class="cap"><div class="wrap"><p data-en="Your problem, our responsibility">आपकी समस्या, हमारी ज़िम्मेदारी</p><span class="slog" data-en="Sarvajan Hitaay, Sarvajan Sukhaay">सर्वजन हिताय, सर्वजन सुखाय</span></div></div></div>
+    <div class="slide"><img src="img/014.jpg" alt="विशाल कार्यकर्ता सम्मेलन" loading="lazy" style="object-position:50% 40%"><div class="cap"><div class="wrap"><p data-en="The trust of every village">जनता का विश्वास, हर गाँव से</p><small data-en="Grand workers convention">विशाल कार्यकर्ता सम्मेलन</small></div></div></div>
+    <div class="slide"><img src="img/021.jpg" alt="जनसभा को संबोधित करते हुए" loading="lazy" style="object-position:50% 60%"><div class="cap"><div class="wrap"><p data-en="Your voice on every stage">आपकी आवाज़, हर मंच पर</p><small data-en="Addressing a public meeting">जनसभा को संबोधित करते हुए</small></div></div></div>
+    <div class="slide"><img src="img/017.jpg" alt="कार्यकर्ताओं द्वारा स्वागत" loading="lazy" style="object-position:50% 35%"><div class="cap"><div class="wrap"><p data-en="Respect and belonging">सम्मान और अपनापन</p><small data-en="Welcomed by party workers">कार्यकर्ताओं द्वारा स्वागत</small></div></div></div>
+    <div class="slide"><img src="img/030.jpg" alt="पदयात्रा" loading="lazy" style="object-position:50% 45%"><div class="cap"><div class="wrap"><p data-en="Every lane, every village">गली-गली, गाँव-गाँव</p><small data-en="Padyatra">पदयात्रा</small></div></div></div>
+    <div class="slide"><img src="img/260-crop.jpg" alt="गाँव में महिलाओं के साथ बैठक" loading="lazy" style="object-position:50% 40%"><div class="cap"><div class="wrap"><p data-en="With the women of our villages">माताओं-बहनों के साथ</p><small data-en="Meeting with women in a village">गाँव में महिलाओं के साथ बैठक</small></div></div></div>
+    <div class="slide"><img src="img/074.jpg" alt="जनसभा" loading="lazy" style="object-position:50% 40%"><div class="cap"><div class="wrap"><p data-en="Among the people, for the people">लोगों के बीच, लोगों के लिए</p><small data-en="Public meeting">जनसभा</small></div></div></div>
+    <button type="button" class="arrow prev" id="prev" aria-label="पिछली फ़ोटो">‹</button>
+    <button type="button" class="arrow next" id="next" aria-label="अगली फ़ोटो">›</button>
+    <div class="sl-ui"><div class="dots"><button type="button" aria-label="फ़ोटो 1"></button><button type="button" aria-label="फ़ोटो 2"></button><button type="button" aria-label="फ़ोटो 3"></button><button type="button" aria-label="फ़ोटो 4"></button><button type="button" aria-label="फ़ोटो 5"></button><button type="button" aria-label="फ़ोटो 6"></button><button type="button" aria-label="फ़ोटो 7"></button></div><button type="button" class="pp" id="pp" aria-label="रोकें">❚❚</button></div>
+    <div class="bar-prog" id="prog"></div>
   </div>
 </section>
 
@@ -228,7 +271,7 @@ footer b{color:#fff;font-size:18px}
       <h2 data-en="Tell us your problem">अपनी समस्या बताइए</h2>
       <p class="sub" data-en="Electricity, road, pension, ration or any other problem. Every complaint is seen at the office.">बिजली, सड़क, पेंशन, राशन या कोई भी परेशानी। हर शिकायत कार्यालय में देखी जाएगी।</p>
       <div class="cats" id="catList"></div>
-      <figure class="side-photo"><img src="img/260.jpg" alt="गाँव की महिलाओं के साथ जनसंपर्क" loading="lazy"></figure>
+      <figure class="side-photo"><img src="img/260-crop.jpg" alt="गाँव की महिलाओं के साथ जनसंपर्क" loading="lazy"></figure>
     </div>
 
     <div class="card">
@@ -275,16 +318,18 @@ footer b{color:#fff;font-size:18px}
 
 <section class="about" id="parichay">
   <div class="wrap">
-    <figure class="pic"><img src="img/037.jpg" alt="जे.के. आज़ाद" loading="lazy"></figure>
+    <figure class="pic"><img src="img/056-white.jpg" alt="जे.के. आज़ाद" loading="lazy"></figure>
     <div>
       <p class="eyebrow" data-en="About">परिचय</p>
-      <h2 data-en="J.K. Azad">जे.के. आज़ाद</h2>
-      <p class="sub" data-en="Bahujan Samaj Party in-charge and candidate for 355 Muhammadabad Gohna (SC) assembly seat, Mau.">बहुजन समाज पार्टी के प्रभारी और 355 विधानसभा मुहम्मदाबाद गोहना (सु०), मऊ से प्रत्याशी।</p>
-      <!-- TODO: आज़ाद जी का परिचय (गाँव, पढ़ाई, बसपा में कब से, मुख्य काम) आने पर यहाँ जोड़ना है -->
+      <h2 data-en="Akshaydeep alias J.K. Azad">अक्षयदीप उर्फ़ जे.के. आज़ाद</h2>
+      <p class="sub" data-en="A dedicated soldier of the Bahujan Samaj. BSP in-charge and candidate from 355 Muhammadabad Gohna (SC), Mau.">बहुजन समाज का समर्पित सिपाही। बसपा प्रभारी और 355 विधानसभा मुहम्मदाबाद गोहना (सु०), मऊ से प्रत्याशी।</p>
       <div class="facts">
-        <div><b data-en="355">355</b><small data-en="Muhammadabad Gohna (SC)">मुहम्मदाबाद गोहना (सु०)</small></div>
-        <div><b data-en="BSP">बसपा</b><small data-en="Party in-charge and candidate">प्रभारी / प्रत्याशी</small></div>
+        <div><b data-en="Jahanaganj, Azamgarh">जहानागंज, आज़मगढ़</b><small data-en="Birthplace">जन्म स्थान</small></div>
+        <div><b data-en="Graduate">स्नातक</b><small data-en="Veer Bahadur Singh Purvanchal University">वीर बहादुर सिंह पूर्वांचल विश्वविद्यालय</small></div>
+        <div><b data-en="Shri Kapil Dev">श्री कपिल देव</b><small data-en="Father">पिता</small></div>
+        <div><b data-en="Smt. Maina Devi">श्रीमती मैना देवी</b><small data-en="Mother">माता</small></div>
       </div>
+      <blockquote class="quote" data-en="&ldquo;Our life is dedicated to the self-respect, social justice, education, jobs and equal rights of the Bahujan Samaj.&rdquo;">“बहुजन समाज के आत्मसम्मान, सामाजिक न्याय, शिक्षा, रोज़गार एवं समान अधिकारों के लिए जीवन समर्पित है।”</blockquote>
       <div class="leader">
         <!-- TODO: बहन जी की फ़ोटो (अच्छी quality) यहाँ .ph की जगह लगानी है -->
         <div class="ph" aria-hidden="true">🐘</div>
@@ -293,6 +338,32 @@ footer b{color:#fff;font-size:18px}
     </div>
   </div>
 </section>
+
+<section class="work">
+  <div class="wrap">
+    <p class="eyebrow" data-en="Work and responsibilities">काम और दायित्व</p>
+    <h2 data-en="Taking BSP's ideas to every person">बसपा की विचारधारा को जन-जन तक</h2>
+    <p class="sub" data-en="Since the time of Manyavar Kanshiram ji, the family has been part of the Bahujan movement, carrying forward social justice, equality and constitutional rights.">मान्यवर कांशीराम जी के समय से परिवार बहुजन आंदोलन से जुड़ा है, और सामाजिक न्याय, समानता एवं संवैधानिक अधिकारों की विचारधारा को आगे बढ़ा रहा है।</p>
+    <div class="cols">
+      <div class="col"><h3 data-en="Main achievements">प्रमुख उपलब्धियाँ</h3><ul>
+        <li data-en="Dedicated and active BSP worker">BSP के समर्पित एवं सक्रिय कार्यकर्ता</li>
+        <li data-en="Active role in strengthening the organisation as a cadre worker">कैडर कार्यकर्ता के रूप में संगठन को मज़बूत बनाने में सक्रिय भूमिका</li>
+        <li data-en="Active in outreach campaigns, meetings and rallies">विभिन्न जनसंपर्क अभियानों, सभाओं एवं बैठकों में सक्रिय</li>
+        <li data-en="Constant work to connect youth and technology with the organisation">युवा, तकनीक और संगठन को जोड़ने के लिए निरंतर कार्य</li>
+        <li data-en="Taking the area's problems to the administration for solutions">क्षेत्र की समस्याओं को प्रशासन तक पहुँचाकर समाधान का प्रयास</li>
+      </ul></div>
+      <div class="col"><h3 data-en="Organisational duties">संगठनात्मक दायित्व</h3><ul>
+        <li data-en="Strengthening the organisation down to booth level">बूथ स्तर तक संगठन को मज़बूत एवं विस्तारित करना</li>
+        <li data-en="Training and guiding party workers">कार्यकर्ताओं का प्रशिक्षण एवं मार्गदर्शन</li>
+        <li data-en="Active role in the youth and student wings">युवा प्रकोष्ठ एवं छात्र प्रकोष्ठ में सक्रिय भूमिका</li>
+        <li data-en="Promoting social harmony and brotherhood">सामाजिक समरसता एवं भाईचारे को बढ़ावा देना</li>
+        <li data-en="Raising awareness against social evils">समाज की कुरीतियों के प्रति जन-जागरूकता फैलाना</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+<div class="motto"><div class="wrap" data-en="&ldquo;Educate, Organise, Agitate&rdquo;">“शिक्षित बनो, संगठित रहो, संघर्ष करो”</div></div>
+
 
 <section id="jansampark">
   <div class="wrap">
@@ -339,6 +410,7 @@ footer b{color:#fff;font-size:18px}
     <div class="contact-list">
       <a href="https://www.instagram.com/j.k__azad" target="_blank" rel="noopener"><b>Instagram</b><small>@j.k__azad</small></a>
       <a href="https://www.facebook.com/share/19zJWYc4T4/" target="_blank" rel="noopener"><b>Facebook</b><small>J. K. Azad Bsp</small></a>
+      <a href="mailto:jkazadpolitical@gmail.com"><b data-en="Email">ईमेल</b><small>jkazadpolitical@gmail.com</small></a>
       <!-- TODO: WhatsApp नंबर और कार्यालय का पता आने पर जोड़ना है -->
       <div><b data-en="Office">कार्यालय</b><small data-en="Muhammadabad Gohna, Mau">मुहम्मदाबाद गोहना, मऊ</small></div>
     </div>
@@ -349,10 +421,12 @@ footer b{color:#fff;font-size:18px}
 <footer>
   <div class="wrap">
     <b data-en="Azad Helpline">आज़ाद हेल्पलाइन</b>
+    <span style="color:var(--gold);font-weight:800;font-size:18px" data-en="Jai Bhim · Jai Bharat · Jai Bahujan">जय भीम । जय भारत । जय बहुजन</span>
     <span data-en="J.K. Azad · BSP · 355 Muhammadabad Gohna (SC), Mau">जे.के. आज़ाद · बसपा · 355 मुहम्मदाबाद गोहना (सु०), मऊ</span>
     <span data-en="Your mobile number is used only to resolve your complaint. It is never used for messages or calls of any other kind.">आपका मोबाइल नंबर सिर्फ़ आपकी शिकायत के काम में लिया जाएगा। किसी और मैसेज या कॉल के लिए इसका उपयोग नहीं होगा।</span>
   </div>
 </footer>
+<div class="mbar"><a class="a1" href="#shikayat" data-en="Complaint">शिकायत दर्ज करें</a><a class="a2" href="#shikayat" onclick="showTab('status')" data-en="Check status">स्थिति देखें</a></div>
 
 <script>
 const CATS=[["बिजली","Electricity"],["सड़क","Roads"],["पानी / नाली","Water / Drainage"],["पेंशन","Pension"],["राशन","Ration"],["आवास","Housing"],["स्वास्थ्य","Health"],["शिक्षा","Education"],["पुलिस / थाना","Police"],["महिला सुरक्षा","Women safety"],["रोज़गार","Jobs"],["ज़मीन / राजस्व","Land / Revenue"],["अन्य","Other"]];
@@ -390,16 +464,19 @@ document.getElementById('fStatus').onsubmit=e=>{e.preventDefault();const f=e.tar
   o.innerHTML=r?(lang=='hi'?`<b>${no}</b>: शिकायत दर्ज है। कार्यालय में जाँच चल रही है।`:`<b>${no}</b>: Registered. Under review at the office.`)
    :(lang=='hi'?'इस नंबर की कोई शिकायत नहीं मिली। नंबर दोबारा जाँचिए।':'No complaint found with this number. Please check it.')};
 document.getElementById('fJoin').onsubmit=e=>{e.preventDefault();const f=e.target;if(!check(f))return;f.style.display='none';document.getElementById('joinDone').style.display='block'};
-(function(){const sl=document.getElementById('slider'),S=[...sl.querySelectorAll('.slide')],D=[...sl.querySelectorAll('.dots button')],pp=document.getElementById('pp');
+(function(){const sl=document.getElementById('slider'),S=[...sl.querySelectorAll('.slide')],D=[...sl.querySelectorAll('.dots button')],pp=document.getElementById('pp'),pr=document.getElementById('prog');
  let i=0,t,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;const dur=k=>k==0?3000:5000;
- function go(k){S[i].classList.remove('on');D[i].classList.remove('on');i=(k+S.length)%S.length;S[i].classList.add('on');
-  const im=S[i].querySelector('img');if(im.loading=='lazy')im.loading='eager';D[i].style.setProperty('--d',dur(i)+'ms');void D[i].offsetWidth;D[i].classList.add('on');sched()}
+ function bar(){pr.classList.remove('run');pr.style.setProperty('--d',dur(i)+'ms');void pr.offsetWidth;if(!paused)pr.classList.add('run')}
+ function go(k){S[i].classList.remove('on');D[i].classList.remove('on');i=(k+S.length)%S.length;S[i].classList.add('on');D[i].classList.add('on');
+  const n=S[(i+1)%S.length].querySelector('img');if(n)n.loading='eager';bar();sched()}
  function sched(){clearTimeout(t);if(!paused)t=setTimeout(()=>go(i+1),dur(i))}
  D.forEach((d,k)=>d.onclick=()=>go(k));
+ document.getElementById('prev').onclick=()=>go(i-1);document.getElementById('next').onclick=()=>go(i+1);
+ let x0=null;sl.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+ sl.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null});
  pp.onclick=()=>{paused=!paused;sl.classList.toggle('paused',paused);pp.textContent=paused?'▶':'❚❚';pp.setAttribute('aria-label',paused?'चलाएँ':'रोकें');if(!paused)go(i+1);else clearTimeout(t)};
  if(paused){sl.classList.add('paused');pp.textContent='▶'}
- S.slice(1,3).forEach(s=>s.querySelector('img').loading='eager');
- D[0].style.setProperty('--d','3000ms');D[0].classList.add('on');sched();})();
+ S[1].querySelector('img').loading='eager';D[0].classList.add('on');bar();sched();})();
 </script>
 </body>
 </html>
