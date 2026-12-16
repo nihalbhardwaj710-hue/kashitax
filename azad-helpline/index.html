@@ -352,7 +352,7 @@ footer b{color:#fff;font-size:18px}
     <div class="badges">
       <span class="bspwrap"><img class="bsp" src="img/bsp-logo.png?v=4" alt="बहुजन समाज पार्टी" width="480" height="480"></span>
       <div class="leaders">
-        <figure class="ldr"><img src="img/ambedkar.jpg?v=3" alt="बाबा साहब डॉ. भीमराव अम्बेडकर" width="300" height="300"><figcaption><small data-en="Inspiration">प्रेरणा</small><span data-en="Babasaheb Dr. B.R. Ambedkar">बाबा साहब डॉ. भीमराव अम्बेडकर</span></figcaption></figure>
+        <figure class="ldr"><img src="img/ambedkar.jpg?v=4" alt="बाबा साहब डॉ. भीमराव अम्बेडकर" width="300" height="300"><figcaption><small data-en="Inspiration">प्रेरणा</small><span data-en="Babasaheb Dr. B.R. Ambedkar">बाबा साहब डॉ. भीमराव अम्बेडकर</span></figcaption></figure>
         <figure class="ldr"><img src="img/behenji.jpg" alt="बहन कुमारी मायावती जी" width="300" height="300"><figcaption><small data-en="Leadership">नेतृत्व</small><span data-en="Behen Kumari Mayawati ji">बहन कुमारी मायावती जी</span></figcaption></figure>
       </div>
     </div>
@@ -675,7 +675,7 @@ document.getElementById('fJoin').onsubmit=e=>{e.preventDefault();const f=e.targe
  if(lang=='en')document.getElementById('langNow').textContent='English';
 })();
 (function(){const sl=document.getElementById('slider'),S=[...sl.querySelectorAll('.slide')],D=[...sl.querySelectorAll('.dots button')],pp=document.getElementById('pp'),pr=document.getElementById('prog');
- let i=0,t,paused=false;const dur=k=>k==0?3000:(S[k].querySelector('video')?6000:5000);
+ let i=0,t,paused=false;const dur=k=>k==0?5000:(S[k].querySelector('video')?6000:5000);
  function bar(){pr.classList.remove('run');pr.style.setProperty('--d',dur(i)+'ms');void pr.offsetWidth;if(!paused)pr.classList.add('run')}
  function ld(x){if(!x)return;const im=x.querySelector('img[data-src]');if(im){if(im.dataset.srcset)im.srcset=im.dataset.srcset;im.src=im.dataset.src;im.removeAttribute('data-src');im.removeAttribute('data-srcset')}const v=x.querySelector('video');if(v&&v.preload!='auto')v.preload='auto'}
  function go(k){S[i].classList.remove('on');D[i].classList.remove('on');i=(k+S.length)%S.length;S[i].classList.add('on');D[i].classList.add('on');S.forEach((x,k)=>{const v=x.querySelector('video');if(v){if(k==i){v.play().catch(()=>{})}else v.pause()}});
