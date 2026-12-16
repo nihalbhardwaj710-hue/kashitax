@@ -112,7 +112,7 @@ h2{font-size:clamp(30px,4vw,46px);line-height:1.15;font-weight:800;color:var(--n
 .w-photo{border-radius:22px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 18px 40px rgba(0,0,0,.12);position:relative}
 .w-photo img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.w-photo:hover img{transform:scale(1.03)}
 .w-topics{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 24px}
-.w-topics span{background:#fff;border:1.5px solid #fed7aa;color:#9a3412;font-weight:700;border-radius:99px;padding:6px 14px;font-size:15px}
+.w-topics button{background:#fff;border:1.5px solid #fed7aa;color:#9a3412;font-weight:700;border-radius:99px;padding:6px 14px;font-size:15px}
 .sos{margin-top:26px;background:#fff;border:1.5px solid #fecaca;border-radius:16px;padding:18px}
 .sos-h{font-weight:800;color:#b91c1c;font-size:17px}
 .sos-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
@@ -157,7 +157,7 @@ textarea{min-height:110px;resize:vertical}
 
 /* categories */
 .cats{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.cats span{background:var(--sky);border:1px solid var(--line);color:var(--navy);font-weight:600;border-radius:99px;padding:6px 14px;font-size:15px}
+.cats button{border:1px solid var(--line);background:var(--sky);border:1px solid var(--line);color:var(--navy);font-weight:600;border-radius:99px;padding:6px 14px;font-size:15px}
 
 /* about */
 .about{background:var(--navy);color:#fff}
@@ -182,6 +182,27 @@ textarea{min-height:110px;resize:vertical}
 .work li::before{content:"✓";position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:var(--blue);color:#fff;font-size:12px;display:grid;place-items:center;font-weight:800}
 .motto{background:var(--blue);color:#fff;text-align:center;font-weight:800;font-size:clamp(22px,3vw,34px);padding:26px 0}
 @media(max-width:760px){.work .cols{grid-template-columns:1fr}}
+/* quick complaint dialog */
+[hidden]{display:none!important}
+dialog#qd{margin:auto;border:0;padding:0;border-radius:22px;width:min(460px,calc(100% - 24px));max-height:calc(100svh - 24px);overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog#qd::backdrop{background:rgba(5,8,38,.6);backdrop-filter:blur(3px)}
+dialog#qd[open]{animation:qin .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes qin{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+#qForm{display:block;padding:22px}
+#qBody{display:grid;gap:13px}
+.qd-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.qd-top h2{font-size:26px;margin:0;color:var(--navy)}
+.qd-x{width:44px;height:44px;border-radius:50%;border:0;background:var(--sky);font-size:18px;cursor:pointer;color:var(--navy)}
+.qd-send{width:100%;margin-top:4px}
+.qd-done{text-align:center;padding:10px 0 4px}
+.qd-done .tick{width:72px;height:72px;border-radius:50%;background:#16a34a;color:#fff;font-size:40px;font-weight:800;display:grid;place-items:center;margin:4px auto 12px;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.qd-done>p:first-of-type{font-size:20px;font-weight:700;color:var(--navy)}
+.qd-no{font-size:40px;font-weight:800;color:var(--blue);letter-spacing:2px;margin:4px 0 6px}
+.qd-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.cats button,.w-topics button{font:inherit;cursor:pointer;transition:transform .15s,background .15s}
+.cats button:hover,.w-topics button:hover{transform:translateY(-2px)}
+html,body{overflow-x:clip}
 /* gallery */
 .grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px;margin-top:34px}
 .grid figure{border-radius:12px;overflow:hidden}
@@ -274,9 +295,9 @@ footer b{color:#fff;font-size:18px}
       <h2 data-en="Mothers and sisters, your voice reaches us directly">माताओं-बहनों की बात, सीधे हम तक</h2>
       <p class="sub" data-en="Any trouble at home, in the village or with a government office, tell us without hesitation. Every complaint from a woman is taken up first.">घर-परिवार, गाँव या किसी सरकारी काम में कोई भी परेशानी हो, बेझिझक बताइए। महिलाओं की हर शिकायत सबसे पहले देखी जाएगी।</p>
       <div class="w-topics">
-        <span data-en="Widow / old-age pension">विधवा / वृद्धा पेंशन</span><span data-en="Ration card">राशन कार्ड</span><span data-en="Housing">आवास</span><span data-en="Health and delivery">स्वास्थ्य और प्रसव</span><span data-en="Daughters' education">बेटियों की पढ़ाई</span><span data-en="Harassment">छेड़छाड़ / उत्पीड़न</span><span data-en="Domestic violence">घरेलू हिंसा</span>
+        <button type="button" data-cat="3" data-en="Widow / old-age pension">विधवा / वृद्धा पेंशन</button><button type="button" data-cat="4" data-en="Ration card">राशन कार्ड</button><button type="button" data-cat="5" data-en="Housing">आवास</button><button type="button" data-cat="6" data-en="Health and delivery">स्वास्थ्य और प्रसव</button><button type="button" data-cat="7" data-en="Daughters' education">बेटियों की पढ़ाई</button><button type="button" data-cat="9" data-en="Harassment">छेड़छाड़ / उत्पीड़न</button><button type="button" data-cat="9" data-en="Domestic violence">घरेलू हिंसा</button>
       </div>
-      <a class="btn btn-gold" href="#shikayat" onclick="womenForm()" data-en="Register a women's complaint">महिला शिकायत दर्ज करें</a>
+      <a class="btn btn-gold" href="#shikayat" data-cat="9" data-en="Register a women's complaint">महिला शिकायत दर्ज करें</a>
       <div class="sos">
         <p class="sos-h" data-en="In danger right now? Call at once:">तुरंत ख़तरा हो तो अभी कॉल करें:</p>
         <div class="sos-row">
@@ -465,6 +486,30 @@ footer b{color:#fff;font-size:18px}
     <span data-en="Your mobile number is used only to resolve your complaint. It is never used for messages or calls of any other kind.">आपका मोबाइल नंबर सिर्फ़ आपकी शिकायत के काम में लिया जाएगा। किसी और मैसेज या कॉल के लिए इसका उपयोग नहीं होगा।</span>
   </div>
 </footer>
+
+<dialog id="qd" aria-labelledby="qd-h">
+  <form id="qForm" method="dialog" novalidate>
+    <div class="qd-top"><h2 id="qd-h" data-en="Register a complaint">शिकायत दर्ज करें</h2><button type="button" class="qd-x" id="qClose" aria-label="बंद करें">✕</button></div>
+    <div id="qBody">
+      <label><span data-en="Problem type">समस्या का प्रकार</span><select name="type" id="qType" required></select><span class="err" data-en="Choose the type of problem">समस्या का प्रकार चुनिए</span></label>
+      <label><span data-en="Your name">आपका नाम</span><input name="name" autocomplete="name" required><span class="err" data-en="Please write your name">नाम लिखिए</span></label>
+      <label><span data-en="Mobile number">मोबाइल नंबर</span><input name="mobile" inputmode="numeric" maxlength="10" autocomplete="tel" required><span class="err" data-en="Write a 10-digit mobile number">10 अंकों का मोबाइल नंबर लिखिए</span></label>
+      <label><span data-en="Village / Ward">गाँव / वार्ड</span><input name="village" required><span class="err" data-en="Please write your village">गाँव का नाम लिखिए</span></label>
+      <label><span data-en="What is the problem?">क्या समस्या है?</span><textarea name="detail" rows="3" required></textarea><span class="err" data-en="Please describe the problem">समस्या थोड़ा लिखिए</span></label>
+      <label class="check"><input type="checkbox" name="ok" required><span data-en="The office may call me on this number about this complaint.">इस शिकायत के लिए कार्यालय मुझे इस नंबर पर फ़ोन कर सकता है।</span></label>
+      <span class="err" id="qOkErr" data-en="Please tick to agree">सहमति पर टिक कीजिए</span>
+      <button class="btn btn-gold qd-send" type="submit" data-en="Send complaint">शिकायत भेजें</button>
+      <p class="demo-note" data-en="Demo version: complaints are not sent to the office yet.">डेमो: अभी शिकायत कार्यालय तक नहीं जाती।</p>
+    </div>
+    <div id="qDone" class="qd-done" hidden role="status">
+      <div class="tick" aria-hidden="true">✓</div>
+      <p data-en="Your complaint has been registered">आपकी शिकायत दर्ज हो गई</p>
+      <p class="qd-no" id="qNo"></p>
+      <p class="demo-note" data-en="Note this complaint number. The office will call you. Check status any time with this number.">यह शिकायत नंबर नोट कर लीजिए। कार्यालय आपको फ़ोन करेगा। इसी नंबर से कभी भी स्थिति देखिए।</p>
+      <div class="qd-row"><button type="button" class="btn btn-navy" id="qCopy" data-en="Copy number">नंबर कॉपी करें</button><button type="button" class="btn btn-line" id="qOk" data-en="Close">ठीक है</button></div>
+    </div>
+  </form>
+</dialog>
 <div class="mbar"><a class="a1" href="#shikayat" data-en="Complaint">शिकायत दर्ज करें</a><a class="a2" href="#shikayat" onclick="showTab('status')" data-en="Check status">स्थिति देखें</a></div>
 
 <script>
@@ -473,7 +518,7 @@ let lang='hi';
 function fillCats(){
   const s=document.getElementById('typeSel'),v=s.value;
   s.innerHTML='<option value="">'+(lang=='hi'?'चुनिए':'Choose')+'</option>'+CATS.map((c,i)=>`<option value="${i}">${c[lang=='hi'?0:1]}</option>`).join('');s.value=v;
-  document.getElementById('catList').innerHTML=CATS.slice(0,-1).map(c=>`<span>${c[lang=='hi'?0:1]}</span>`).join('');
+  document.getElementById('catList').innerHTML=CATS.slice(0,-1).map((c,i)=>`<button type="button" data-cat="${i}">${c[lang=='hi'?0:1]}</button>`).join('');const q=document.getElementById('qType');if(q){const v=q.value;q.innerHTML=s.innerHTML;q.value=v}
 }
 document.querySelectorAll('[data-en]').forEach(e=>e.dataset.hi=e.innerHTML);
 function setLang(l){lang=l;document.documentElement.lang=l;
@@ -504,6 +549,22 @@ document.getElementById('fStatus').onsubmit=e=>{e.preventDefault();const f=e.tar
   o.innerHTML=r?(lang=='hi'?`<b>${no}</b>: शिकायत दर्ज है। कार्यालय में जाँच चल रही है।`:`<b>${no}</b>: Registered. Under review at the office.`)
    :(lang=='hi'?'इस नंबर की कोई शिकायत नहीं मिली। नंबर दोबारा जाँचिए।':'No complaint found with this number. Please check it.')};
 document.getElementById('fJoin').onsubmit=e=>{e.preventDefault();const f=e.target;if(!check(f))return;f.style.display='none';document.getElementById('joinDone').style.display='block'};
+
+(function(){const d=document.getElementById('qd'),f=document.getElementById('qForm'),body=document.getElementById('qBody'),done=document.getElementById('qDone');
+ window.openQ=function(cat){f.reset();body.hidden=false;done.hidden=true;f.querySelectorAll('.invalid').forEach(x=>x.classList.remove('invalid'));document.getElementById('qOkErr').style.display='none';
+  if(cat!=null)document.getElementById('qType').value=String(cat);
+  if(d.showModal)d.showModal();else d.setAttribute('open','');setTimeout(()=>f.querySelector(cat!=null?'[name=name]':'#qType').focus(),60)};
+ document.addEventListener('click',e=>{const c=e.target.closest('[data-cat]');if(c){e.preventDefault();openQ(c.dataset.cat);return}
+  const a=e.target.closest('a[href="#shikayat"]');if(a&&!a.getAttribute('onclick')){e.preventDefault();openQ(null)}});
+ document.getElementById('qClose').onclick=()=>d.close();document.getElementById('qOk').onclick=()=>d.close();
+ d.addEventListener('click',e=>{if(e.target===d)d.close()});
+ f.addEventListener('submit',e=>{e.preventDefault();let ok=true;
+  f.querySelectorAll('[required]').forEach(i=>{let bad=i.type=='checkbox'?!i.checked:!i.value.trim();if(i.name=='mobile')bad=!/^[6-9]\d{9}$/.test(i.value.trim());
+   if(i.type=='checkbox')document.getElementById('qOkErr').style.display=bad?'block':'none';else i.closest('label').classList.toggle('invalid',bad);if(bad&&ok){i.focus();ok=false}});
+  if(!ok)return;const db=store(),no='AZ-'+(1001+Object.keys(db).length);db[no]={t:f.type.value,d:Date.now()};try{localStorage.setItem('azad_c',JSON.stringify(db))}catch(x){}
+  document.getElementById('qNo').textContent=no;body.hidden=true;done.hidden=false;document.getElementById('qCopy').focus()});
+ document.getElementById('qCopy').onclick=function(){const t=document.getElementById('qNo').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{this.textContent=lang=='hi'?'कॉपी हो गया ✓':'Copied ✓'}).catch(()=>{})};
+})();
 (function(){const sl=document.getElementById('slider'),S=[...sl.querySelectorAll('.slide')],D=[...sl.querySelectorAll('.dots button')],pp=document.getElementById('pp'),pr=document.getElementById('prog');
  let i=0,t,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;const dur=k=>k==0?3000:(S[k].querySelector('video')?6000:5000);
  function bar(){pr.classList.remove('run');pr.style.setProperty('--d',dur(i)+'ms');void pr.offsetWidth;if(!paused)pr.classList.add('run')}
